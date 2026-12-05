@@ -1,7 +1,15 @@
+import HeroSection from "@/components/home/HeroSection";
+import WhoWeAreSection from "@/components/home/WhoWeAreSection";
+import AtAGlanceSection from "@/components/home/AtAGlanceSection";
+import CapabilitiesSection from "@/components/home/CapabilitiesSection";
+
 export default function HomePage() {
   return (
-    <main id="main" className="mx-auto max-w-page px-inset pt-[152px]">
-      <h1 className="type-display">ADVANCED ELECTRO-OPTIC SYSTEMS</h1>
+    <main id="main">
+      <HeroSection />
+      <WhoWeAreSection />
+      <AtAGlanceSection />
+      <CapabilitiesSection />
     </main>
   );
 }
