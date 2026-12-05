@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ENQUIRY_TYPES } from "@/content/site";
 import { PARTNER } from "@/content/pages/partner";
 import { normalisePartner, validatePartner, type PartnerErrors, type PartnerPayload } from "@/lib/partner-validation";
@@ -27,6 +27,11 @@ export default function PartnerForm() {
   const statusRef = useRef<HTMLParagraphElement>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const onToken = useCallback((t: string) => setToken(t), []);
+
+  // Move focus to the confirmation once React has rendered it.
+  useEffect(() => {
+    if (status === "success") statusRef.current?.focus();
+  }, [status]);
 
   const set = (k: Field) => (e: { target: { value: string } }) => setValues((v) => ({ ...v, [k]: e.target.value }));
 
@@ -56,7 +61,6 @@ export default function PartnerForm() {
       if (res.ok && data.ok) {
         setValues(EMPTY);
         setStatus("success");
-        requestAnimationFrame(() => statusRef.current?.focus());
       } else {
         if (data.fields) {
           setErrors(data.fields);
