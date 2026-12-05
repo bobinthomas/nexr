@@ -8,7 +8,7 @@ import Beam from "@/components/visuals/Beam";
 import { useScrollMotion } from "@/lib/motion";
 
 /** One beam passing through the four stages, lighting each as it passes. Exported for /technology-ecosystem. */
-export function EcosystemBeam({ stages }: { stages: readonly { title: string; body: string }[] }) {
+export function EcosystemBeam({ stages }: { stages: readonly { title: string; body: string; detail?: string }[] }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useScrollMotion(ref, ({ gsap }) => {
@@ -46,6 +46,7 @@ export function EcosystemBeam({ stages }: { stages: readonly { title: string; bo
             <span className="type-eyebrow text-nexr-muted">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="type-h3 mt-3 text-nexr-text">{st.title}</h3>
             <p className="type-small mt-3 text-nexr-text-2">{st.body}</p>
+            {st.detail ? <p className="type-small mt-3 text-nexr-muted">{st.detail}</p> : null}
           </li>
         ))}
       </ol>
