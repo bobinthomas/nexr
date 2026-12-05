@@ -31,7 +31,7 @@ export default function HeroSection() {
     tl.to(iris, { o: 1, ease: "none", duration: 1, onUpdate: apply }, 0)
       .fromTo("[data-aperture-wrap]", { scale: 0.92 }, { scale: 1.08, ease: "none", duration: 1 }, 0)
       .fromTo("[data-aperture-glow]", { opacity: 0.5 }, { opacity: 1, ease: "none", duration: 1 }, 0)
-      .from("[data-hero-reveal]", { opacity: 0, y: 32, stagger: 0.08, duration: 0.45 }, 0.15)
+      .to("[data-hero-copy]", { y: -48, ease: "none", duration: 1 }, 0)
       .to("[data-scroll-cue]", { opacity: 0, duration: 0.2 }, 0);
   });
 
@@ -45,22 +45,22 @@ export default function HeroSection() {
         <Aperture openness={START_OPENNESS} idPrefix="hero" className="aspect-square w-full" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-page px-inset pb-20 pt-32">
+      <div data-hero-copy className="relative mx-auto w-full max-w-page px-inset pb-20 pt-32">
         <p className="type-eyebrow mb-6 text-nexr-muted">NEXR Optronics</p>
         <h1 className="type-display max-w-[14ch] text-nexr-text">
           <Words text={hero.headline} />
         </h1>
-        <p data-hero-reveal className="type-h3 mt-8 max-w-[34rem] text-nexr-text">
+        <p className="type-h3 mt-8 max-w-[34rem] text-nexr-text">
           {hero.subline}
         </p>
-        <div data-hero-reveal className="mt-6 flex max-w-[34rem] flex-col gap-3">
+        <div className="mt-6 flex max-w-[34rem] flex-col gap-3">
           {hero.body.map((b) => (
             <p key={b} className="type-body text-nexr-text-2">
               {b}
             </p>
           ))}
         </div>
-        <div data-hero-reveal className="mt-10">
+        <div className="mt-10">
           <CTAButton href={hero.cta.href}>{hero.cta.label}</CTAButton>
         </div>
       </div>

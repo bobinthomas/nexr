@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { prefersReducedMotion } from "@/lib/motion";
+import { useRef } from "react";
+import { useScrollMotion } from "@/lib/motion";
 
 interface Props {
   target: number;
@@ -24,37 +22,31 @@ export default function AnimatedCounter({ target, suffix = "", prefix = "", dura
   const ref = useRef<HTMLSpanElement>(null);
   const finalText = `${prefix}${format(target)}${suffix}`;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    const obj = { val: 0 };
-    el.textContent = `${prefix}0${suffix}`;
-    const st = ScrollTrigger.create({
-      trigger: el,
-      start: "top 90%",
-      once: true,
-      onEnter: () =>
-        gsap.to(obj, {
-          val: target,
-          duration,
-          ease: "power2.out",
-          onUpdate: () => {
-            el.textContent = `${prefix}${format(obj.val)}${suffix}`;
-          },
-          onComplete: () => {
-            el.textContent = finalText;
-          },
-        }),
-    });
-    return () => {
-      st.kill();
-      gsap.killTweensOf(obj);
-      el.textContent = finalText;
-    };
-  }, [target, suffix, prefix, duration, finalText]);
+  useScrollMotion(
+    ref,
+    ({ gsap }) => {
+      const el = ref.current;
+      if (!el || el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      const obj = { val: 0 };
+      el.textContent = `${prefix}0${suffix}`;
+      gsap.to(obj, {
+        val: target,
+        duration,
+        ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 90%", once: true },
+        onUpdate: () => {
+          el.textContent = `${prefix}${format(obj.val)}${suffix}`;
+        },
+        onComplete: () => {
+          el.textContent = finalText;
+        },
+      });
+      return () => {
+        el.textContent = finalText;
+      };
+    },
+    [target, suffix, prefix, duration, finalText]
+  );
 
   return (
     <span className={className}>

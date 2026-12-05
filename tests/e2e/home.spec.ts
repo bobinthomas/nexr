@@ -51,12 +51,16 @@ async function sectionTop(page: import("@playwright/test").Page, id: string) {
   }, id);
 }
 
+/** Motion is set up after the page goes idle; wait for all three pins before measuring. */
+const motionReady = (page: import("@playwright/test").Page) =>
+  page.waitForFunction(() => document.querySelectorAll(".pin-spacer").length === 3, null, { timeout: 10_000 });
+
 test.describe("desktop motion", () => {
   test.skip(({ isMobile }) => isMobile, "desktop only");
 
   test("product domains pin and scroll sideways on desktop", async ({ page }) => {
     await page.goto("/");
-    await page.waitForTimeout(300);
+    await motionReady(page);
     const top = await sectionTop(page, "product-domains");
     const vh = await page.evaluate(() => window.innerHeight);
     await page.evaluate((y) => window.scrollTo(0, y), top + 1.5 * vh);
@@ -70,13 +74,14 @@ test.describe("desktop motion", () => {
 
   test("no more than three pinned sections", async ({ page }) => {
     await page.goto("/");
+    await motionReady(page);
     await page.waitForTimeout(500);
     expect(await page.locator(".pin-spacer").count()).toBeLessThanOrEqual(3);
   });
 
   test("quality ends on the closing line", async ({ page }) => {
     await page.goto("/");
-    await page.waitForTimeout(300);
+    await motionReady(page);
     const top = await sectionTop(page, "quality");
     const height = await page.evaluate(() => {
       const el = document.getElementById("quality")!;

@@ -27,6 +27,11 @@ html {
   color: #fff;
 }
 
+/* Animated transforms (scale, x offsets) must never create sideways scrolling. clip, unlike hidden, keeps sticky positioning working. */
+main {
+  overflow-x: clip;
+}
+
 h1,
 h2,
 h3 {

@@ -41,8 +41,10 @@ export function EcosystemBeam({ stages }: { stages: readonly { title: string; bo
             key={st.title}
             data-eco-stage
             data-lit="true"
-            className="border-l border-nexr-hairline pl-5 transition-opacity duration-500 data-[lit=false]:opacity-40 md:border-l-0 md:pl-0"
+            className="group/stage border-l border-nexr-hairline pl-5 md:border-l-0 md:pl-0"
           >
+            {/* Lit state shows on this marker only; the text stays fully readable. */}
+            <span aria-hidden="true" className="mb-4 block h-px w-10 bg-nexr-hairline transition-colors duration-500 group-data-[lit=true]/stage:bg-nexr-accent-bright" />
             <span className="type-eyebrow text-nexr-muted">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="type-h3 mt-3 text-nexr-text">{st.title}</h3>
             <p className="type-small mt-3 text-nexr-text-2">{st.body}</p>

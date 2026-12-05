@@ -1,15 +1,33 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { gsap as GsapType } from "gsap";
+import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 
-let registered = false;
-function register() {
-  if (registered || typeof window === "undefined") return;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.defaults({ ease: "expo.out" });
-  registered = true;
+type Gsap = typeof GsapType;
+type ST = typeof ScrollTriggerType;
+
+/**
+ * GSAP is loaded on demand, after the page is idle, so it never competes with
+ * first paint or hydration. Every caller shares one load.
+ */
+let loading: Promise<{ gsap: Gsap; ScrollTrigger: ST }> | null = null;
+export function loadGsap() {
+  loading ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([g, st]) => {
+    g.gsap.registerPlugin(st.ScrollTrigger);
+    g.gsap.defaults({ ease: "expo.out" });
+    return { gsap: g.gsap, ScrollTrigger: st.ScrollTrigger };
+  });
+  return loading;
+}
+
+function whenIdle(cb: () => void): () => void {
+  if (typeof window.requestIdleCallback === "function") {
+    const id = window.requestIdleCallback(cb, { timeout: 1200 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(cb, 150);
+  return () => window.clearTimeout(id);
 }
 
 export function prefersReducedMotion(): boolean {
@@ -22,41 +40,51 @@ export function isMotionViewport(): boolean {
   return typeof window !== "undefined" && window.innerWidth >= 768;
 }
 
-type MotionApi = { gsap: typeof gsap; ScrollTrigger: typeof ScrollTrigger; desktop: boolean };
+type MotionApi = { gsap: Gsap; ScrollTrigger: ST; desktop: boolean };
+type Setup = (api: MotionApi) => void | (() => void);
 
 /**
  * The one way to run scroll animation on this site. Skips entirely for reduced
- * motion, scopes selectors to `scope`, reverts everything on unmount, and
- * refreshes ScrollTrigger after resizes.
+ * motion, waits for an idle moment, scopes selectors to `scope`, reverts
+ * everything on unmount, and rebuilds when the window crosses 768px.
  */
-export function useScrollMotion(scope: RefObject<HTMLElement | null>, setup: (api: MotionApi) => void, deps: unknown[] = []): void {
+export function useScrollMotion(scope: RefObject<HTMLElement | null>, setup: Setup, deps: unknown[] = []): void {
   useEffect(() => {
     const el = scope.current;
     if (!el || prefersReducedMotion()) return;
-    register();
 
-    let desktop = isMotionViewport();
-    let ctx = gsap.context(() => setup({ gsap, ScrollTrigger, desktop }), el);
-
+    let cancelled = false;
+    let ctx: ReturnType<Gsap["context"]> | null = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const onResize = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        // Crossing the 768px line rebuilds the animations for the new layout.
-        if (isMotionViewport() !== desktop) {
-          ctx.revert();
-          desktop = isMotionViewport();
-          ctx = gsap.context(() => setup({ gsap, ScrollTrigger, desktop }), el);
-        }
-        ScrollTrigger.refresh();
-      }, 150);
-    };
-    window.addEventListener("resize", onResize);
+    let onResize: (() => void) | null = null;
+
+    const cancelIdle = whenIdle(() => {
+      loadGsap().then(({ gsap, ScrollTrigger }) => {
+        if (cancelled) return;
+        let desktop = isMotionViewport();
+        ctx = gsap.context(() => setup({ gsap, ScrollTrigger, desktop }), el);
+        onResize = () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            // Crossing the 768px line rebuilds the animations for the new layout.
+            if (isMotionViewport() !== desktop) {
+              ctx?.revert();
+              desktop = isMotionViewport();
+              ctx = gsap.context(() => setup({ gsap, ScrollTrigger, desktop }), el);
+            }
+            ScrollTrigger.refresh();
+          }, 150);
+        };
+        window.addEventListener("resize", onResize);
+      });
+    });
 
     return () => {
+      cancelled = true;
+      cancelIdle();
       clearTimeout(timer);
-      window.removeEventListener("resize", onResize);
-      ctx.revert();
+      if (onResize) window.removeEventListener("resize", onResize);
+      ctx?.revert();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
