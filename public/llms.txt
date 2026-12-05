@@ -1,0 +1,13 @@
+# NEXR Optronics
+
+> Advanced electro-optic systems. Build-to-Print Manufacturing. Global Technology. Made in India.
+
+NEXR Optronics brings together international technology access, specialised electro-optic expertise and Indian manufacturing capabilities. A joint venture between NetrX Systems and Rayonix, it focuses on transforming approved technology specifications into locally manufactured electro-optic systems and subsystems, with specialised electro-optic manufacturing, precision assembly, integration and testing for mission-critical defence applications from its facility in Mahape, Navi Mumbai.
+
+## Pages
+- [About](/about)
+- [Capabilities](/capabilities)
+- [Product Domains](/product-domains)
+- [Technology Ecosystem](/technology-ecosystem)
+- [Facility](/facility)
+- [Partner With Us](/partner)
