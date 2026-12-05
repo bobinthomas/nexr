@@ -48,6 +48,7 @@ const config: Config = {
           muted: c.textMuted,
           accent: c.accent,
           "accent-bright": c.accentBright,
+          danger: c.danger,
         },
       },
       fontFamily: {

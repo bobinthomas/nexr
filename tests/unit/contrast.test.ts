@@ -3,7 +3,7 @@ import { tokens } from "@/lib/tokens";
 
 describe("colour tokens", () => {
   it("text tokens pass AA on canvas and panel", () => {
-    for (const fg of ["textPrimary", "textSecondary", "textMuted", "accentBright"] as const)
+    for (const fg of ["textPrimary", "textSecondary", "textMuted", "accentBright", "danger"] as const)
       for (const bg of ["canvas", "panel"] as const)
         expect(contrastRatio(tokens.colors[fg], tokens.colors[bg])).toBeGreaterThanOrEqual(4.5);
   });

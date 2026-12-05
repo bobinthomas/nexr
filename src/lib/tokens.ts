@@ -46,6 +46,8 @@ export const tokens = {
     textMuted: "#8A939B",
     accent: "#2563EB",
     accentBright: "#4C8DFF",
+    /** Form errors only. */
+    danger: "#FF8A80",
   },
   easing: "cubic-bezier(0.16, 1, 0.3, 1)",
   typography: {
