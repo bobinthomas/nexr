@@ -8,8 +8,9 @@ export const runtime = "edge";
  *
  * Validates a Partner With Us enquiry, checks Cloudflare Turnstile when
  * TURNSTILE_SECRET_KEY is set, then emails it through Resend when both
- * RESEND_API_KEY and PARTNER_TO are set. Otherwise the enquiry is logged
- * (visible in Cloudflare Pages function logs).
+ * RESEND_API_KEY and PARTNER_TO are set. Without them, development logs the
+ * enquiry and production answers 503, so nobody is told an enquiry was sent
+ * when it was not.
  *
  * Env: RESEND_API_KEY, PARTNER_TO, PARTNER_FROM (default "NEXR Website <onboarding@resend.dev>"), TURNSTILE_SECRET_KEY.
  * Responses: { ok: true } | { ok: false, error, fields? }
@@ -17,6 +18,7 @@ export const runtime = "edge";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status });
 const SEND_ERROR = "We could not send your enquiry. Please try again in a few minutes.";
+const NOT_CONFIGURED = "Enquiries cannot be sent from this preview yet: email sending is not set up.";
 
 async function verifyTurnstile(token: string | undefined, ip: string | null): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
@@ -73,6 +75,9 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.PARTNER_TO;
   if (!apiKey || !to) {
+    if (process.env.NODE_ENV === "production") {
+      return json({ ok: false, error: NOT_CONFIGURED }, 503);
+    }
     console.log("[partner] enquiry received (email sending not configured)\n" + text);
     return json({ ok: true });
   }

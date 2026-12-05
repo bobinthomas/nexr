@@ -9,7 +9,8 @@ import { useScrollMotion } from "@/lib/motion";
 export default function DrawnDomainArt({ slug, className = "" }: { slug: DomainSlug; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useScrollMotion(ref, ({ gsap, desktop }) => {
-    if (!desktop) return;
+    // Phones skip it; drawings already on screen when animation starts are left as they are.
+    if (!desktop || !ref.current || ref.current.getBoundingClientRect().top < window.innerHeight) return;
     gsap.fromTo(
       "[data-draw]",
       { strokeDasharray: 1, strokeDashoffset: 1 },

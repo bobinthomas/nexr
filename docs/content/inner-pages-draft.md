@@ -135,7 +135,7 @@ Mechanical manufacturing, optical assembly and electronics integration come toge
 
 From approved specifications to precision-built systems, we deliver reliable manufacturing solutions.
 
-The customer owns the design. We take it through five defined stages, from definition to acceptance, so every unit is built to the approved specification and stays fully traceable.
+Every unit goes through five defined stages, from definition to acceptance, so it is built to the approved specification and stays fully traceable.
 
 *QUALITY & PROCESS*
 
@@ -227,7 +227,7 @@ Systems are built at our facility in Mahape, Navi Mumbai, against approved drawi
 
 Strengthening India's self-reliance in critical defence technologies.
 
-Over time, more of the assembly and production of each system moves into India.
+We aim to bring more of the assembly and production of each system into India over time.
 
 *Working with technology owners*
 
@@ -247,7 +247,7 @@ We plan the process, tooling and component procurement at our facility in Mahape
 
 ### 04. BUILD AND LOCALISE
 
-We build, verify and release product for your acceptance, and localise more of the work over time.
+We build, verify and release product for your acceptance, and aim to localise more of the work over time.
 
 # Facility
 
@@ -265,7 +265,7 @@ A designated controlled cleanroom of 1,200 sq. ft. for work where cleanliness af
 
 ### 02. Optical Assembly Areas
 
-Dedicated areas for optical assembly, collimation, boresight alignment, lens integration and calibration.
+Dedicated assembly environments for the optical work inside each system.
 
 ### 03. Mechanical & Electronics Integration
 

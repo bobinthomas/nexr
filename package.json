@@ -12,7 +12,8 @@
     "test:e2e": "playwright test",
     "check:links": "node scripts/check-links.mjs",
     "check:placeholders": "node scripts/check-placeholders.mjs",
-    "export:copy": "tsx scripts/export-copy.ts"
+    "export:copy": "tsx scripts/export-copy.ts",
+    "make:brand": "tsx scripts/make-brand-assets.ts"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

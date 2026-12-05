@@ -32,7 +32,7 @@ export default function FinalCtaSection() {
     <section ref={ref} id="partner-cta" className="relative overflow-hidden border-t border-nexr-hairline py-28 lg:py-44">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 w-[min(120vw,760px)] -translate-x-1/2 -translate-y-1/2 opacity-70">
         <Aperture openness={END_OPENNESS} idPrefix="cta" className="aspect-square w-full" />
-        <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(76,141,255,0.55),rgba(37,99,235,0)_70%)]" />
+        <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(var(--nexr-accent-bright-rgb)/0.55),transparent_70%)]" />
       </div>
       <div className="relative mx-auto flex max-w-page flex-col items-center px-inset text-center">
         <h2 className="type-h2 max-w-[22ch] text-nexr-text">

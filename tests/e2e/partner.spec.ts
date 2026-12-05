@@ -80,3 +80,25 @@ test("warns against sending controlled documents", async ({ page }) => {
   const buttonBox = await page.getByRole("button", { name: /send enquiry/i }).boundingBox();
   expect(noteBox!.y).toBeLessThan(buttonBox!.y);
 });
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("submitting never puts personal details in the URL", async ({ page }) => {
+    await page.goto("/partner");
+    await page.locator('[name="fullName"]').fill("Asha Rao");
+    await page.locator('[name="email"]').fill("asha@example.com");
+    await Promise.all([page.waitForEvent("framenavigated"), page.locator("form").evaluate((f: HTMLFormElement) => f.submit())]);
+    await page.waitForLoadState();
+    expect(page.url()).not.toContain("asha");
+    expect(page.url()).not.toContain("?");
+  });
+});
+
+test("the spam trap cannot be filled by browser autofill", async ({ page }) => {
+  await page.goto("/partner");
+  await expect(page.locator('form input[name="website"], form input[name="url"], form input[name="homepage"]')).toHaveCount(0);
+  const trap = page.locator("form [data-trap] input");
+  await expect(trap).toHaveCount(1);
+  await expect(trap).toHaveAttribute("autocomplete", "off");
+});

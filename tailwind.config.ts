@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
 import type { CSSRuleObject } from "tailwindcss/types/config";
-import { tokens } from "./src/lib/tokens";
+import { colorVars, tokens } from "./src/lib/tokens";
 
 /**
  * One responsive class per type role from tokens.typography.scale:
@@ -31,7 +31,17 @@ const typeScale = plugin(({ addComponents }) => {
   addComponents(components);
 });
 
-const c = tokens.colors;
+/** Every colour token as a CSS variable on :root, so CSS, inline styles and Tailwind share one source. */
+const colorVariables = plugin(({ addBase }) => {
+  addBase({ ":root": colorVars() });
+});
+
+/** pin: applies only while sections are held in place (html[data-pin="on"]). */
+const pinVariant = plugin(({ addVariant }) => {
+  addVariant("pin", 'html[data-pin="on"] &');
+});
+
+const v = (name: string) => `rgb(var(--nexr-${name}-rgb) / <alpha-value>)`;
 
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
@@ -39,16 +49,18 @@ const config: Config = {
     extend: {
       colors: {
         nexr: {
-          canvas: c.canvas,
-          panel: c.panel,
-          "panel-2": c.panel2,
-          hairline: c.hairline,
-          text: c.textPrimary,
-          "text-2": c.textSecondary,
-          muted: c.textMuted,
-          accent: c.accent,
-          "accent-bright": c.accentBright,
-          danger: c.danger,
+          canvas: v("canvas"),
+          panel: v("panel"),
+          "panel-2": v("panel2"),
+          hairline: v("hairline"),
+          line: v("line"),
+          "line-faint": v("line-faint"),
+          text: v("text-primary"),
+          "text-2": v("text-secondary"),
+          muted: v("text-muted"),
+          accent: v("accent"),
+          "accent-bright": v("accent-bright"),
+          danger: v("danger"),
         },
       },
       fontFamily: {
@@ -61,7 +73,7 @@ const config: Config = {
       spacing: { inset: "clamp(20px, 5.8vw, 84px)" },
     },
   },
-  plugins: [typeScale],
+  plugins: [typeScale, colorVariables, pinVariant],
 };
 
 export default config;

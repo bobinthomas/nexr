@@ -23,7 +23,7 @@ function ParentCredit({ parent }: { parent: Parent }) {
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-nexr-hairline bg-black">
+    <footer className="border-t border-nexr-hairline bg-nexr-canvas">
       <div className="mx-auto grid max-w-page gap-12 px-inset py-16 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-5">
           <Logo />

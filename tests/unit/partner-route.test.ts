@@ -47,6 +47,16 @@ describe("POST /api/partner", () => {
     expect(res.status).toBe(403);
   });
 
+  it("refuses honestly in production when email sending is not configured", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const res = await POST(req(valid));
+    expect(res.status).toBe(503);
+    const body = await res.json();
+    expect(body.ok).toBe(false);
+    expect(body.error).toMatch(/not set up/i);
+    vi.unstubAllEnvs();
+  });
+
   it("logs the enquiry when no email provider is configured", async () => {
     const res = await POST(req(valid));
     expect(res.status).toBe(200);

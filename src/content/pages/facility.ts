@@ -3,15 +3,24 @@
  * Rule: no facts beyond docs/content/nexr-homepage-copy.md; missing facts are ph().
  */
 import { HOME } from "../home";
-import { HIGHLIGHT_IMAGES } from "../facility-images";
-import { ph } from "../types";
+import type { FacilityImage } from "../facility-images";
+import { ph, type Placeholder } from "../types";
 
 const DETAIL = [
   "A designated controlled cleanroom of 1,200 sq. ft. for work where cleanliness affects optical performance.",
-  "Dedicated areas for optical assembly, collimation, boresight alignment, lens integration and calibration.",
+  "Dedicated assembly environments for the optical work inside each system.",
   "Where mechanical manufacturing and electronics integration bring subsystems together into complete systems.",
   "Environmental stress screening, part of verifying that each system performs as specified.",
   "Inspection and performance validation before documentation and approved product release.",
+];
+
+/** Photo per highlight. A placeholder where no supplied photo is known to show that area. */
+const IMAGES: (FacilityImage | Placeholder)[] = [
+  ph("Photo of the controlled cleanroom"),
+  "optical-assembly",
+  ph("Photo of the mechanical and electronics integration area"),
+  "ess-chamber",
+  "measuring-machine",
 ];
 
 export const FACILITY = {
@@ -25,7 +34,7 @@ export const FACILITY = {
     intro: HOME.facility.body,
   },
   cleanroom: HOME.atAGlance.figures[1],
-  highlights: HOME.facility.highlights.map((title, i) => ({ title, body: DETAIL[i], image: HIGHLIGHT_IMAGES[i] })),
+  highlights: HOME.facility.highlights.map((title, i) => ({ title, body: DETAIL[i], image: IMAGES[i] })),
   quality: {
     eyebrow: "Quality infrastructure",
     title: HOME.quality.closingLine,

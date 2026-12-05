@@ -6,9 +6,9 @@ const ROOT = path.resolve(__dirname, "../..");
 const BOXES: Record<string, [number, number]> = {
   "ess-chamber": [875, 1562],
   "optical-assembly": [909, 828],
-  "testing-inspection": [862, 828],
-  "mechanical-integration": [761, 729],
-  cleanroom: [1009, 729],
+  "test-kit": [862, 828],
+  "measuring-machine": [761, 729],
+  "optical-table-wide": [1009, 729],
 };
 
 describe("crop-facility", () => {

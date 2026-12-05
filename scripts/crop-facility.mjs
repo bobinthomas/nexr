@@ -14,9 +14,9 @@ const OUT = "public/images/facility";
 const BOXES = {
   "ess-chamber": [0, 0, 875, 1562],
   "optical-assembly": [880, 0, 909, 828],
-  "testing-inspection": [1794, 0, 862, 828],
-  "mechanical-integration": [880, 833, 761, 729],
-  cleanroom: [1647, 833, 1009, 729],
+  "test-kit": [1794, 0, 862, 828],
+  "measuring-machine": [880, 833, 761, 729],
+  "optical-table-wide": [1647, 833, 1009, 729], // same optical table as optical-assembly, another angle
 };
 
 fs.mkdirSync(OUT, { recursive: true });

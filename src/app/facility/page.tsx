@@ -3,6 +3,8 @@ import PageHero from "@/components/inner/PageHero";
 import ParallaxImage from "@/components/inner/ParallaxImage";
 import CtaBand from "@/components/shared/CtaBand";
 import Reveal from "@/components/ui/Reveal";
+import TextOrPlaceholder from "@/components/ui/TextOrPlaceholder";
+import { isPlaceholder } from "@/content/types";
 import Eyebrow from "@/components/ui/Eyebrow";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { FACILITY_IMAGES } from "@/content/facility-images";
@@ -31,18 +33,18 @@ export default function FacilityPage() {
       <section id="highlights" aria-label="Facility highlights" className="border-b border-nexr-hairline">
         <ol className="mx-auto max-w-page px-inset">
           {highlights.map((h, i) => {
-            const img = FACILITY_IMAGES[h.image];
-            const tall = img.height > img.width;
+            const img = isPlaceholder(h.image) ? null : FACILITY_IMAGES[h.image];
+            const tall = !!img && img.height > img.width;
+            const frame = `${tall ? "aspect-[4/5] lg:col-span-5" : "aspect-[4/3] lg:col-span-6"} ${i % 2 ? "lg:order-2 lg:col-start-7" : ""}`;
             return (
               <li key={h.title} data-highlight className="grid items-center gap-10 border-b border-nexr-hairline py-16 last:border-b-0 lg:grid-cols-12 lg:py-24">
-                <ParallaxImage
-                  src={img.src}
-                  alt={img.alt}
-                  width={img.width}
-                  height={img.height}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className={`${tall ? "aspect-[4/5] lg:col-span-5" : "aspect-[4/3] lg:col-span-6"} ${i % 2 ? "lg:order-2 lg:col-start-7" : ""}`}
-                />
+                {img ? (
+                  <ParallaxImage src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 50vw, 100vw" className={frame} />
+                ) : (
+                  <div className={`flex items-center justify-center border border-dashed border-nexr-hairline bg-nexr-panel p-6 ${frame}`}>
+                    <TextOrPlaceholder value={h.image} />
+                  </div>
+                )}
                 <Reveal className={`lg:col-span-5 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
                   <span className="type-eyebrow text-nexr-muted">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="type-h2 mt-4 uppercase text-nexr-text">{h.title}</h2>

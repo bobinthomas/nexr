@@ -14,7 +14,7 @@ type Props = {
 const base =
   "group inline-flex h-12 items-center gap-3 rounded-control px-6 type-small font-medium uppercase !tracking-[0.06em] transition-colors duration-300 ease-nexr disabled:cursor-not-allowed disabled:opacity-60";
 const variants = {
-  primary: "bg-nexr-accent text-white hover:bg-[#1d4fd0]",
+  primary: "bg-nexr-accent text-white hover:bg-nexr-accent/85",
   ghost: "border border-nexr-hairline text-nexr-text hover:border-nexr-accent-bright",
 };
 

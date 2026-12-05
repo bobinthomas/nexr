@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { motionReady } from "./motion-helpers";
 
 const FIGURES = ["65+", "1,200", "3", "5"];
 
@@ -46,14 +47,15 @@ test("first-half CTAs link correctly", async ({ page }) => {
 async function sectionTop(page: import("@playwright/test").Page, id: string) {
   return page.evaluate((id) => {
     const el = document.getElementById(id)!;
-    const outer = (el.closest(".pin-spacer") as HTMLElement | null) ?? el;
+    const outer = (el.closest("[data-pin-wrap]") as HTMLElement | null) ?? el;
     return outer.getBoundingClientRect().top + window.scrollY;
   }, id);
 }
 
-/** Motion is set up after the page goes idle; wait for all three pins before measuring. */
-const motionReady = (page: import("@playwright/test").Page) =>
-  page.waitForFunction(() => document.querySelectorAll(".pin-spacer").length === 3, null, { timeout: 10_000 });
+/** Sections held in place with position: sticky while their animation plays. */
+const heldSections = (page: import("@playwright/test").Page) =>
+  page.locator("[data-pin-stage]").evaluateAll((els) => els.filter((e) => getComputedStyle(e).position === "sticky").length);
+
 
 test.describe("desktop motion", () => {
   test.skip(({ isMobile }) => isMobile, "desktop only");
@@ -75,8 +77,9 @@ test.describe("desktop motion", () => {
   test("no more than three pinned sections", async ({ page }) => {
     await page.goto("/");
     await motionReady(page);
-    await page.waitForTimeout(500);
-    expect(await page.locator(".pin-spacer").count()).toBeLessThanOrEqual(3);
+    const held = await heldSections(page);
+    expect(held).toBeGreaterThan(0);
+    expect(held).toBeLessThanOrEqual(3);
   });
 
   test("quality ends on the closing line", async ({ page }) => {
@@ -85,7 +88,7 @@ test.describe("desktop motion", () => {
     const top = await sectionTop(page, "quality");
     const height = await page.evaluate(() => {
       const el = document.getElementById("quality")!;
-      return ((el.closest(".pin-spacer") as HTMLElement | null) ?? el).offsetHeight;
+      return ((el.closest("[data-pin-wrap]") as HTMLElement | null) ?? el).offsetHeight;
     });
     await page.evaluate((y) => window.scrollTo(0, y), top + height - 900);
     await page.waitForTimeout(1200);
@@ -104,7 +107,7 @@ test.describe("reduced motion layout", () => {
     await expect(cards).toHaveCount(5);
     const xs = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
     expect(new Set(xs).size).toBe(1);
-    expect(await page.locator("#product-domains").evaluate((el) => !!el.closest(".pin-spacer"))).toBe(false);
+    expect(await heldSections(page)).toBe(0);
   });
 });
 

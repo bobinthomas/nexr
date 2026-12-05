@@ -37,7 +37,7 @@ export const CAPABILITIES = {
     title: "FROM APPROVED SPECIFICATIONS TO PRECISION-BUILT SYSTEMS.",
     body: [
       "From approved specifications to precision-built systems, we deliver reliable manufacturing solutions.",
-      "The customer owns the design. We take it through five defined stages, from definition to acceptance, so every unit is built to the approved specification and stays fully traceable.",
+      "Every unit goes through five defined stages, from definition to acceptance, so it is built to the approved specification and stays fully traceable.",
     ],
   },
   process: {

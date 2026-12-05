@@ -16,8 +16,8 @@ type TypeRole = {
  * mobile/desktop are px sizes. A [min, vw, max] tuple makes that size fluid
  * (clamp), so long uppercase words still fit on 320px phones.
  */
-type Size = number | [number, number, number];
-const size = (v: Size) => (typeof v === "number" ? `${v}px` : `clamp(${v[0]}px, ${v[1]}vw, ${v[2]}px)`);
+type Size = number | [number, number, number] | string;
+const size = (v: Size) => (typeof v === "number" ? `${v}px` : typeof v === "string" ? v : `clamp(${v[0]}px, ${v[1]}vw, ${v[2]}px)`);
 const lead = (v: Size, lh: number) => (typeof v === "number" ? `${Math.round(v * lh)}px` : `${lh}`);
 
 const role = (
@@ -41,6 +41,9 @@ export const tokens = {
     panel: "#0E1114",
     panel2: "#161A1E",
     hairline: "#22272C",
+    /** Drawn line work: aperture blades and housing, faint drawing details. */
+    line: "#2C333A",
+    lineFaint: "#3A4249",
     textPrimary: "#F4F6F8",
     textSecondary: "#B8C0C7",
     textMuted: "#8A939B",
@@ -53,7 +56,10 @@ export const tokens = {
   typography: {
     desktopBreakpoint: "1024px",
     scale: {
-      display: role([30, 9.4, 64], [64, 8.4, 120], 0.96, "600", "-0.035em"),
+      /** Desktop size also follows the window height, so the hero always fits on screen. */
+      display: role([30, 9.4, 64], "clamp(48px, min(8.4vw, 11.5svh), 120px)", 0.96, "600", "-0.035em"),
+      /** Section headings inside a held (pinned) section: sized by window height. */
+      h2Held: role([24, 7.2, 32], "clamp(28px, min(3.9vw, 5svh), 52px)", 1.08, "600", "-0.03em"),
       h1: role([28, 8.6, 44], [44, 6.1, 88], 1.0, "600", "-0.03em"),
       h2: role([24, 7.2, 32], [32, 3.9, 56], 1.08, "600", "-0.03em"),
       h3: role(22, 28, 1.2, "600", "-0.02em"),
@@ -67,3 +73,20 @@ export const tokens = {
 } as const;
 
 export type TypeRoleName = keyof typeof tokens.typography.scale;
+
+/** "#4C8DFF" -> "76 141 255", for rgb(var(--x-rgb) / alpha) in CSS. */
+export const rgbTriplet = (hex: string) => {
+  const h = hex.replace("#", "");
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).join(" ");
+};
+
+/** CSS custom properties for every colour token: --nexr-<name> and --nexr-<name>-rgb. */
+export const colorVars = (): Record<string, string> => {
+  const vars: Record<string, string> = {};
+  for (const [name, hex] of Object.entries(tokens.colors)) {
+    const kebab = name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+    vars[`--nexr-${kebab}`] = hex;
+    vars[`--nexr-${kebab}-rgb`] = rgbTriplet(hex);
+  }
+  return vars;
+};

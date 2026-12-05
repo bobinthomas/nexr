@@ -21,7 +21,7 @@ export function JointBeams() {
         <div data-beam-right className="absolute right-0 top-1/2 h-px w-1/2 origin-right bg-gradient-to-l from-nexr-accent/10 to-nexr-accent-bright" />
         <span
           data-beam-node
-          className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nexr-accent-bright shadow-[0_0_24px_6px_rgba(76,141,255,0.55)]"
+          className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nexr-accent-bright shadow-[0_0_24px_6px_rgb(var(--nexr-accent-bright-rgb)/0.55)]"
         />
       </div>
       <p className="type-eyebrow mt-4 text-center text-nexr-text">NEXR Optronics</p>

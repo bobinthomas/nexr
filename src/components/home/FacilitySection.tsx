@@ -3,20 +3,13 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { HOME } from "@/content/home";
-import { FACILITY_IMAGES, HIGHLIGHT_IMAGES } from "@/content/facility-images";
+import { FACILITY_IMAGES, MOSAIC } from "@/content/facility-images";
 import CTAButton from "@/components/ui/CTAButton";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useScrollMotion } from "@/lib/motion";
 
-/** Mosaic cell placement on desktop, in HIGHLIGHT_IMAGES order. */
-const CELLS = [
-  "lg:col-span-5 lg:row-span-1",
-  "lg:col-span-4 lg:row-span-1",
-  "lg:col-span-3 lg:row-span-2",
-  "lg:col-span-4 lg:row-span-1",
-  "lg:col-span-5 lg:row-span-1",
-];
-const ORDER = [0, 1, 3, 2, 4]; // visual order: cleanroom, optical, ess (tall), mechanical, testing
+/** Desktop placement per MOSAIC entry: optical table wide, test chamber tall on the right, two below. */
+const CELLS = ["col-span-2 lg:col-span-7", "row-span-2 lg:col-span-5 lg:row-span-2", "lg:col-span-3", "lg:col-span-4"];
 
 export function FacilityMosaic() {
   const ref = useRef<HTMLDivElement>(null);
@@ -29,19 +22,18 @@ export function FacilityMosaic() {
 
   return (
     <div ref={ref} className="grid grid-cols-2 gap-3 lg:auto-rows-[240px] lg:grid-cols-12">
-      {ORDER.map((h, pos) => {
-        const key = HIGHLIGHT_IMAGES[h];
+      {MOSAIC.map(({ image: key, highlight }, pos) => {
         const img = FACILITY_IMAGES[key];
         return (
           <figure
             key={key}
-            className={`relative overflow-hidden bg-nexr-panel ${key === "ess-chamber" ? "row-span-2 aspect-[3/5] lg:aspect-auto" : "aspect-[4/3] lg:aspect-auto"} ${CELLS[pos]} ${pos === 0 ? "col-span-2 lg:col-span-5" : ""}`}
+            className={`relative overflow-hidden bg-nexr-panel ${key === "ess-chamber" ? "aspect-[3/5] lg:aspect-auto" : "aspect-[4/3] lg:aspect-auto"} ${CELLS[pos]}`}
           >
             <div data-parallax className="absolute inset-[-10%_0]">
               <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 40vw, 50vw" className="h-full w-full object-cover" />
             </div>
             <figcaption className="type-eyebrow absolute left-3 top-3 flex h-7 min-w-7 items-center justify-center rounded-full border border-nexr-text/40 bg-nexr-canvas/70 px-2 text-nexr-text">
-              {String(h + 1).padStart(2, "0")}
+              {String(highlight).padStart(2, "0")}
             </figcaption>
           </figure>
         );

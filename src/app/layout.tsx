@@ -5,6 +5,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { SITE } from "@/content/site";
 import { organizationJsonLd, pageMetadata } from "@/lib/seo";
+import { tokens } from "@/lib/tokens";
+import { PIN_SCRIPT } from "@/lib/motion-config";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,11 +19,15 @@ export const metadata: Metadata = {
   }),
 };
 
-export const viewport: Viewport = { themeColor: "#050607", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: tokens.colors.canvas, colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    // data-pin is set by PIN_SCRIPT before first paint, so React must not treat it as a mismatch.
+    <html lang="en-GB" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PIN_SCRIPT }} />
+      </head>
       <body className="bg-nexr-canvas text-nexr-text font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }} />
         <Header />

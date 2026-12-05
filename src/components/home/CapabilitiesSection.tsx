@@ -12,6 +12,9 @@ export default function CapabilitiesSection() {
   const s = HOME.capabilities;
 
   useScrollMotion(ref, ({ gsap }) => {
+    // Already on screen when animation starts: leave it, rather than hide it and play it again.
+    const grid = ref.current?.querySelector("[data-capability-grid]");
+    if (!grid || grid.getBoundingClientRect().top < window.innerHeight) return;
     gsap.from("[data-rail]", { scaleX: 0, duration: 1.2, scrollTrigger: { trigger: "[data-rail]", start: "top 85%" } });
     gsap.from("[data-capability]", {
       x: -56,

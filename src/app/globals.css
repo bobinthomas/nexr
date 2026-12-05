@@ -3,9 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --canvas: #050607;
-  --accent: #2563eb;
-  --accent-bright: #4c8dff;
+  /* Colour variables (--nexr-*) come from src/lib/tokens.ts via the Tailwind config. */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -14,22 +12,43 @@
 
 html {
   scroll-behavior: auto;
-  background: var(--canvas);
+  background: var(--nexr-canvas);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-bright);
+  outline: 2px solid var(--nexr-accent-bright);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: var(--nexr-accent);
+  color: var(--nexr-text-primary);
 }
 
 /* Animated transforms (scale, x offsets) must never create sideways scrolling. clip, unlike hidden, keeps sticky positioning working. */
 main {
   overflow-x: clip;
+}
+
+:root {
+  --inset: clamp(20px, 5.8vw, 84px);
+  --rail-card: clamp(300px, 30vw, 440px);
+}
+
+/*
+ * Held (pinned) sections: a wrapper reserves the scroll length, the stage
+ * sticks to the top. Set from the first paint (html[data-pin] comes from an
+ * inline script), so the page height never changes when animation starts.
+ */
+html[data-pin="on"] [data-pin-wrap] {
+  height: calc(100svh + var(--pin-length, 100svh));
+}
+html[data-pin="on"] [data-pin-stage] {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
 }
 
 h1,

@@ -7,11 +7,17 @@ test("capabilities shows four capabilities and the five stages", async ({ page }
   await expect(page.getByText("IF IT DOESN'T PASS, IT DOESN'T SHIP.").first()).toBeAttached();
 });
 
-test("facility shows five highlights with images and a certifications placeholder", async ({ page }) => {
+test("facility shows five highlights, a real photo only where one exists", async ({ page }) => {
   await page.goto("/facility");
   const highlights = page.locator("main [data-highlight]");
   await expect(highlights).toHaveCount(5);
-  for (let i = 0; i < 5; i++) await expect(highlights.nth(i).locator("img")).toHaveCount(1);
+  // No supplied photo shows the cleanroom or the integration area: those get a visible photo placeholder.
+  for (const i of [0, 2]) {
+    await expect(highlights.nth(i).locator("img")).toHaveCount(0);
+    await expect(highlights.nth(i).locator("[data-placeholder]")).toHaveCount(1);
+  }
+  for (const i of [1, 3, 4]) await expect(highlights.nth(i).locator("img")).toHaveCount(1);
+  await expect(highlights.nth(4).locator("img")).toHaveAttribute("src", /measuring-machine/);
   await expect(page.locator("#certifications [data-placeholder]")).toHaveCount(1);
 });
 

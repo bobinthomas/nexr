@@ -37,7 +37,7 @@ export const ECOSYSTEM = {
       {
         title: "PROGRESSIVE LOCALISATION",
         body: "Strengthening India's self-reliance in critical defence technologies.",
-        detail: "Over time, more of the assembly and production of each system moves into India.",
+        detail: "We aim to bring more of the assembly and production of each system into India over time.",
       },
     ],
   },
@@ -49,7 +49,7 @@ export const ECOSYSTEM = {
       { number: "01", title: "INITIAL DISCUSSION", body: "We start by understanding your technology, your programme and what you need built in India." },
       { number: "02", title: "SCOPE AND TECHNOLOGY TRANSFER", body: "Together we agree the scope of work and the technology transfer needed to manufacture against your approved specifications." },
       { number: "03", title: "INDUSTRIALISATION", body: "We plan the process, tooling and component procurement at our facility in Mahape, Navi Mumbai." },
-      { number: "04", title: "BUILD AND LOCALISE", body: "We build, verify and release product for your acceptance, and localise more of the work over time." },
+      { number: "04", title: "BUILD AND LOCALISE", body: "We build, verify and release product for your acceptance, and aim to localise more of the work over time." },
     ],
   },
 } as const;

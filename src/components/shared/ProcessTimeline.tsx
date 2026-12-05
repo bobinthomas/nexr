@@ -14,12 +14,13 @@ type Props = { stages: readonly Item[]; pinned?: boolean; closingLine?: string }
 export default function ProcessTimeline({ stages, pinned = false, closingLine }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useScrollMotion(ref, ({ gsap, desktop }) => {
+  useScrollMotion(ref, ({ gsap, desktop, pin }) => {
     if (!desktop || !ref.current) return;
-    const section = ref.current.closest("section") ?? ref.current;
+    // Held by CSS when `pinned` and the window allows it; the scroll through the wrapper drives the timeline.
+    const wrap = pinned && pin ? ref.current.closest("[data-pin-wrap]") : null;
     const tl = gsap.timeline({
-      scrollTrigger: pinned
-        ? { trigger: section, start: "top top", end: "+=100%", pin: true, scrub: 0.6 }
+      scrollTrigger: wrap
+        ? { trigger: wrap, start: "top top", end: "bottom bottom", scrub: 0.6 }
         : { trigger: ref.current, start: "top 80%", end: "bottom 50%", scrub: 0.6 },
     });
     tl.fromTo("[data-process-fill]", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0);
@@ -32,23 +33,24 @@ export default function ProcessTimeline({ stages, pinned = false, closingLine }:
 
   return (
     <div ref={ref}>
-      <div aria-hidden="true" className="relative hidden h-px bg-nexr-hairline md:block">
-        <div data-process-fill className="absolute inset-0 origin-left bg-nexr-accent-bright shadow-[0_0_12px_rgba(76,141,255,0.7)]" />
+      <div aria-hidden="true" className="relative hidden h-px bg-nexr-hairline lg:block">
+        <div data-process-fill className="absolute inset-0 origin-left bg-nexr-accent-bright shadow-[0_0_12px_rgb(var(--nexr-accent-bright-rgb)/0.7)]" />
       </div>
-      <ol className="grid gap-8 border-l border-nexr-hairline pl-6 md:grid-cols-5 md:gap-6 md:border-l-0 md:pl-0">
+      <ol className="grid gap-8 border-l border-nexr-hairline pl-6 lg:grid-cols-5 lg:gap-6 lg:border-l-0 lg:pl-0">
         {stages.map((s) => (
-          <li key={s.title} data-process-stage className="relative md:pt-10">
-            <span aria-hidden="true" className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-nexr-accent-bright bg-nexr-canvas md:-top-[5px] md:left-0">
-              <span data-process-glow className="absolute inset-[-1px] rounded-full bg-nexr-accent-bright shadow-[0_0_14px_rgba(76,141,255,0.9)]" />
+          <li key={s.title} data-process-stage className="relative lg:pt-10 pin:pt-6">
+            <span aria-hidden="true" className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-nexr-accent-bright bg-nexr-canvas lg:-top-[5px] lg:left-0">
+              <span data-process-glow className="absolute inset-[-1px] rounded-full bg-nexr-accent-bright shadow-[0_0_14px_rgb(var(--nexr-accent-bright-rgb)/0.9)]" />
             </span>
             <span className="type-eyebrow text-nexr-muted">{s.number}</span>
-            <h3 className="type-h3 mt-3 text-nexr-text">{s.title}</h3>
+            {/* Body size between 1024 and 1280px so long single words ("INDUSTRIALISE") fit a fifth of the row. */}
+            <h3 className="type-h3 mt-3 text-nexr-text lg:type-body lg:font-semibold xl:type-h3">{s.title}</h3>
             <p className="type-small mt-3 text-nexr-text-2">{s.body}</p>
           </li>
         ))}
       </ol>
       {closingLine ? (
-        <p data-process-closing className="type-h2 mt-14 origin-left text-nexr-text md:mt-16">
+        <p data-process-closing className="type-h2 mt-14 origin-left text-nexr-text md:mt-16 pin:mt-8 pin:type-h2-held">
           {closingLine}
         </p>
       ) : null}

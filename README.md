@@ -75,7 +75,7 @@ The site is currently a review preview: every page is `noindex`, and `robots.txt
 2. Set `SITE.indexable = true` in `src/content/site.ts` (this switches the robots meta and `robots.txt`), and remove the `X-Robots-Tag` header from `next.config.ts` and `public/_headers`.
 3. Verify the domain in Resend, then set `PARTNER_FROM` (an address on that domain) and `PARTNER_TO`.
 4. Register Cloudflare Turnstile for the real hostname and set both Turnstile keys.
-5. Replace the placeholder blues (`accent`, `accentBright` in `src/lib/tokens.ts`) with the blue from the X in the NEXR logo, swap the temporary wordmark in `src/components/layout/Logo.tsx` and `src/app/icon.svg` for the real logo, run `node scripts/make-og.mjs`, and rerun `pnpm test` (the contrast test checks the new blues).
+5. Replace the placeholder blues (`accent`, `accentBright` in `src/lib/tokens.ts`) with the blue from the X in the NEXR logo, swap the temporary wordmark in `src/components/layout/Logo.tsx` and `src/app/icon.svg` for the real logo, run `pnpm make:brand`, and rerun `pnpm test` (the contrast test checks the new blues).
 6. Replace the facility photos with full-size originals if the client has them (`assets/source/`, then `node scripts/crop-facility.mjs` or swap files in `public/images/facility/`).
 7. Fill every client detail until `pnpm check:placeholders --strict` passes, or remove sections whose details will not come.
 8. Run PageSpeed on the live site and record the scores here.

@@ -14,20 +14,20 @@ export default function HeroSection() {
   const ref = useRef<HTMLElement>(null);
   const { hero } = HOME;
 
-  useScrollMotion(ref, ({ gsap, desktop }) => {
+  useScrollMotion(ref, ({ gsap, pin }) => {
     const aperture = ref.current?.querySelector("[data-aperture]");
-    if (!aperture) return;
+    const wrap = ref.current?.closest("[data-pin-wrap]");
+    if (!aperture || !wrap) return;
     const iris = { o: START_OPENNESS };
     const apply = () => setApertureOpenness(aperture, iris.o);
 
-    if (!desktop) {
+    if (!pin) {
       gsap.to(iris, { o: 1, duration: 1.8, delay: 0.2, onUpdate: apply });
-      return;
+      return () => setApertureOpenness(aperture, START_OPENNESS);
     }
 
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: ref.current, start: "top top", end: "+=100%", scrub: 0.6, pin: true },
-    });
+    // Held by CSS (sticky stage inside a taller wrapper); the scroll through the wrapper drives the timeline.
+    const tl = gsap.timeline({ scrollTrigger: { trigger: wrap, start: "top top", end: "bottom bottom", scrub: 0.6 } });
     tl.to(iris, { o: 1, ease: "none", duration: 1, onUpdate: apply }, 0)
       .fromTo("[data-aperture-wrap]", { scale: 0.92 }, { scale: 1.08, ease: "none", duration: 1 }, 0)
       .fromTo("[data-aperture-glow]", { opacity: 0.5 }, { opacity: 1, ease: "none", duration: 1 }, 0)
@@ -36,7 +36,8 @@ export default function HeroSection() {
   });
 
   return (
-    <section ref={ref} id="hero" className="relative flex min-h-[100svh] items-center overflow-hidden">
+    <div data-pin-wrap style={{ "--pin-length": "100svh" } as React.CSSProperties}>
+    <section ref={ref} id="hero" data-pin-stage className="relative flex min-h-[100svh] items-center overflow-hidden">
       <MeasureGrid />
       <div
         data-aperture-wrap
@@ -45,8 +46,7 @@ export default function HeroSection() {
         <Aperture openness={START_OPENNESS} idPrefix="hero" className="aspect-square w-full" />
       </div>
 
-      <div data-hero-copy className="relative mx-auto w-full max-w-page px-inset pb-20 pt-32">
-        <p className="type-eyebrow mb-6 text-nexr-muted">NEXR Optronics</p>
+      <div data-hero-copy className="relative mx-auto w-full max-w-page px-inset pb-16 pt-28 pin:pb-6 pin:pt-[72px]">
         <h1 className="type-display max-w-[14ch] text-nexr-text">
           <Words text={hero.headline} />
         </h1>
@@ -70,5 +70,6 @@ export default function HeroSection() {
         <span className="h-10 w-px bg-gradient-to-b from-nexr-muted to-transparent" />
       </div>
     </section>
+    </div>
   );
 }

@@ -1,8 +1,9 @@
 import type { DomainSlug } from "@/content/types";
+import { tokens } from "@/lib/tokens";
 
-const LINE = "#B8C0C7";
-const BLUE = "#4C8DFF";
-const FAINT = "#3A4249";
+const LINE = tokens.colors.textSecondary;
+const BLUE = tokens.colors.accentBright;
+const FAINT = tokens.colors.lineFaint;
 
 /** Paths marked data-draw can be drawn in with stroke-dashoffset (pathLength is 1). */
 const d = { pathLength: 1, "data-draw": "" } as const;
@@ -84,7 +85,7 @@ function Surveillance() {
   return (
     <>
       {/* scanning arcs */}
-      <path d="M200 96 L330 40 A142 142 0 0 1 330 152 Z" fill="rgba(76,141,255,0.08)" stroke="none" />
+      <path d="M200 96 L330 40 A142 142 0 0 1 330 152 Z" fill={BLUE} fillOpacity="0.08" stroke="none" />
       <path {...d} d="M262 69 A68 68 0 0 1 262 123" stroke={BLUE} />
       <path {...d} d="M296 54 A104 104 0 0 1 296 138" stroke={BLUE} strokeOpacity="0.6" />
       <path {...d} d="M330 40 A142 142 0 0 1 330 152" stroke={BLUE} strokeOpacity="0.35" />

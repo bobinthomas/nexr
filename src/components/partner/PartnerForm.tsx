@@ -8,6 +8,9 @@ import CTAButton from "@/components/ui/CTAButton";
 import Turnstile from "./Turnstile";
 
 type Field = Exclude<keyof PartnerPayload, "website" | "turnstileToken">;
+/** Spam trap. A neutral name that browser autofill has no reason to fill. */
+const TRAP_NAME = "nexr_check";
+
 const ORDER: Field[] = ["fullName", "organisation", "role", "email", "phone", "enquiryType", "message"];
 const EMPTY: Record<Field, string> = { fullName: "", organisation: "", role: "", email: "", phone: "", enquiryType: "", message: "" };
 
@@ -43,7 +46,7 @@ export default function PartnerForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (sending.current) return;
-    const website = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+    const website = (e.currentTarget.elements.namedItem(TRAP_NAME) as HTMLInputElement | null)?.value ?? "";
     const payload = normalisePartner({ ...values, website, turnstileToken: token });
     const errs = validatePartner(payload);
     setErrors(errs);
@@ -105,7 +108,8 @@ export default function PartnerForm() {
   });
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-6 sm:grid-cols-2">
+    // method/action matter only before hydration or without JavaScript: a POST keeps personal details out of the URL.
+    <form ref={formRef} onSubmit={onSubmit} method="post" action="/api/partner" noValidate className="grid gap-6 sm:grid-cols-2">
       {field("fullName", <input {...aria("fullName")} autoComplete="name" value={values.fullName} onChange={set("fullName")} className={`${control} h-12`} />)}
       {field("organisation", <input {...aria("organisation")} autoComplete="organization" value={values.organisation} onChange={set("organisation")} className={`${control} h-12`} />)}
       {field("role", <input {...aria("role")} autoComplete="organization-title" value={values.role} onChange={set("role")} className={`${control} h-12`} />)}
@@ -125,9 +129,9 @@ export default function PartnerForm() {
       {field("message", <textarea {...aria("message")} rows={7} value={values.message} onChange={set("message")} className={`${control} py-3`} />)}
 
       {/* Honeypot: hidden from people, filled by bots. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="partner-website">Website</label>
-        <input id="partner-website" name="website" tabIndex={-1} autoComplete="off" />
+      <div aria-hidden="true" data-trap className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="partner-check">Leave this empty</label>
+        <input id="partner-check" name={TRAP_NAME} tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="sm:col-span-2">
