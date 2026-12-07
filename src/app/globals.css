@@ -151,7 +151,7 @@ h3 {
 }
 
 .v2-theme {
-  font-family: var(--font-v2-body), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-urbanist), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 .v2-theme h1,
 .v2-theme h2,
@@ -161,104 +161,5 @@ h3 {
 .v2-theme .type-h2,
 .v2-theme .type-h2-held,
 .v2-theme .type-h3 {
-  font-family: var(--font-v2-display), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-}
-
-@property --nexr-border-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes nexr-border-spin {
-  to {
-    --nexr-border-angle: 360deg;
-  }
-}
-
-.nexr-glow-card {
-  position: relative;
-  transition:
-    transform 0.45s var(--ease),
-    box-shadow 0.45s var(--ease);
-}
-.nexr-glow-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(
-    from var(--nexr-border-angle),
-    transparent 0deg,
-    var(--nexr-accent) 60deg,
-    var(--nexr-accent-bright) 120deg,
-    var(--nexr-accent-ice) 160deg,
-    var(--nexr-accent-bright) 200deg,
-    transparent 260deg,
-    transparent 360deg
-  );
-  -webkit-mask:
-    linear-gradient(var(--nexr-text-primary) 0 0) content-box,
-    linear-gradient(var(--nexr-text-primary) 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s var(--ease);
-}
-.nexr-glow-card:hover,
-.nexr-glow-card:focus-within {
-  box-shadow: 0 12px 36px -12px rgb(var(--nexr-accent-bright-rgb) / 0.35);
-}
-.nexr-glow-card:hover::before,
-.nexr-glow-card:focus-within::before {
-  opacity: 1;
-  animation: nexr-border-spin 2.6s linear infinite;
-}
-
-@keyframes nexr-cta-shimmer {
-  0% {
-    transform: translateX(-120%) skewX(-18deg);
-  }
-  100% {
-    transform: translateX(220%) skewX(-18deg);
-  }
-}
-
-.nexr-cta-btn {
-  position: relative;
-  overflow: hidden;
-  transition:
-    transform 0.4s var(--ease),
-    box-shadow 0.4s var(--ease);
-}
-.nexr-cta-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgb(var(--nexr-text-primary-rgb) / 0.42),
-    transparent
-  );
-  transform: translateX(-120%) skewX(-18deg);
-  pointer-events: none;
-}
-.nexr-cta-btn:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 10px 30px -6px rgb(var(--nexr-accent-bright-rgb) / 0.55);
-}
-.nexr-cta-btn:hover::after {
-  animation: nexr-cta-shimmer 0.85s var(--ease);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nexr-glow-card:hover::before,
-  .nexr-glow-card:focus-within::before,
-  .nexr-cta-btn:hover::after {
-    animation: none;
-  }
+  font-family: var(--font-urbanist), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }

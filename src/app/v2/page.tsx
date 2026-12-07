@@ -9,6 +9,7 @@ import {
   V2EcosystemSection,
   V2FinalCtaSection,
   V2Footer,
+  V2JointVisionSection,
 } from "@/components/v2/V2LowerSections";
 
 export const metadata: Metadata = pageMetadata({
@@ -26,6 +27,7 @@ export default function HomeV2Page() {
         <V2HeroSection />
         <V2WhoWeAreAndGlance />
         <V2CapabilitiesBento />
+        <V2JointVisionSection />
         <V2EcosystemSection />
         <V2ProductDomainsDeck />
         {/* Facility and Quality sections hidden */}

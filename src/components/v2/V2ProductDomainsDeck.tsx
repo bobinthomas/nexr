@@ -67,7 +67,7 @@ export default function V2ProductDomainsDeck() {
             <article
               key={item.number}
               data-req-card
-              className="nexr-glow-card flex flex-col justify-between rounded-[14px] border border-nexr-hairline bg-nexr-slate-card p-7 hover:-translate-y-1"
+              className="flex flex-col justify-between rounded-[14px] border border-nexr-hairline bg-nexr-slate-card p-7"
             >
               <div>
                 <span className="font-mono text-[12px] font-medium text-nexr-muted">
@@ -88,13 +88,13 @@ export default function V2ProductDomainsDeck() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={s.primaryCta.href}
-              className="nexr-cta-btn type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink"
+              className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
             >
               {s.primaryCta.label} →
             </Link>
             <Link
               href={s.secondaryCta.href}
-              className="nexr-cta-btn type-small inline-flex items-center gap-2 rounded-full border border-nexr-hairline bg-nexr-slate-card px-6 py-3 font-medium text-nexr-text hover:border-nexr-accent-bright"
+              className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-hairline bg-nexr-slate-card px-6 py-3 font-medium text-nexr-text transition-colors hover:border-nexr-accent-bright"
             >
               {s.secondaryCta.label}
             </Link>

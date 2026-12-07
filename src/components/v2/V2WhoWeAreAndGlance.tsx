@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { FACILITY_IMAGES } from "@/content/facility-images";
 import { HOME_V2 } from "@/content/home-v2";
 import { useScrollMotion } from "@/lib/motion";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
@@ -58,12 +57,11 @@ export default function V2WhoWeAreAndGlance() {
     if (media) {
       gsap.fromTo(
         media,
-        { scale: 0.93, y: 24 },
+        { scale: 1.06 },
         {
           scale: 1,
-          y: 0,
           ease: "none",
-          scrollTrigger: { trigger: media, start: "top 92%", end: "top 40%", scrub: true },
+          scrollTrigger: { trigger: media, start: "top 92%", end: "top 35%", scrub: true },
         }
       );
     }
@@ -99,41 +97,47 @@ export default function V2WhoWeAreAndGlance() {
         </div>
       </div>
 
-      {/* 03. Brand Positioning (left) + Optical Bench Image (right) */}
-      <div className="mx-auto max-w-page px-inset py-20 lg:py-24">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div data-apple-rise className="lg:col-span-6">
-            <GradientHeading
-              as="h2"
-              text={positioning.headline}
-              className="type-h1 max-w-[16ch]"
-            />
-            <div className="mt-5 space-y-3 text-nexr-ink-2">
-              {positioning.body.map((p) => (
-                <p key={p} className="type-body-lg max-w-[44ch]">
-                  {p}
-                </p>
-              ))}
-            </div>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href={positioning.cta.href}
-                className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
-              >
-                {positioning.cta.label} →
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div data-apple-media className="nexr-duotone-blue overflow-hidden rounded-[12px] border border-nexr-studio-border">
-              <Image
-                src={FACILITY_IMAGES["optical-table-wide"].src}
-                alt={FACILITY_IMAGES["optical-table-wide"].alt}
-                width={FACILITY_IMAGES["optical-table-wide"].width}
-                height={FACILITY_IMAGES["optical-table-wide"].height}
-                className="h-[280px] w-full object-cover md:h-[380px]"
+      {/* 03. Aligned 50/50 Split within page frame: Positioning (left) + Full Multispectral Image (right) */}
+      <div className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-page px-inset">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div data-apple-rise className="lg:col-span-6">
+              <GradientHeading
+                as="h2"
+                text={positioning.headline}
+                tone="light"
+                gradientWords={2}
+                className="type-h1"
               />
+              <div className="mt-5 space-y-3 text-nexr-ink-2">
+                {positioning.body.map((p) => (
+                  <p key={p} className="type-body-lg max-w-[44ch]">
+                    {p}
+                  </p>
+                ))}
+              </div>
+              <div className="mt-8">
+                <Link
+                  href={positioning.cta.href}
+                  className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+                >
+                  {positioning.cta.label} →
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="nexr-duotone-blue overflow-hidden rounded-[12px] border border-nexr-studio-border">
+                <div data-apple-media className="w-full">
+                  <Image
+                    src="/images/v2/multispectral.webp"
+                    alt="Multispectral electro-optic imaging system"
+                    width={3131}
+                    height={1722}
+                    className="h-auto w-full object-contain"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>

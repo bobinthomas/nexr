@@ -77,35 +77,15 @@ export default function V2CapabilitiesBento() {
               <article
                 key={item.number}
                 data-bento-card
-                className="nexr-glow-card group relative flex flex-col justify-between overflow-hidden rounded-[16px] border border-nexr-hairline bg-nexr-slate-card p-8 hover:-translate-y-1"
+                className="flex flex-col justify-between overflow-hidden rounded-[16px] border border-nexr-hairline bg-nexr-slate-card p-8"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-nexr-hairline bg-nexr-slate-dark px-3 py-1 font-mono text-[11px] font-medium text-nexr-text-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-nexr-accent-bright" aria-hidden="true" />
-                      {item.number}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-nexr-hairline bg-nexr-slate-dark text-nexr-text transition-transform duration-300 group-hover:translate-x-0.5"
-                    >
-                      →
-                    </span>
-                  </div>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-nexr-hairline bg-nexr-slate-dark px-3 py-1 font-mono text-[11px] font-medium text-nexr-text-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-nexr-accent-bright" aria-hidden="true" />
+                    {item.number}
+                  </span>
                   <h3 className="type-h3 mt-8 text-nexr-text">{formatHeading(item.title)}</h3>
                   <p className="type-body mt-3 max-w-[42ch] text-nexr-text-2">{item.body}</p>
-                </div>
-
-                <div className="mt-8 flex items-center justify-between border-t border-nexr-hairline pt-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-nexr-muted">
-                    PRECISION EXECUTION
-                  </span>
-                  <Link
-                    href={HOME_V2.capabilities.cta.href}
-                    className="type-small font-medium text-nexr-accent-bright hover:underline"
-                  >
-                    View Details →
-                  </Link>
                 </div>
               </article>
             );

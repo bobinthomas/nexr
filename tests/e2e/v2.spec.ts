@@ -10,10 +10,10 @@ test("v2 preview renders Draft A Google Doc copy with no console errors", async 
   const res = await page.goto("/v2");
   expect(res?.status()).toBe(200);
 
-  await expect(page.locator("h1")).toContainText("Vision is a Strategic Advantage.");
-  await expect(page.getByText("Defence Optronics & Build-to-Print Manufacturing.")).toBeVisible();
+  await expect(page.locator("h1")).toContainText("Defence Optronics. Precision Engineered");
+  await expect(page.getByText("Advanced electro-optical technologies and specialised Build-to-Print manufacturing.")).toBeVisible();
   await expect(page.getByText("Explore neXr")).toBeVisible();
-  await expect(page.getByText("The Multispectral Era of Defence.")).toBeVisible();
+  await expect(page.getByText("Vision. Engineered for Advantage")).toBeVisible();
   await expect(page.getByText("KIRO")).toBeVisible();
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);

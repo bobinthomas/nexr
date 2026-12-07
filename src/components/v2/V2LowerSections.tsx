@@ -23,9 +23,89 @@ const JV_LOGOS = [
   { name: "Rayonix", src: "/images/v2/logos/rayonix.webp" },
 ];
 
+export function V2JointVisionSection() {
+  const jvRef = useRef<HTMLElement>(null);
+  const { jointVision } = HOME_V2;
+
+  useScrollMotion(jvRef, ({ gsap }) => {
+    const body = jvRef.current?.querySelector<HTMLElement>("[data-jv-body]");
+    if (!body) return;
+    gsap.fromTo(
+      body,
+      { y: 28, opacity: 0.2 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.85,
+        ease: "expo.out",
+        scrollTrigger: { trigger: jvRef.current, start: "top 80%", once: true },
+      }
+    );
+  });
+
+  return (
+    <section ref={jvRef} className="relative overflow-hidden border-t border-nexr-hairline bg-nexr-canvas py-24 text-nexr-text lg:py-32">
+      <Image
+        src="/images/v2/joint-vision-bg.webp"
+        alt=""
+        fill
+        aria-hidden="true"
+        className="pointer-events-none z-0 object-cover opacity-55"
+      />
+      {/* Subtle blue gradient tinge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-tr from-nexr-accent/35 via-nexr-accent-bright/15 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-nexr-canvas/85 via-nexr-canvas/65 to-nexr-canvas/55"
+      />
+
+      <div data-jv-body className="relative z-10 mx-auto max-w-page px-inset">
+        <div className="grid items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <GradientHeading
+              as="h2"
+              text={jointVision.headline}
+              tone="dark"
+              className="type-h1"
+            />
+            <p className="type-body-lg mt-4 max-w-[44ch] text-nexr-text-2">{jointVision.body}</p>
+          </div>
+          <div className="flex flex-col items-start gap-5 lg:col-span-6 lg:items-end">
+            <div className="grid w-full max-w-[440px] grid-cols-2 gap-4">
+              {JV_LOGOS.map((logo) => (
+                <div
+                  key={logo.name}
+                  className="flex h-[88px] items-center justify-center rounded-[12px] border border-nexr-studio-border bg-white p-5"
+                >
+                  <Image
+                    src={logo.src}
+                    alt={logo.name}
+                    width={180}
+                    height={56}
+                    className="max-h-10 w-auto object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+            <Link
+              href={jointVision.cta.href}
+              className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+            >
+              {jointVision.cta.label} →
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function V2EcosystemSection() {
   const ecoRef = useRef<HTMLElement>(null);
-  const { ecosystem, jointVision } = HOME_V2;
+  const { ecosystem } = HOME_V2;
 
   useScrollMotion(ecoRef, ({ gsap, desktop }) => {
     if (!ecoRef.current) return;
@@ -66,43 +146,6 @@ export function V2EcosystemSection() {
   return (
     <section ref={ecoRef} className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-28">
       <div className="mx-auto max-w-page px-inset">
-        {/* 06. A Joint Vision */}
-        <div className="mb-20 grid items-end gap-8 border-b border-nexr-studio-border pb-16 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <GradientHeading
-              as="h2"
-              text={jointVision.headline}
-              tone="light"
-              className="type-h1"
-            />
-            <p className="type-body-lg mt-4 max-w-[44ch] text-nexr-ink-2">{jointVision.body}</p>
-          </div>
-          <div className="flex flex-col items-start gap-5 lg:col-span-6 lg:items-end">
-            <div className="grid w-full max-w-[440px] grid-cols-2 gap-4">
-              {JV_LOGOS.map((logo) => (
-                <div
-                  key={logo.name}
-                  className="nexr-glow-card flex h-[88px] items-center justify-center rounded-[12px] border border-nexr-studio-border bg-white p-5 hover:-translate-y-0.5"
-                >
-                  <Image
-                    src={logo.src}
-                    alt={logo.name}
-                    width={180}
-                    height={56}
-                    className="max-h-10 w-auto object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-            <Link
-              href={jointVision.cta.href}
-              className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
-            >
-              {jointVision.cta.label} →
-            </Link>
-          </div>
-        </div>
-
         {/* 07. International Technology Ecosystem */}
         <div className="grid items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -129,7 +172,7 @@ export function V2EcosystemSection() {
             <div
               key={name}
               data-eco-card
-              className="nexr-glow-card flex min-h-[156px] flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-white p-7 hover:-translate-y-1"
+              className="flex min-h-[156px] flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-white p-7"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[12px] font-medium text-nexr-accent-ink">
@@ -482,13 +525,13 @@ export function V2FinalCtaSection() {
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
             href={HOME_V2.finalCta.primaryCta.href}
-            className="nexr-cta-btn type-small inline-flex items-center gap-2 rounded-full bg-nexr-ink px-8 py-4 font-medium text-white"
+            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-ink px-8 py-4 font-medium text-white transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
           >
             {HOME_V2.finalCta.primaryCta.label} →
           </Link>
           <Link
             href={HOME_V2.finalCta.secondaryCta.href}
-            className="nexr-cta-btn type-small inline-flex items-center gap-2 rounded-full border border-nexr-ink/25 bg-white/85 px-8 py-4 font-medium text-nexr-ink hover:bg-white"
+            className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-ink/25 bg-white/85 px-8 py-4 font-medium text-nexr-ink transition-colors hover:bg-white"
           >
             {HOME_V2.finalCta.secondaryCta.label}
           </Link>

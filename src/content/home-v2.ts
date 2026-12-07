@@ -6,8 +6,8 @@ import type { Cta, DomainSlug, Item } from "./types";
  */
 export const HOME_V2 = {
   hero: {
-    headline: "VISION IS A STRATEGIC ADVANTAGE.",
-    subline: "Defence Optronics & Build-to-Print Manufacturing.",
+    headline: "Defence Optronics. Precision Engineered",
+    subline: "Advanced electro-optical technologies and specialised Build-to-Print manufacturing.",
     primaryCta: { label: "Explore neXr", href: "/about" } satisfies Cta,
   },
 
@@ -18,7 +18,7 @@ export const HOME_V2 = {
   ],
 
   positioning: {
-    headline: "THE MULTISPECTRAL ERA OF DEFENCE.",
+    headline: "Vision. Engineered for Advantage",
     body: [
       "Modern defence is increasingly defined by the ability to sense and operate beyond the visible spectrum.",
       "At neXr Optronics, we bring together advanced electro-optical technologies and specialised engineering expertise to address the evolving demands of defence and security.",
