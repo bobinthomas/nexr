@@ -73,10 +73,10 @@ export const tokens = {
     desktopBreakpoint: "1024px",
     scale: {
       /** Desktop size also follows the window height, so the hero always fits on screen. */
-      display: role([30, 9.4, 64], "clamp(48px, min(8.4vw, 11.5svh), 120px)", 0.96, "600", "-0.035em"),
+      display: role([30, 9.4, 64], "clamp(48px, min(8.4vw, 11.5svh), 72px)", 0.96, "600", "-0.035em"),
       /** Section headings inside a held (pinned) section: sized by window height. */
       h2Held: role([24, 7.2, 32], "clamp(28px, min(3.9vw, 5svh), 52px)", 1.08, "600", "-0.03em"),
-      h1: role([28, 8.6, 44], [44, 6.1, 88], 1.0, "600", "-0.03em"),
+      h1: role([28, 8.6, 44], [44, 6.1, 72], 1.0, "600", "-0.03em"),
       h2: role([24, 7.2, 32], [32, 3.9, 56], 1.08, "600", "-0.03em"),
       h3: role(22, 28, 1.2, "600", "-0.02em"),
       bodyLg: role(18, 20, 1.5, "400", "0em"),

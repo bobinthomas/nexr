@@ -97,11 +97,11 @@ export default function V2WhoWeAreAndGlance() {
         </div>
       </div>
 
-      {/* 03. Aligned 50/50 Split within page frame: Positioning (left) + Full Multispectral Image (right) */}
+      {/* 03. Bordered 50/50 Split within page frame */}
       <div className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-page px-inset">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div data-apple-rise className="lg:col-span-6">
+          <div className="grid items-center border border-nexr-studio-border bg-white lg:grid-cols-12">
+            <div data-apple-rise className="p-6 lg:col-span-6">
               <GradientHeading
                 as="h2"
                 text={positioning.headline}
@@ -127,13 +127,13 @@ export default function V2WhoWeAreAndGlance() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="nexr-duotone-blue overflow-hidden rounded-[12px] border border-nexr-studio-border">
+              <div className="nexr-duotone-blue overflow-hidden">
                 <div data-apple-media className="w-full">
                   <Image
                     src="/images/v2/multispectral.webp"
                     alt="Multispectral electro-optic imaging system"
-                    width={3131}
-                    height={1722}
+                    width={977}
+                    height={757}
                     className="h-auto w-full object-contain"
                   />
                 </div>
