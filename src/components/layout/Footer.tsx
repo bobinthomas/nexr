@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CONTACT, NAV, PARENTS, PARTNER_CTA, SITE, type Parent } from "@/content/site";
 import { isPlaceholder } from "@/content/types";
 import TextOrPlaceholder from "@/components/ui/TextOrPlaceholder";
@@ -21,6 +24,8 @@ function ParentCredit({ parent }: { parent: Parent }) {
 }
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/v2") || pathname?.startsWith("/v3")) return null;
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-nexr-hairline bg-nexr-canvas">

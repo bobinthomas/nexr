@@ -75,4 +75,91 @@ h3 {
     transform: none;
     transition: none;
   }
+  .nexr-gradient-text,
+  .nexr-gradient-text-dark {
+    animation: none;
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes nexr-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.nexr-gradient-text {
+  background-image: linear-gradient(
+    110deg,
+    var(--nexr-grad-start) 0%,
+    var(--nexr-grad-mid) 35%,
+    var(--nexr-grad-end) 65%,
+    var(--nexr-grad-start) 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nexr-gradient-shift 9s ease-in-out infinite;
+}
+
+.nexr-gradient-text-dark {
+  background-image: linear-gradient(
+    110deg,
+    var(--nexr-accent-bright) 0%,
+    var(--nexr-accent-ice) 40%,
+    var(--nexr-text-primary) 70%,
+    var(--nexr-accent-bright) 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nexr-gradient-shift 9s ease-in-out infinite;
+}
+
+/* Cyan-blue duotone treatment using the accent-bright token */
+.nexr-duotone-blue {
+  position: relative;
+  background-color: var(--nexr-canvas);
+}
+.nexr-duotone-blue img {
+  filter: grayscale(100%) contrast(1.22) brightness(1.04);
+}
+.nexr-duotone-blue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--nexr-accent-bright);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.nexr-duotone-blue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgb(var(--nexr-accent-bright-rgb) / 0.22), transparent 65%);
+  mix-blend-mode: screen;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.v2-theme {
+  font-family: var(--font-v2-body), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.v2-theme h1,
+.v2-theme h2,
+.v2-theme h3,
+.v2-theme .type-display,
+.v2-theme .type-h1,
+.v2-theme .type-h2,
+.v2-theme .type-h2-held,
+.v2-theme .type-h3 {
+  font-family: var(--font-v2-display), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
