@@ -82,7 +82,7 @@ export function V2EcosystemSection() {
               {JV_LOGOS.map((logo) => (
                 <div
                   key={logo.name}
-                  className="flex h-[88px] items-center justify-center rounded-[12px] border border-nexr-studio-border bg-white p-5"
+                  className="nexr-glow-card flex h-[88px] items-center justify-center rounded-[12px] border border-nexr-studio-border bg-white p-5 hover:-translate-y-0.5"
                 >
                   <Image
                     src={logo.src}
@@ -129,7 +129,7 @@ export function V2EcosystemSection() {
             <div
               key={name}
               data-eco-card
-              className="flex min-h-[156px] flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-white p-7"
+              className="nexr-glow-card flex min-h-[156px] flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-white p-7 hover:-translate-y-1"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[12px] font-medium text-nexr-accent-ink">
@@ -429,24 +429,66 @@ export function V2QualityAndCtaSection() {
 }
 
 export function V2FinalCtaSection() {
+  const ctaRef = useRef<HTMLElement>(null);
+
+  useScrollMotion(ctaRef, ({ gsap }) => {
+    const ring = ctaRef.current?.querySelector<HTMLElement>("[data-cta-ring]");
+    const body = ctaRef.current?.querySelector<HTMLElement>("[data-cta-body]");
+    if (ring) {
+      gsap.fromTo(
+        ring,
+        { scale: 0.45, opacity: 0.1 },
+        {
+          scale: 1.15,
+          opacity: 0.85,
+          ease: "expo.out",
+          scrollTrigger: { trigger: ctaRef.current, start: "top 85%", end: "top 25%", scrub: true },
+        }
+      );
+    }
+    if (body) {
+      gsap.fromTo(
+        body,
+        { y: 42, scale: 0.92, opacity: 0.15 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.9,
+          ease: "expo.out",
+          scrollTrigger: { trigger: ctaRef.current, start: "top 78%", once: true },
+        }
+      );
+    }
+  });
+
   return (
-    <section className="border-t border-nexr-studio-border bg-gradient-to-b from-nexr-studio-silver-bottom to-nexr-studio-silver-top py-24 text-nexr-ink">
-      <div className="mx-auto max-w-page px-inset text-center">
+    <section
+      ref={ctaRef}
+      className="relative overflow-hidden border-t border-nexr-studio-border bg-gradient-to-b from-nexr-studio-silver-bottom to-nexr-studio-silver-top py-28 text-nexr-ink lg:py-36"
+    >
+      {/* Dramatic expanding optical aperture glow */}
+      <div
+        data-cta-ring
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-nexr-accent-bright/40 bg-nexr-accent-bright/15 blur-2xl"
+      />
+      <div data-cta-body className="relative z-10 mx-auto max-w-page px-inset text-center">
         <GradientHeading
           as="h2"
           text={HOME_V2.finalCta.headline}
           className="type-h1 mx-auto max-w-[20ch]"
         />
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
             href={HOME_V2.finalCta.primaryCta.href}
-            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-ink px-7 py-3.5 font-medium text-white transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+            className="nexr-cta-btn type-small inline-flex items-center gap-2 rounded-full bg-nexr-ink px-8 py-4 font-medium text-white"
           >
             {HOME_V2.finalCta.primaryCta.label} →
           </Link>
           <Link
             href={HOME_V2.finalCta.secondaryCta.href}
-            className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-ink/25 bg-white/80 px-7 py-3.5 font-medium text-nexr-ink transition-colors hover:bg-white"
+            className="nexr-cta-btn type-small inline-flex items-center gap-2 rounded-full border border-nexr-ink/25 bg-white/85 px-8 py-4 font-medium text-nexr-ink hover:bg-white"
           >
             {HOME_V2.finalCta.secondaryCta.label}
           </Link>

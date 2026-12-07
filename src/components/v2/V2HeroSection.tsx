@@ -1,12 +1,50 @@
+"use client";
+
 import Link from "next/link";
+import { useRef } from "react";
 import { HOME_V2 } from "@/content/home-v2";
+import { useScrollMotion } from "@/lib/motion";
 import GradientHeading from "./GradientHeading";
 
 export default function V2HeroSection() {
+  const rootRef = useRef<HTMLElement>(null);
   const h = HOME_V2.hero;
+
+  useScrollMotion(rootRef, ({ gsap }) => {
+    const video = rootRef.current?.querySelector<HTMLElement>("[data-hero-video]");
+    const copy = rootRef.current?.querySelector<HTMLElement>("[data-hero-copy]");
+    if (video) {
+      gsap.fromTo(
+        video,
+        { scale: 1 },
+        {
+          scale: 1.08,
+          ease: "none",
+          scrollTrigger: { trigger: rootRef.current, start: "top top", end: "bottom top", scrub: true },
+        }
+      );
+    }
+    if (copy) {
+      gsap.fromTo(
+        copy,
+        { y: 0, opacity: 1 },
+        {
+          y: 44,
+          opacity: 0.25,
+          ease: "none",
+          scrollTrigger: { trigger: rootRef.current, start: "top top", end: "bottom top", scrub: true },
+        }
+      );
+    }
+  });
+
   return (
-    <section className="relative flex min-h-[min(92svh,860px)] flex-col justify-center overflow-hidden bg-nexr-canvas pt-[72px] text-nexr-text">
+    <section
+      ref={rootRef}
+      className="relative flex min-h-[min(92svh,860px)] flex-col justify-center overflow-hidden bg-nexr-canvas pt-[72px] text-nexr-text"
+    >
       <video
+        data-hero-video
         autoPlay
         muted
         loop
@@ -16,6 +54,7 @@ export default function V2HeroSection() {
         height={1080}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
+        style={{ willChange: "transform" }}
       >
         <source src="/videos/hero-bw.mp4" type="video/mp4" />
       </video>
@@ -32,7 +71,7 @@ export default function V2HeroSection() {
         className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-nexr-canvas/90 via-nexr-canvas/55 to-nexr-canvas/20"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-page px-inset py-20 md:py-28">
+      <div data-hero-copy className="relative z-10 mx-auto w-full max-w-page px-inset py-20 md:py-28">
         <div className="max-w-[44rem]">
           <GradientHeading
             as="h1"
@@ -45,7 +84,7 @@ export default function V2HeroSection() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href={h.primaryCta.href}
-              className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-ice px-6 py-3 font-medium text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+              className="nexr-cta-btn type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-ice px-6 py-3 font-medium text-nexr-ink"
             >
               {h.primaryCta.label}
               <span aria-hidden="true">→</span>

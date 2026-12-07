@@ -77,7 +77,7 @@ export default function V2CapabilitiesBento() {
               <article
                 key={item.number}
                 data-bento-card
-                className="group relative flex flex-col justify-between overflow-hidden rounded-[16px] border border-nexr-hairline bg-nexr-slate-card p-8 transition-transform duration-500 ease-nexr hover:-translate-y-1"
+                className="nexr-glow-card group relative flex flex-col justify-between overflow-hidden rounded-[16px] border border-nexr-hairline bg-nexr-slate-card p-8 hover:-translate-y-1"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">

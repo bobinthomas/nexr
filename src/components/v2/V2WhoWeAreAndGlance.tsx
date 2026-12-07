@@ -24,7 +24,7 @@ export default function V2WhoWeAreAndGlance() {
           scaleX: 1,
           opacity: 1,
           ease: "expo.out",
-          scrollTrigger: { trigger: rootRef.current, start: "top 75%", end: "top 30%", scrub: true },
+          scrollTrigger: { trigger: beamL, start: "top 88%", end: "top 55%", scrub: true },
         }
       );
       gsap.fromTo(
@@ -34,7 +34,36 @@ export default function V2WhoWeAreAndGlance() {
           scaleX: 1,
           opacity: 1,
           ease: "expo.out",
-          scrollTrigger: { trigger: rootRef.current, start: "top 75%", end: "top 30%", scrub: true },
+          scrollTrigger: { trigger: beamR, start: "top 88%", end: "top 55%", scrub: true },
+        }
+      );
+    }
+
+    // Apple-style section reveals & scroll-linked photo scale
+    rootRef.current?.querySelectorAll<HTMLElement>("[data-apple-rise]").forEach((el) => {
+      gsap.fromTo(
+        el,
+        { y: 32, opacity: 0.2 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: "expo.out",
+          scrollTrigger: { trigger: el, start: "top 84%", once: true },
+        }
+      );
+    });
+
+    const media = rootRef.current?.querySelector<HTMLElement>("[data-apple-media]");
+    if (media) {
+      gsap.fromTo(
+        media,
+        { scale: 0.93, y: 24 },
+        {
+          scale: 1,
+          y: 0,
+          ease: "none",
+          scrollTrigger: { trigger: media, start: "top 92%", end: "top 40%", scrub: true },
         }
       );
     }
@@ -73,7 +102,7 @@ export default function V2WhoWeAreAndGlance() {
       {/* 03. Brand Positioning (left) + Optical Bench Image (right) */}
       <div className="mx-auto max-w-page px-inset py-20 lg:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div data-apple-rise className="lg:col-span-6">
             <GradientHeading
               as="h2"
               text={positioning.headline}
@@ -97,7 +126,7 @@ export default function V2WhoWeAreAndGlance() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="nexr-duotone-blue overflow-hidden rounded-[12px] border border-nexr-studio-border">
+            <div data-apple-media className="nexr-duotone-blue overflow-hidden rounded-[12px] border border-nexr-studio-border">
               <Image
                 src={FACILITY_IMAGES["optical-table-wide"].src}
                 alt={FACILITY_IMAGES["optical-table-wide"].alt}
@@ -113,7 +142,7 @@ export default function V2WhoWeAreAndGlance() {
       {/* 04. Commitment to Atmanirbhar Bharat */}
       <div className="border-t border-nexr-studio-border bg-nexr-studio-light py-16 lg:py-20">
         <div className="mx-auto max-w-page px-inset">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div data-apple-rise className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <GradientHeading
                 as="h3"
