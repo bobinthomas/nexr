@@ -107,7 +107,7 @@ export const HOME_V2 = {
   ecosystem: {
     headline: "OUR TECHNOLOGY PARTNERS",
     body: "Collaborating with international technology companies to establish domestic manufacturing capabilities across advanced electro-optics, imaging and sensing technologies.",
-    partners: ["KIRO", "ATLAS", "FRENEL", "ORCA"] as const,
+    partners: ["KIRO", "XTEND", "FRENEL", "ORCA"] as const,
     cta: { label: "Explore Our Technology Ecosystem", href: "/technology-ecosystem" } satisfies Cta,
   },
 

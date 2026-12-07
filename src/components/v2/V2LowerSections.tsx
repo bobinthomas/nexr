@@ -13,7 +13,7 @@ import GradientHeading from "./GradientHeading";
 
 const PARTNER_LOGOS: Record<string, string> = {
   KIRO: "/images/v2/logos/kiro.webp",
-  ATLAS: "/images/v2/logos/atlas.webp",
+  XTEND: "/images/v2/logos/xtend.webp",
   FRENEL: "/images/v2/logos/frenel.webp",
   ORCA: "/images/v2/logos/orca.webp",
 };

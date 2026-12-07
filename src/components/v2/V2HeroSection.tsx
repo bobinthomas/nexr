@@ -1,16 +1,38 @@
 import Link from "next/link";
 import { HOME_V2 } from "@/content/home-v2";
-import { SITE } from "@/content/site";
 import GradientHeading from "./GradientHeading";
-import HeroFieldCanvas from "./HeroFieldCanvas";
 
 export default function V2HeroSection() {
   const h = HOME_V2.hero;
   return (
-    <section className="relative flex min-h-[min(92svh,860px)] flex-col justify-between overflow-hidden bg-nexr-canvas pt-[96px] text-nexr-text">
-      <HeroFieldCanvas />
+    <section className="relative flex min-h-[min(92svh,860px)] flex-col justify-center overflow-hidden bg-nexr-canvas pt-[72px] text-nexr-text">
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        width={1920}
+        height={1080}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
+      >
+        <source src="/videos/hero-bw.mp4" type="video/mp4" />
+      </video>
 
-      <div className="relative z-10 mx-auto my-auto w-full max-w-page px-inset py-16 md:py-24">
+      {/* Subtle blue atmospheric tint over the BW video */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-tr from-nexr-accent/25 via-nexr-accent-bright/15 to-transparent"
+      />
+
+      {/* Scrim so white/blue copy stays crisp over the BW video */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-nexr-canvas/90 via-nexr-canvas/55 to-nexr-canvas/20"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-page px-inset py-20 md:py-28">
         <div className="max-w-[44rem]">
           <GradientHeading
             as="h1"
@@ -28,20 +50,6 @@ export default function V2HeroSection() {
               {h.primaryCta.label}
               <span aria-hidden="true">→</span>
             </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Crisp dark-slate lower strip with equal billing for both joint-venture parents */}
-      <div className="relative z-10 border-t border-nexr-hairline bg-nexr-slate-dark/90 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-inset py-5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-nexr-muted">
-            Joint Venture // {SITE.location}
-          </span>
-          <div className="flex items-center gap-6 font-sans text-[14px] font-medium text-nexr-text">
-            <span>{HOME_V2.jointVision.parents[0]}</span>
-            <span aria-hidden="true" className="text-nexr-accent-bright">×</span>
-            <span>{HOME_V2.jointVision.parents[1]}</span>
           </div>
         </div>
       </div>
