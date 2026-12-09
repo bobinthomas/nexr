@@ -25,7 +25,7 @@ function ParentCredit({ parent }: { parent: Parent }) {
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/v2") || pathname?.startsWith("/v3") || pathname?.startsWith("/orb-process") || pathname === "/about" || pathname === "/partner") return null;
+  if (pathname?.startsWith("/v2") || pathname?.startsWith("/v3") || pathname?.startsWith("/orb-process") || pathname === "/about" || pathname === "/partner" || pathname === "/careers") return null;
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-nexr-hairline bg-nexr-canvas">

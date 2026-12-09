@@ -28,7 +28,7 @@ export function V2Label({ children, tone = "light" }: { children: React.ReactNod
 type Props = {
   eyebrow: string;
   headline: string;
-  lead: string;
+  lead?: string;
   gradientWords?: number;
 };
 
@@ -66,7 +66,7 @@ export default function V2PageHero({ eyebrow, headline, lead, gradientWords }: P
           <V2Label tone="dark">{eyebrow}</V2Label>
           <GradientHeading as="h1" text={headline} tone="dark" gradientWords={gradientWords} className="type-display mt-6 max-w-[16ch]" />
           <div aria-hidden="true" className="my-6 h-0.5 w-8 bg-nexr-accent-bright" />
-          <p className="type-h3 max-w-[36ch] text-nexr-text">{lead}</p>
+          {lead ? <p className="type-h3 max-w-[36ch] text-nexr-text">{lead}</p> : null}
         </div>
       </div>
     </section>

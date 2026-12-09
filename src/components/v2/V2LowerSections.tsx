@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { FACILITY_IMAGES, MOSAIC } from "@/content/facility-images";
 import { HOME_V2 } from "@/content/home-v2";
-import { CONTACT, NAV, PARTNER_CTA, SITE } from "@/content/site";
+import { CONTACT, SITE, V2_NAV } from "@/content/site";
 import { formatHeading } from "@/lib/format-heading";
 import { useScrollMotion } from "@/lib/motion";
 import TextOrPlaceholder from "@/components/ui/TextOrPlaceholder";
@@ -578,7 +578,7 @@ export function V2Footer() {
 
         <nav aria-label="Footer" className="lg:col-span-3">
           <ul className="flex flex-col gap-2.5">
-            {[...NAV, PARTNER_CTA].map((item) => (
+            {V2_NAV.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="type-body text-nexr-text-2 hover:text-nexr-text">
                   {item.label}

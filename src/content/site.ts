@@ -17,6 +17,16 @@ export const NAV: Cta[] = [
   { label: "Facility", href: "/facility" },
 ];
 
+/** v2 menu: the client's navigation tabs, word for word. */
+export const V2_NAV: Cta[] = [
+  { label: "Company", href: "/about" },
+  { label: "Capabilities", href: "/capabilities" },
+  { label: "Products", href: "/product-domains" },
+  { label: "Manufacturing", href: "/facility" },
+  { label: "Contact Us", href: "/partner" },
+  { label: "Careers", href: "/careers" },
+];
+
 export const PARTNER_CTA: Cta = { label: "Partner With Us", href: "/partner" };
 
 export type Parent = { name: string; logo: Text; description: Text; href: Text };

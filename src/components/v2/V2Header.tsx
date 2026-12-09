@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { NAV, PARTNER_CTA, SITE } from "@/content/site";
+import { SITE, V2_NAV } from "@/content/site";
 
 const CARD_STYLES = [
   "bg-nexr-slate-card text-nexr-text border-nexr-hairline",
@@ -34,7 +34,7 @@ export default function V2Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const items = [...NAV, PARTNER_CTA];
+  const items = V2_NAV;
 
   return (
     <>
