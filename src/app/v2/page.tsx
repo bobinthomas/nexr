@@ -3,7 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import V2Header from "@/components/v2/V2Header";
 import V2HeroSection from "@/components/v2/V2HeroSection";
 import V2WhoWeAreAndGlance from "@/components/v2/V2WhoWeAreAndGlance";
-import V2CapabilitiesBento from "@/components/v2/V2CapabilitiesBento";
+// import V2CapabilitiesBento from "@/components/v2/V2CapabilitiesBento";
+import V2CapabilitiesOrb from "@/components/v2/V2CapabilitiesOrb";
 import V2ProductDomainsDeck from "@/components/v2/V2ProductDomainsDeck";
 import {
   V2EcosystemSection,
@@ -26,7 +27,8 @@ export default function HomeV2Page() {
       <main id="main">
         <V2HeroSection />
         <V2WhoWeAreAndGlance />
-        <V2CapabilitiesBento />
+        {/* <V2CapabilitiesBento /> */}
+        <V2CapabilitiesOrb />
         <V2JointVisionSection />
         <V2EcosystemSection />
         <V2ProductDomainsDeck />

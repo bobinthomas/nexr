@@ -50,24 +50,20 @@ export default function V2CapabilitiesBento() {
   return (
     <section ref={rootRef} className="border-t border-nexr-hairline bg-nexr-slate-dark py-20 text-nexr-text lg:py-28">
       <div className="mx-auto max-w-page px-inset">
-        <div className="grid items-end gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <GradientHeading
-              as="h2"
-              text={HOME_V2.capabilities.headline}
-              tone="dark"
-              className="type-h1 max-w-[18ch]"
-            />
-          </div>
-          <div className="lg:col-span-5">
-            <p className="type-body text-nexr-text-2">{HOME_V2.capabilities.intro}</p>
-            <Link
-              href={HOME_V2.capabilities.cta.href}
-              className="type-small mt-5 inline-flex items-center gap-2 rounded-full border border-nexr-hairline bg-nexr-slate-card px-5 py-2.5 font-medium text-nexr-text transition-colors hover:border-nexr-accent-bright"
-            >
-              {HOME_V2.capabilities.cta.label} →
-            </Link>
-          </div>
+        <div className="max-w-[44rem]">
+          <GradientHeading
+            as="h2"
+            text={HOME_V2.capabilities.headline}
+            tone="dark"
+            className="type-h1 max-w-[18ch]"
+          />
+          <p className="type-body-lg mt-4 max-w-[46ch] text-nexr-text-2">{HOME_V2.capabilities.intro}</p>
+          <Link
+            href={HOME_V2.capabilities.cta.href}
+            className="type-small mt-6 inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+          >
+            {HOME_V2.capabilities.cta.label} →
+          </Link>
         </div>
 
         {/* Dark precision 3-discipline bento cards */}

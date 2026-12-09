@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { ENQUIRY_TYPES } from "@/content/site";
 import { PARTNER } from "@/content/pages/partner";
 import { normalisePartner, validatePartner, type PartnerErrors, type PartnerPayload } from "@/lib/partner-validation";
-import CTAButton from "@/components/ui/CTAButton";
 import Turnstile from "./Turnstile";
 
 type Field = Exclude<keyof PartnerPayload, "website" | "turnstileToken">;
@@ -142,9 +141,14 @@ export default function PartnerForm() {
 
       <div className="flex flex-col gap-4 sm:col-span-2">
         <div>
-          <CTAButton type="submit" disabled={status === "sending"}>
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-8 py-4 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+          >
             {status === "sending" ? f.sending : f.submit}
-          </CTAButton>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
         {status === "success" ? (
           <p ref={statusRef} role="status" tabIndex={-1} className="type-body text-nexr-text focus:outline-none">

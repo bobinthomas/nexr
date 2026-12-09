@@ -160,7 +160,7 @@ export function V2EcosystemSection() {
             <p className="type-body text-nexr-ink-2">{ecosystem.body}</p>
             <Link
               href={ecosystem.cta.href}
-              className="type-small mt-5 inline-flex items-center gap-2 rounded-full border border-nexr-studio-border bg-white px-5 py-2.5 font-medium text-nexr-ink transition-colors hover:border-nexr-ink"
+              className="type-small mt-5 inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
             >
               {ecosystem.cta.label} →
             </Link>
@@ -288,7 +288,7 @@ export function V2FacilitySection() {
             <div className="mt-10">
               <Link
                 href={s.cta.href}
-                className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-ink px-6 py-3 font-medium text-white transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+                className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
               >
                 {s.cta.label} →
               </Link>
@@ -421,7 +421,7 @@ export function V2QualityAndCtaSection() {
               <div className="lg:col-span-5 lg:text-right">
                 <Link
                   href={s.cta.href}
-                  className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-hairline bg-nexr-slate-card px-5 py-2.5 font-medium text-nexr-text transition-colors hover:border-nexr-accent-bright"
+                  className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
                 >
                   {s.cta.label} →
                 </Link>
@@ -471,7 +471,14 @@ export function V2QualityAndCtaSection() {
   );
 }
 
-export function V2FinalCtaSection() {
+type FinalCta = {
+  headline: string;
+  body?: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+};
+
+export function V2FinalCtaSection({ content = HOME_V2.finalCta }: { content?: FinalCta } = {}) {
   const ctaRef = useRef<HTMLElement>(null);
 
   useScrollMotion(ctaRef, ({ gsap }) => {
@@ -519,21 +526,22 @@ export function V2FinalCtaSection() {
       <div data-cta-body className="relative z-10 mx-auto max-w-page px-inset text-center">
         <GradientHeading
           as="h2"
-          text={HOME_V2.finalCta.headline}
+          text={content.headline}
           className="type-h1 mx-auto max-w-[20ch]"
         />
+        {content.body ? <p className="type-body-lg mx-auto mt-6 max-w-[48ch] text-nexr-ink-2">{content.body}</p> : null}
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
-            href={HOME_V2.finalCta.primaryCta.href}
-            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-ink px-8 py-4 font-medium text-white transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+            href={content.primaryCta.href}
+            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-8 py-4 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
           >
-            {HOME_V2.finalCta.primaryCta.label} →
+            {content.primaryCta.label} →
           </Link>
           <Link
-            href={HOME_V2.finalCta.secondaryCta.href}
-            className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-ink/25 bg-white/85 px-8 py-4 font-medium text-nexr-ink transition-colors hover:bg-white"
+            href={content.secondaryCta.href}
+            className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-accent-bright/60 bg-transparent px-8 py-4 font-medium text-nexr-accent-bright transition-colors hover:bg-nexr-accent-bright/10"
           >
-            {HOME_V2.finalCta.secondaryCta.label}
+            {content.secondaryCta.label}
           </Link>
         </div>
       </div>

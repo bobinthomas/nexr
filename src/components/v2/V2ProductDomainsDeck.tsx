@@ -94,7 +94,7 @@ export default function V2ProductDomainsDeck() {
             </Link>
             <Link
               href={s.secondaryCta.href}
-              className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-hairline bg-nexr-slate-card px-6 py-3 font-medium text-nexr-text transition-colors hover:border-nexr-accent-bright"
+              className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-accent-bright/60 bg-transparent px-6 py-3 font-medium text-nexr-accent-bright transition-colors hover:bg-nexr-accent-bright/10"
             >
               {s.secondaryCta.label}
             </Link>

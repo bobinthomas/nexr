@@ -68,6 +68,17 @@ export const tokens = {
     gradMid: "#0095D9",
     gradEnd: "#0072B5",
   },
+  orbShowcase: {
+    canvas: "#F3F2EE",
+    surface: "#FFFFFF",
+    ink: "#141414",
+    muted: "#9A9893",
+    track: "#ECECEC",
+    cobalt: "#061FB8",
+    royalBlue: "#1E4BFF",
+    periwinkle: "#9BB2FF",
+    milkyWhite: "#F7F9FF",
+  },
   easing: "cubic-bezier(0.16, 1, 0.3, 1)",
   typography: {
     desktopBreakpoint: "1024px",

@@ -44,11 +44,14 @@ export const CONTACT: { address: Text; email: Text; phone: Text; linkedin: Text 
   linkedin: ph("LinkedIn page URL"),
 };
 
+/** "Nature of Enquiry" options, word for word from the client's Contact Us copy. */
 export const ENQUIRY_TYPES = [
-  { value: "build-to-print", label: "Build-to-print manufacturing" },
-  { value: "ait", label: "Assembly, integration and testing" },
-  { value: "technology-transfer", label: "Technology transfer partnership" },
-  { value: "other", label: "Other" },
+  { value: "build-to-print", label: "Build-to-Print Manufacturing" },
+  { value: "technology-transfer", label: "Technology Transfer & Indigenisation" },
+  { value: "repair-lifecycle", label: "Repair & Lifecycle Support" },
+  { value: "product", label: "Product Enquiries" },
+  { value: "strategic-partnership", label: "Strategic Partnerships" },
+  { value: "general", label: "General Enquiries" },
 ] as const;
 
 export type EnquiryType = (typeof ENQUIRY_TYPES)[number]["value"];

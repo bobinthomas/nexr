@@ -4,7 +4,7 @@ async function fillValid(page: Page) {
   await page.getByLabel("Full name").fill("Asha Rao");
   await page.getByLabel("Organisation").fill("Example Optics");
   await page.getByLabel("Email").fill("asha@example.com");
-  await page.getByLabel("Enquiry type").selectOption("build-to-print");
+  await page.getByLabel("Nature of enquiry").selectOption("build-to-print");
   await page.getByLabel("Message").fill("We have an approved design we would like built in India.");
 }
 
@@ -16,7 +16,7 @@ test("shows field errors without sending", async ({ page }) => {
   });
   await page.goto("/partner");
   await page.getByRole("button", { name: /send enquiry/i }).click();
-  for (const label of ["Full name", "Organisation", "Email", "Enquiry type", "Message"]) {
+  for (const label of ["Full name", "Organisation", "Email", "Nature of enquiry", "Message"]) {
     const field = page.getByLabel(label);
     await expect(field).toHaveAttribute("aria-invalid", "true");
     const describedBy = await field.getAttribute("aria-describedby");

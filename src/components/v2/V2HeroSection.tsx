@@ -84,7 +84,7 @@ export default function V2HeroSection() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href={h.primaryCta.href}
-              className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-ice px-6 py-3 font-medium text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+              className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
             >
               {h.primaryCta.label}
               <span aria-hidden="true">→</span>

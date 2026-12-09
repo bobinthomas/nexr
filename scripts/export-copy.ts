@@ -32,27 +32,28 @@ out.push(
 
 h1("About");
 eyebrow(ABOUT.hero.eyebrow);
-h2(ABOUT.hero.title);
-p(ABOUT.hero.intro);
-eyebrow(ABOUT.story.eyebrow);
-h2(ABOUT.story.title);
-p(...ABOUT.story.body);
-eyebrow(ABOUT.parents.eyebrow);
-h2(ABOUT.parents.title);
-p(ABOUT.parents.intro);
-for (const pr of PARENTS) {
+h2(ABOUT.hero.headline);
+p(ABOUT.hero.lead, ...ABOUT.hero.body);
+eyebrow(ABOUT.foundation.eyebrow);
+h2(ABOUT.foundation.headline);
+for (const pr of ABOUT.foundation.parents) {
   h3(pr.name);
-  p(pr.logo, pr.description, pr.href);
+  p(pr.focus, pr.body);
+}
+p(ABOUT.foundation.closing);
+for (const vm of [ABOUT.vision, ABOUT.mission]) {
+  h3(vm.title);
+  p(vm.body);
 }
 eyebrow(ABOUT.leadership.eyebrow);
-h2(ABOUT.leadership.title);
+h2(ABOUT.leadership.headline);
 p(ABOUT.leadership.intro);
-ABOUT.leadership.leaders.forEach((l) => list([l.name, l.role, l.photo, l.bio]));
-eyebrow(HOME.atAGlance.title);
-list(HOME.atAGlance.figures.map((f) => `${f.display} ${f.label}: ${f.body}`));
-eyebrow(ABOUT.mission.eyebrow);
-h2(ABOUT.mission.title);
-p(...ABOUT.mission.body);
+for (const g of ABOUT.leadership.groups) {
+  h3(g.title);
+  g.leaders.forEach((l) => list([`${l.name}, ${l.role} | ${l.organisation}`, l.bio]));
+}
+h2(ABOUT.cta.headline);
+p(ABOUT.cta.body);
 
 h1("Capabilities");
 eyebrow(CAPABILITIES.hero.eyebrow);
@@ -113,16 +114,18 @@ p(...FACILITY.quality.body);
 eyebrow(FACILITY.certifications.eyebrow);
 list(FACILITY.certifications.items);
 
-h1("Partner With Us");
+h1("Contact Us");
 eyebrow(PARTNER.hero.eyebrow);
-h2(PARTNER.hero.title);
-p(PARTNER.hero.intro);
+h2(PARTNER.hero.headline);
+p(PARTNER.hero.lead);
+h3(PARTNER.connect.headline);
+const c = PARTNER.connect;
+p(`${c.facility.label}: ${c.facility.lines.join(", ")}`);
+for (const item of [c.email, c.phone, c.linkedin]) p(`${item.label}: ${t(item.value)}`);
 h3(PARTNER.form.heading);
 list(Object.values(PARTNER.form.labels));
-p(`Enquiry types: ${ENQUIRY_TYPES.map((e) => e.label).join(", ")}.`);
+p(`Nature of enquiry: ${ENQUIRY_TYPES.map((e) => e.label).join(", ")}.`);
 p(PARTNER.form.note, `Confirmation: ${PARTNER.form.success}`);
-h3(PARTNER.contact.heading);
-p(SITE.location, CONTACT.address, CONTACT.email, CONTACT.phone, CONTACT.linkedin);
 
 h1("Privacy notice");
 p(PRIVACY.draftNote);

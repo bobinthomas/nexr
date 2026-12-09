@@ -84,7 +84,7 @@ describe("POST /api/partner", () => {
     const body = JSON.parse(String(init.body));
     expect(body.reply_to).toBe("asha@example.com");
     expect(body.to).toBe("enquiries@example.com");
-    expect(body.subject).toBe("Partner enquiry: Technology transfer partnership (Asha Rao)");
+    expect(body.subject).toBe("Partner enquiry: Technology Transfer & Indigenisation (Asha Rao)");
     expect(body.from).toBe("NEXR Website <onboarding@resend.dev>");
   });
 });

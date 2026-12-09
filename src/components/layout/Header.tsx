@@ -24,7 +24,7 @@ export default function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  if (pathname?.startsWith("/v2") || pathname?.startsWith("/v3")) return null;
+  if (pathname?.startsWith("/v2") || pathname?.startsWith("/v3") || pathname?.startsWith("/orb-process") || pathname === "/about" || pathname === "/partner") return null;
 
   const solid = scrolled || open;
 

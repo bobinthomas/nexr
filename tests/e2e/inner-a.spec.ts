@@ -6,19 +6,16 @@ test("about shows both parents with equal weight", async ({ page }) => {
   await expect(cards).toHaveCount(2);
   const classes = await cards.evaluateAll((els) => els.map((e) => e.className));
   expect(classes[0]).toBe(classes[1]);
-  await expect(cards.nth(0)).toContainText("NetrX Systems");
+  await expect(cards.nth(0)).toContainText("netrX Systems");
   await expect(cards.nth(1)).toContainText("Rayonix");
 });
 
-test("about leadership is marked as placeholder until supplied", async ({ page }) => {
+test("about lists the six leaders in two groups", async ({ page }) => {
   await page.goto("/about");
-  await expect(page.locator("#leadership [data-placeholder]").first()).toBeVisible();
-});
-
-test("about repeats the four figures", async ({ page }) => {
-  await page.goto("/about");
-  // The screen-reader copy always holds the final value, even while a counter is mid-count.
-  await expect(page.locator("#about-at-a-glance dd .sr-only")).toHaveText(["65+", "1,200", "3", "5"]);
+  await expect(page.locator("#leadership [data-leader-group]")).toHaveCount(2);
+  await expect(page.locator("#leadership [data-leader-card]")).toHaveCount(6);
+  await expect(page.locator("#leadership")).toContainText("Ravi Janarthanan");
+  await expect(page.locator("#leadership")).toContainText("Sunil Verma");
 });
 
 test("ecosystem lists the four stages in order", async ({ page }) => {

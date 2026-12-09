@@ -1,11 +1,31 @@
-import { HOME } from "../home";
+/**
+ * Contact page (served at /partner). Hero, "Connect With Us." details and the enquiry
+ * options are the client's copy, word for word, from the Google Doc "neXr - Website Shreni",
+ * Contact Us section. Email, phone and LinkedIn stay placeholders until supplied.
+ */
+import { CONTACT } from "../site";
 
 export const PARTNER = {
   meta: {
-    title: "Partner With Us",
-    description: "Have a product, a platform or a manufacturing requirement? Tell NEXR Optronics about your programme.",
+    title: "Contact Us",
+    description:
+      "From specialised manufacturing to strategic technology partnerships, let's explore what we can achieve together. Contact neXr Optronics, Mahape, Navi Mumbai.",
   },
-  hero: { eyebrow: "Partner with us", title: HOME.finalCta.headline, intro: HOME.finalCta.body },
+  hero: {
+    eyebrow: "Contact Us",
+    headline: "Let's Build What's Next.",
+    lead: "From specialised manufacturing to strategic technology partnerships, let's explore what we can achieve together.",
+  },
+  connect: {
+    headline: "Connect With Us.",
+    facility: {
+      label: "Manufacturing Facility",
+      lines: ["neXr Optronics", "Mahape, Navi Mumbai", "Maharashtra, India"],
+    },
+    email: { label: "Business Enquiries", value: CONTACT.email },
+    phone: { label: "Telephone", value: CONTACT.phone },
+    linkedin: { label: "Follow Us on LinkedIn", value: CONTACT.linkedin },
+  },
   form: {
     heading: "Tell us about your requirement",
     labels: {
@@ -14,7 +34,7 @@ export const PARTNER = {
       role: "Role (optional)",
       email: "Email",
       phone: "Phone (optional)",
-      enquiryType: "Enquiry type",
+      enquiryType: "Nature of enquiry",
       message: "Message",
     },
     phoneHint: "International format, for example +91 …",
@@ -25,5 +45,4 @@ export const PARTNER = {
     success: "Thank you. Your enquiry has been sent and we will reply by email.",
     networkError: "We could not send your enquiry. Please check your connection and try again.",
   },
-  contact: { heading: "Contact" },
 } as const;
