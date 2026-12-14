@@ -10,7 +10,7 @@ import GradientHeading from "./GradientHeading";
 
 const CARD_IMAGES = [
   { src: "/images/facility/optical-assembly.webp", alt: "Precision optical assembly cleanroom" },
-  { src: "/images/facility/optical-table-wide.webp", alt: "Optical technology transfer and integration" },
+  { src: "/images/v2/multispectral.webp", alt: "Optical technology transfer and integration" },
   { src: "/images/facility/ess-chamber.webp", alt: "Environmental stress screening and lifecycle testing" },
 ] as const;
 
@@ -80,10 +80,10 @@ export default function V2ProductDomainsDeck() {
                 <article
                   key={item.number}
                   data-req-card
-                  className="group relative flex min-h-[440px] flex-col justify-end overflow-hidden rounded-[20px] bg-nexr-slate-dark text-nexr-ink shadow-sm transition-transform duration-300 ease-nexr hover:-translate-y-1"
+                  className="group flex flex-col justify-between overflow-hidden rounded-[20px] bg-nexr-accent-bright text-nexr-ink shadow-sm transition-transform duration-300 ease-nexr hover:-translate-y-1"
                 >
-                  {/* Full-bleed photo across the entire center card */}
-                  <div className="absolute inset-0">
+                  {/* Plain image aligned flush to top without inner top border radius */}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <div className="nexr-duotone-blue h-full w-full">
                       <Image
                         src={img.src}
@@ -95,21 +95,8 @@ export default function V2ProductDomainsDeck() {
                     </div>
                   </div>
 
-                  {/* Solid cyan card overlay with oversized NEXR X wordmark punched out (evenodd) */}
-                  <svg
-                    viewBox="0 0 400 500"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-10 h-full w-full fill-nexr-accent-bright"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M0,0 H400 V500 H0 Z M-15,95 L135,95 L205,175 L135,255 L-15,255 L65,175 Z M345,-25 L395,25 Q265,175 395,325 L345,375 L175,205 L215,165 L270,220 L270,130 L215,185 L175,145 Z"
-                    />
-                  </svg>
-
                   {/* Bottom badge, heading & circular arrow link */}
-                  <div className="relative z-20 flex items-end justify-between gap-4 p-6">
+                  <div className="flex items-end justify-between gap-4 p-6">
                     <div>
                       <span className="inline-block rounded-full border border-nexr-ink/25 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-nexr-ink">
                         {pillLabel}
@@ -133,9 +120,9 @@ export default function V2ProductDomainsDeck() {
               <article
                 key={item.number}
                 data-req-card
-                className="group flex flex-col justify-between overflow-hidden rounded-[20px] border border-nexr-studio-border bg-nexr-studio-light px-6 pt-6 pb-0 text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-1"
+                className="group flex flex-col justify-between overflow-hidden rounded-[20px] border border-nexr-studio-border bg-nexr-studio-light text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-1"
               >
-                <div>
+                <div className="px-6 pt-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-block rounded-full border border-nexr-studio-border bg-white px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-nexr-ink-2">
                       {pillLabel}
@@ -152,8 +139,8 @@ export default function V2ProductDomainsDeck() {
                   <p className="type-small mt-2 text-nexr-ink-2">{item.body}</p>
                 </div>
 
-                {/* Bottom photo sitting flush at bottom with rounded top corners only */}
-                <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden rounded-t-[14px]">
+                {/* Bottom photo spanning edge-to-edge (left, right, and bottom) */}
+                <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden">
                   <div className="nexr-duotone-blue h-full w-full">
                     <Image
                       src={img.src}

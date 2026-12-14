@@ -75,17 +75,18 @@ export default function V2Header() {
           </Link>
 
           {/* Conventional desktop nav aligned right */}
-          <nav aria-label="Main" className="hidden flex-1 items-center justify-end gap-8 pl-10 lg:flex">
-            <ul className="flex items-center gap-4">
+          <nav aria-label="Main" className="hidden flex-1 items-center justify-end gap-4 pl-6 lg:flex">
+            <ul className="flex items-center gap-1.5 xl:gap-3">
               {V2_NAV.slice(0, -1).map((item) => {
-                const isActive =
-                  item.href === pathname || (item.href === "/v3" && (pathname === "/v2" || pathname === "/v3"));
+                const isBlank = item.href === "#";
+                const isActive = !isBlank && item.href === pathname;
                 return (
-                  <li key={item.href}>
+                  <li key={item.label}>
                     <Link
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
-                      className={`type-small inline-flex items-center rounded-full px-3.5 py-1.5 transition-colors ${
+                      onClick={isBlank ? (e) => e.preventDefault() : undefined}
+                      className={`type-small inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 transition-colors ${
                         isActive
                           ? scrolled
                             ? "bg-nexr-accent-bright/15 font-semibold text-nexr-accent-ink"

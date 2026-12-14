@@ -14,62 +14,62 @@ export const HOME_V2 = {
   },
 
   stats: [
-    { value: 10000, suffix: "", display: "10,000 Sq. Ft.", unit: " Sq. Ft.", label: "Designated Cleanroom Areas" },
-    { display: "ISO 7 & 8", label: "Controlled Cleanroom Environments" },
-    { display: "ESS & AIT", label: "Environmental Stress Screening & Integration" },
+    { value: 10000, suffix: "", display: "10,000", unit: " Sq. Ft.", label: "Sq. Ft. designated cleanroom areas" },
+    { display: "ISO 7 & 8", label: "Controlled cleanroom environments" },
+    { display: "ESS & AIT", label: "Environmental Stress Screening & Assembly, Integration & Testing" },
   ],
 
   positioning: {
     headline: "Technology Is Only as Strong as the Ability to Build It",
     body: [
-      "neXr is built around a strategic vision to translate proven global electro-optical technologies into indigenous technological capabilities, advancing India's position in defence electro-optics.",
+      "neXr is built around a strategic vision to strengthen India's indigenous competencies in electro-optical system engineering, custom development and precision manufacturing.",
     ],
     cta: { label: "Discover neXr", href: "/about" } satisfies Cta,
   },
 
   atmanirbhar: {
-    headline: "Bringing the World's Best Technology Closer to Home",
+    headline: "Battle-Tested Global Optronics Now in India",
     body: [
-      "Our purpose is to advance India's self-reliance in defence electro-optics through global technology partnerships, precision manufacturing and progressive localisation.",
+      "neXr brings battle-tested electro-optical technologies to India, backed by experienced engineering teams and specialised manufacturing infrastructure. Progressive localisation remains central to its vision of advancing India's self-reliance in defence electro-optics.",
     ],
   },
 
   capabilities: {
-    headline: "From Technology to Trusted Manufacturing",
+    headline: "Precision Across Every Process",
     intro: "From approved specifications to precision-built systems, our capabilities bring every stage of electro-optics manufacturing together.",
     items: [
       {
         number: "01",
-        title: "Precision Optical Assembly",
-        body: "Optical assembly, alignment, calibration and subsystem integration.",
+        title: "Research & Development",
+        body: "Development and advancement of electro-optical technologies.",
       },
       {
         number: "02",
-        title: "Mechanical Manufacturing",
-        body: "Precision mechanical components and opto-mechanical assemblies.",
+        title: "System Engineering",
+        body: "Custom engineering aligned with specific operational requirements.",
       },
       {
         number: "03",
-        title: "Electronics Integration",
-        body: "Electronic subsystem integration, harness assembly and testing.",
+        title: "Mechanical Manufacturing",
+        body: "Precision fabrication of mechanical components and assemblies.",
       },
       {
         number: "04",
-        title: "Assembly, Integration & Testing",
-        body: "Full-system assembly, functional integration and environmental verification.",
+        title: "Optical & Electronic Assembly",
+        body: "Assembly and integration of optical and electronic subsystems.",
       },
       {
         number: "05",
-        title: "Build-to-Print Manufacturing",
-        body: "Manufacturing against defined product specifications and quality controls.",
+        title: "Assembly, Integration & Testing",
+        body: "System-level integration, environmental screening and performance validation.",
       },
     ] satisfies Item[],
     cta: { label: "Explore Our Capabilities", href: "/capabilities" } satisfies Cta,
   },
 
   jointVision: {
-    headline: "A Joint Vision. A National Ambition.",
-    body: "A strategic joint venture between netrX Systems and Rayonix, bringing together global technology expertise, specialised engineering and indigenous manufacturing capabilities to advance India's defence electro-optics ecosystem.",
+    headline: "A Joint Vision for Strategic Self-Reliance",
+    body: "A strategic joint venture between netrX Systems and Rayonix, bringing together global technology expertise, specialised engineering and indigenous manufacturing capabilities advancing the Atmanirbhar Bharat vision in defence electro-optics.",
     parents: ["netrX Systems", "Rayonix"] as const,
     cta: { label: "Discover Our Foundation", href: "/about" } satisfies Cta,
   },
@@ -148,9 +148,9 @@ export const HOME_V2 = {
   },
 
   finalCta: {
-    headline: "Built on Expertise. Driven by Purpose. Ready for What’s Next.",
-    body: "At neXr, we are building more than manufacturing infrastructure. We are building India's capability to manufacture and advance mission-critical electro-optics.",
-    primaryCta: { label: "Discuss Your Requirement", href: "/partner" } satisfies Cta,
-    secondaryCta: { label: "Partner With Us", href: "/partner" } satisfies Cta,
+    headline: "Engineered Around Your Requirements",
+    body: "From application-specific electro-optical systems to specialised components and subsystems, neXr accommodates diverse engineering, development and manufacturing requirements.",
+    primaryCta: { label: "Discuss Your Requirements", href: "/partner" } satisfies Cta,
+    secondaryCta: { label: "Visit Our Facility", href: "/facility" } satisfies Cta,
   },
 } as const;

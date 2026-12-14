@@ -14,9 +14,9 @@ const MARQUEE_COLS = [
     duration: 22,
     direction: "up" as const,
     cards: [
-      { src: "/images/v2/product-1.webp", alt: "Electro-optical sight module", tall: true },
-      { src: "/images/facility/optical-assembly.webp", alt: "Cleanroom optical assembly", tall: false },
-      { src: "/images/facility/ess-chamber.webp", alt: "Environmental stress screening chamber", tall: false },
+      { src: "/images/v2/marquee/image-12.png", alt: "Electro-optical system component", tall: true },
+      { src: "/images/v2/marquee/image-13.png", alt: "Precision optical assembly hardware", tall: false },
+      { src: "/images/v2/marquee/image-14.png", alt: "Defence optronics sensor module", tall: false },
     ],
   },
   {
@@ -24,10 +24,9 @@ const MARQUEE_COLS = [
     duration: 25,
     direction: "down" as const,
     cards: [
-      { src: "/images/facility/optical-table-wide.webp", alt: "Precision optical alignment bench", tall: false },
-      { src: "/images/v2/product-2.webp", alt: "Night vision imaging assembly", tall: true },
-      { src: "/images/facility/measuring-machine.webp", alt: "Coordinate metrology inspection", tall: false },
-      { src: "/images/v2/product-3.webp", alt: "Laser rangefinding optics", tall: false },
+      { src: "/images/v2/marquee/image-15.png", alt: "Optical testing and calibration unit", tall: false },
+      { src: "/images/v2/marquee/image-16.png", alt: "Integrated electro-optical payload", tall: true },
+      { src: "/images/v2/marquee/image-17.png", alt: "Advanced defence imaging optics", tall: false },
     ],
   },
 ] as const;
