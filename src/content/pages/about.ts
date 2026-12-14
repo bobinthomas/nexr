@@ -6,9 +6,9 @@ import type { Cta } from "../types";
 
 export type Leader = {
   name: string;
-  /** First part of the client's role line, e.g. "Founder" or "35+ Years of Experience". */
+  /** First part of the client's role line, e.g. "Mentor & Chief Advisor" or "35+ Years | Precision Optics & Electro-Optics". */
   role: string;
-  organisation: "netrX Systems" | "Rayonix";
+  organisation?: "netrX Systems" | "Rayonix";
   bio: string;
 };
 
@@ -22,9 +22,9 @@ export const ABOUT = {
   },
 
   hero: {
-    eyebrow: "About Us",
-    headline: "Engineering India's Electro-Optical Future.",
-    lead: "We are an Indian defence optronics company specialising in advanced electro-optical systems and precision manufacturing.",
+    eyebrow: "Who We Are",
+    headline: "Advancing India's Defence Electro-Optics Capabilities",
+    lead: "neXr Optronics is a joint venture between netrX Systems and Rayonix, combining global technology access with specialised Indian manufacturing expertise to strengthen India's capabilities in defence electro-optics through precision assembly, integration, testing and localisation.",
     body: [
       "Established as a joint venture between netrX Systems and Rayonix, we bring together decades of domain expertise, global technology partnerships and specialised manufacturing capabilities.",
       "Our integrated capabilities span Build-to-Print manufacturing, assembly, integration, testing and technology localisation, enabling the industrialisation of advanced electro-optical systems in India.",
@@ -56,59 +56,69 @@ export const ABOUT = {
   },
 
   mission: {
-    title: "Our Mission",
-    body: "To advance indigenous manufacturing capabilities through engineering excellence, strategic technology collaboration and progressive indigenisation.",
+    title: "Our Purpose",
+    body: "Advancing India's self-reliance in mission-critical defence electro-optics by bringing world-class technologies to India.",
   },
 
+  values: [
+    "Technical Excellence",
+    "Integrity",
+    "Collaboration",
+    "Commitment to Self-Reliance",
+  ] as const,
+
   leadership: {
-    eyebrow: "Our Leadership",
-    headline: "Built on Expertise. Driven by Excellence.",
+    eyebrow: "Leadership",
+    headline: "Experience That Shapes Capability",
     intro:
-      "Our leadership brings together decades of technical mastery, entrepreneurial excellence and industrial execution, united by a shared vision for India's electro-optical ecosystem.",
+      "Bringing together defence expertise, technical excellence and strategic leadership to advance India's defence electro-optics capabilities.",
     groups: [
       {
-        title: "Strategic & Business Leadership",
+        title: "Advisory Board",
         leaders: [
           {
-            name: "Ravi Janarthanan",
-            role: "Founder",
-            organisation: "Rayonix",
-            bio: "Entrepreneur, defence technology innovator and investor focused on building technology-led businesses, strategic partnerships and indigenous defence capabilities.",
+            name: "Lt. Gen. A. K. Choudhary (Retd.)",
+            role: "Mentor & Chief Advisor",
+            bio: "Senior defence leadership guiding strategic direction, defence ecosystem alignment and institutional mission readiness.",
           },
           {
-            name: "Amit Pande",
-            role: "Co-Founder & Managing Director",
-            organisation: "Rayonix",
-            bio: "Defence industry leader with expertise in corporate strategy, business execution, strategic collaboration and the development of integrated defence capabilities.",
-          },
-          {
-            name: "Sagar Mehta",
-            role: "15+ Years of Experience",
-            organisation: "netrX Systems",
-            bio: "Entrepreneur and international business leader with expertise in commercial strategy, global market development, strategic partnerships and institutional business development.",
-          },
-          {
-            name: "Amar Kothari",
-            role: "15+ Years of Experience",
-            organisation: "netrX Systems",
-            bio: "Entrepreneur and business leader specialising in financial strategy, supply-chain management, production management and industrial operations.",
+            name: "Col. Arney Chitkara (Retd.)",
+            role: "Strategic Advisor",
+            bio: "Operational and defence capability advisor supporting programme alignment, end-user requirements and strategic partnerships.",
           },
         ] satisfies Leader[],
       },
       {
-        title: "Technical & Engineering Leadership",
+        title: "Technical Leadership",
         leaders: [
           {
             name: "Manoj Gaur",
-            role: "35+ Years of Experience",
+            role: "35+ Years | Precision Optics & Electro-Optics",
             organisation: "netrX Systems",
             bio: "Veteran electro-optics professional with extensive expertise in precision optics, product engineering, manufacturing, qualification and the complete lifecycle of advanced electro-optical systems.",
           },
           {
             name: "Sunil Verma",
-            role: "30+ Years of Experience",
+            role: "30+ Years | Opto-Mechanical Systems, Integration & Testing",
             organisation: "netrX Systems",
             bio: "Electro-optics specialist with extensive experience in opto-mechanical engineering, assembly, integration and testing infrastructure, product qualification and industrialisation.",
+          },
+        ] satisfies Leader[],
+      },
+      {
+        title: "Business & Strategic Leadership",
+        leaders: [
+          {
+            name: "Sagar Mehta",
+            role: "Business Strategy & Global Partnerships",
+            organisation: "netrX Systems",
+            bio: "Entrepreneur and international business leader with expertise in commercial strategy, global market development, strategic partnerships and institutional business development.",
+          },
+          {
+            name: "Amar Kothari",
+            role: "Business Operations & Strategic Management",
+            organisation: "netrX Systems",
+            bio: "Entrepreneur and business leader specialising in financial strategy, supply-chain management, production management and industrial operations.",
           },
         ] satisfies Leader[],
       },

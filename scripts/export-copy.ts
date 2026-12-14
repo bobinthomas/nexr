@@ -50,7 +50,10 @@ h2(ABOUT.leadership.headline);
 p(ABOUT.leadership.intro);
 for (const g of ABOUT.leadership.groups) {
   h3(g.title);
-  g.leaders.forEach((l) => list([`${l.name}, ${l.role} | ${l.organisation}`, l.bio]));
+  g.leaders.forEach((l) => {
+    const org = "organisation" in l && l.organisation ? ` | ${l.organisation}` : "";
+    list([`${l.name}, ${l.role}${org}`, l.bio]);
+  });
 }
 h2(ABOUT.cta.headline);
 p(ABOUT.cta.body);

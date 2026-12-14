@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SITE, V2_NAV } from "@/content/site";
 
@@ -15,6 +16,7 @@ const CARD_STYLES = [
 ];
 
 export default function V2Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -39,10 +41,8 @@ export default function V2Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-          scrolled
-            ? "border-nexr-studio-border bg-nexr-studio-light/95 text-nexr-ink backdrop-blur-md"
-            : "border-transparent bg-transparent text-nexr-text"
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled ? "px-inset pt-3" : ""
         }`}
       >
         <a
@@ -51,7 +51,13 @@ export default function V2Header() {
         >
           Skip to content
         </a>
-        <div className="mx-auto flex h-[72px] max-w-page items-center justify-between gap-4 px-inset">
+        <div
+          className={`mx-auto flex max-w-page items-center justify-between gap-4 transition-all duration-300 ${
+            scrolled
+              ? "h-[60px] rounded-full border border-white/45 bg-white/45 px-4 text-nexr-ink shadow-lg backdrop-blur-2xl sm:px-6"
+              : "h-[72px] border-b border-transparent bg-transparent px-inset text-nexr-text"
+          }`}
+        >
           <Link
             href="/v2"
             className={`flex items-center rounded-[8px] px-2 py-1 transition-colors ${
@@ -68,14 +74,51 @@ export default function V2Header() {
             />
           </Link>
 
-          {/* MENU == trigger */}
+          {/* Conventional desktop nav aligned right */}
+          <nav aria-label="Main" className="hidden flex-1 items-center justify-end gap-8 pl-10 lg:flex">
+            <ul className="flex items-center gap-4">
+              {V2_NAV.slice(0, -1).map((item) => {
+                const isActive =
+                  item.href === pathname || (item.href === "/v3" && (pathname === "/v2" || pathname === "/v3"));
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`type-small inline-flex items-center rounded-full px-3.5 py-1.5 transition-colors ${
+                        isActive
+                          ? scrolled
+                            ? "bg-nexr-accent-bright/15 font-semibold text-nexr-accent-ink"
+                            : "bg-white/10 font-semibold text-nexr-accent-bright"
+                          : scrolled
+                            ? "font-medium text-nexr-ink-2 hover:text-nexr-ink"
+                            : "font-medium text-nexr-text-2 hover:text-nexr-text"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            {V2_NAV.length > 0 ? (
+              <Link
+                href={V2_NAV[V2_NAV.length - 1].href}
+                className="type-small inline-flex shrink-0 items-center gap-2 rounded-full bg-nexr-accent-bright px-5 py-2.5 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+              >
+                {V2_NAV[V2_NAV.length - 1].label} →
+              </Link>
+            ) : null}
+          </nav>
+
+          {/* Mobile MENU == trigger */}
           <button
             type="button"
             aria-expanded={open}
             aria-controls="v2-bento-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen(true)}
-            className={`inline-flex items-center gap-3.5 rounded-[6px] px-3 py-2 font-mono text-[13px] font-medium uppercase tracking-[0.14em] transition-colors ${
+            className={`inline-flex items-center gap-3.5 rounded-[6px] px-3 py-2 font-mono text-[13px] font-medium uppercase tracking-[0.14em] transition-colors lg:hidden ${
               scrolled ? "text-nexr-ink hover:bg-nexr-studio-card" : "text-nexr-text hover:bg-white/10"
             }`}
           >

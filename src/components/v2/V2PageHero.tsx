@@ -30,10 +30,11 @@ type Props = {
   headline: string;
   lead?: string;
   gradientWords?: number;
+  children?: React.ReactNode;
 };
 
 /** Inner-page hero in the v2 homepage hero style: dark image stage, blue tint, gradient heading. */
-export default function V2PageHero({ eyebrow, headline, lead, gradientWords }: Props) {
+export default function V2PageHero({ eyebrow, headline, lead, gradientWords, children }: Props) {
   const rootRef = useRef<HTMLElement>(null);
 
   useScrollMotion(rootRef, ({ gsap }) => {
@@ -67,6 +68,7 @@ export default function V2PageHero({ eyebrow, headline, lead, gradientWords }: P
           <GradientHeading as="h1" text={headline} tone="dark" gradientWords={gradientWords} className="type-display mt-6 max-w-[16ch]" />
           <div aria-hidden="true" className="my-6 h-0.5 w-8 bg-nexr-accent-bright" />
           {lead ? <p className="type-h3 max-w-[36ch] text-nexr-text">{lead}</p> : null}
+          {children}
         </div>
       </div>
     </section>

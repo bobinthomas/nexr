@@ -73,11 +73,14 @@ export default function V2HeroSection() {
 
       <div data-hero-copy className="relative z-10 mx-auto w-full max-w-page px-inset py-20 md:py-28">
         <div className="max-w-[44rem]">
+          {h.eyebrow ? (
+            <p className="type-eyebrow mb-4 text-nexr-accent-bright">{h.eyebrow}</p>
+          ) : null}
           <GradientHeading
             as="h1"
             text={h.headline}
             tone="dark"
-            className="type-display max-w-[14ch]"
+            className="max-w-[18ch] text-[clamp(38px,4.8vw,64px)] font-semibold leading-[1.02] tracking-[-0.03em]"
           />
           <div aria-hidden="true" className="my-6 h-0.5 w-8 bg-nexr-accent-bright" />
           <p className="type-h3 max-w-[34ch] text-nexr-text">{h.subline}</p>
@@ -89,6 +92,14 @@ export default function V2HeroSection() {
               {h.primaryCta.label}
               <span aria-hidden="true">→</span>
             </Link>
+            {h.secondaryCta ? (
+              <Link
+                href={h.secondaryCta.href}
+                className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-accent-bright/60 bg-transparent px-6 py-3 font-medium text-nexr-accent-bright transition-colors hover:bg-nexr-accent-bright/10"
+              >
+                {h.secondaryCta.label}
+              </Link>
+            ) : null}
           </div>
         </div>
       </div>

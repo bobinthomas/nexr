@@ -113,23 +113,40 @@ function ParentPanel({
 /* 03. Vision & Mission */
 export function V2AboutVisionMission() {
   const rootRef = useRef<HTMLElement>(null);
-  const { vision, mission } = ABOUT;
+  const { vision, mission, values } = ABOUT;
 
   useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
 
   return (
     <section ref={rootRef} id="vision-mission" className="border-t border-nexr-studio-border bg-nexr-studio-light py-16 text-nexr-ink lg:py-24">
-      <div className="mx-auto grid max-w-page gap-12 px-inset lg:grid-cols-2 lg:gap-0">
-        {[vision, mission].map((item, i) => (
-          <div
-            key={item.title}
-            data-apple-rise
-            className={i === 1 ? "border-t border-nexr-studio-border pt-12 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0" : "lg:pr-12"}
-          >
-            <GradientHeading as="h2" text={item.title} gradientWords={2} className="type-h1" />
-            <p className="type-h3 mt-6 max-w-[30ch] text-nexr-ink-2">{item.body}</p>
-          </div>
-        ))}
+      <div className="mx-auto max-w-page px-inset">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-0">
+          {[vision, mission].map((item, i) => (
+            <div
+              key={item.title}
+              data-apple-rise
+              className={i === 1 ? "border-t border-nexr-studio-border pt-12 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0" : "lg:pr-12"}
+            >
+              <GradientHeading as="h2" text={item.title} gradientWords={2} className="type-h1" />
+              <p className="type-h3 mt-6 max-w-[30ch] text-nexr-ink-2">{item.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div data-apple-rise className="mt-14 border-t border-nexr-studio-border pt-10">
+          <Label>Our Values</Label>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((val, i) => (
+              <li
+                key={val}
+                className="flex items-center gap-3 rounded-[12px] border border-nexr-studio-border bg-white px-5 py-4"
+              >
+                <span className="font-mono text-xs text-nexr-accent-ink">{String(i + 1).padStart(2, "0")}</span>
+                <span className="type-body font-medium text-nexr-ink">{val}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -208,7 +225,9 @@ function LeaderCard({ name, role, organisation, bio, wide }: Leader & { wide: bo
         >
           {initials(name)}
         </span>
-        <span className="type-eyebrow text-right text-nexr-text-2">{organisation}</span>
+        {organisation ? (
+          <span className="type-eyebrow text-right text-nexr-text-2">{organisation}</span>
+        ) : null}
       </div>
       <p className={`type-h3 text-nexr-text ${wide ? "mt-8" : "mt-6"}`}>{name}</p>
       <p className="type-small mt-2 text-nexr-text-2">{role}</p>

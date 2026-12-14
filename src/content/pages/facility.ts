@@ -48,3 +48,72 @@ export const FACILITY = {
     items: [ph("Certifications held or in progress")],
   },
 } as const;
+
+export const FACILITY_V2 = {
+  hero: {
+    eyebrow: "OUR FACILITY",
+    headline: "Built for Precision. Equipped for Performance.",
+    lead: "A specialised manufacturing facility bringing defence electro-optics assembly, integration and testing together.",
+    primaryCta: { label: "Explore Our Facility", href: "#infrastructure" },
+    secondaryCta: { label: "Request a Visit", href: "/partner" },
+  },
+  overview: {
+    eyebrow: "Facility Overview",
+    headline: "Where Technology Takes Shape",
+    body: "A dedicated manufacturing environment combining advanced infrastructure, specialist equipment and technical expertise to strengthen India's defence electro-optics capabilities.",
+  },
+  infrastructure: {
+    eyebrow: "Infrastructure",
+    headline: "Purpose-Built for Precision",
+    items: [
+      { metric: "10,000 Sq. Ft.", title: "Designated Cleanroom Areas", image: "/images/facility/optical-assembly.webp" },
+      { metric: "ISO 7 & 8", title: "Controlled Cleanroom Environments", image: "/images/facility/optical-table-wide.webp" },
+      { metric: "ESS", title: "Environmental Stress Screening Facility", image: "/images/facility/ess-chamber.webp" },
+      { metric: "AIT", title: "Assembly, Integration & Testing Infrastructure", image: "/images/facility/measuring-machine.webp" },
+    ],
+    cta: { label: "Explore Our Infrastructure", href: "#capabilities" },
+  },
+  capabilities: {
+    eyebrow: "Manufacturing Capabilities",
+    headline: "Precision at Every Stage",
+    items: [
+      {
+        number: "01",
+        title: "Optical Assembly",
+        body: "Optical integration, alignment and calibration.",
+      },
+      {
+        number: "02",
+        title: "Mechanical Manufacturing",
+        body: "Precision components and opto-mechanical assembly.",
+      },
+      {
+        number: "03",
+        title: "Electronics Integration",
+        body: "PCB, wiring harness and system integration.",
+      },
+    ],
+    cta: { label: "Explore Our Capabilities", href: "/capabilities" },
+  },
+  testing: {
+    eyebrow: "Testing & Validation",
+    headline: "Engineered to Perform. Tested to Endure.",
+    body: "Environmental testing capabilities covering temperature, humidity, thermal shock, vibration, rain and salt spray.",
+    image: "/images/facility/test-kit.webp",
+  },
+  builtToPrint: {
+    eyebrow: "Built to Print",
+    headline: "From Approved Design to Precision Manufacturing",
+    body: "Transforming approved specifications into precision-built systems through controlled assembly, integration, inspection and testing.",
+  },
+  closing: {
+    eyebrow: "Facility Visit",
+    headline: "Experience the Capability Behind the Technology",
+    body: "Discover our infrastructure, manufacturing expertise and commitment to advancing defence electro-optics in India.",
+    audiences: [
+      { label: "For Defence Organisations", action: "Discuss Your Requirements", href: "/partner" },
+      { label: "For Global Technology Companies", action: "Explore Manufacturing Partnerships", href: "/partner" },
+    ],
+    cta: { label: "Request a Facility Visit", href: "/partner" },
+  },
+} as const;

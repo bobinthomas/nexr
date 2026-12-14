@@ -23,7 +23,9 @@ type StepShaderParams = {
 
 const STEP_SHADER_PARAMS: StepShaderParams[] = [
   { speed: 0.18, turbulence: 0.95, warp: 0.55, accentMix: 0.15 },
-  { speed: 0.24, turbulence: 1.15, warp: 0.7, accentMix: 0.4 },
+  { speed: 0.21, turbulence: 1.05, warp: 0.62, accentMix: 0.28 },
+  { speed: 0.24, turbulence: 1.15, warp: 0.7, accentMix: 0.42 },
+  { speed: 0.27, turbulence: 1.25, warp: 0.78, accentMix: 0.54 },
   { speed: 0.3, turbulence: 1.35, warp: 0.85, accentMix: 0.65 },
 ];
 
@@ -179,6 +181,12 @@ export default function V2CapabilitiesOrb() {
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [trailFraction, setTrailFraction] = useState(1 / stageCount);
+  const activeIdxRef = useRef(0);
+  const isDraggingRef = useRef(false);
+
+  useEffect(() => {
+    activeIdxRef.current = activeIdx;
+  }, [activeIdx]);
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasHostRef = useRef<HTMLDivElement>(null);
@@ -357,6 +365,7 @@ export default function V2CapabilitiesOrb() {
       trigger: triggerEl,
       inertia: false,
       onPress: () => {
+        isDraggingRef.current = true;
         gsap.killTweensOf(rotationProxy.current);
         startAngle = rotationProxy.current.angle;
       },
@@ -370,13 +379,24 @@ export default function V2CapabilitiesOrb() {
         setTrailFraction((normalized + 1) / stageCount);
       },
       onRelease: function () {
+        isDraggingRef.current = false;
         gsap.set(dummy, { x: 0 });
         const rawIdx = Math.round(-rotationProxy.current.angle / stepAngle);
         rotateToStage(rawIdx);
       },
     });
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const autoTimer = reducedMotion
+      ? null
+      : window.setInterval(() => {
+          if (!isDraggingRef.current) {
+            rotateToStage((activeIdxRef.current + 1) % stageCount);
+          }
+        }, 3200);
+
     return () => {
+      if (autoTimer !== null) window.clearInterval(autoTimer);
       draggable.kill();
     };
   }, [applyRingAngle, rotateToStage, stageCount, stepAngle]);
@@ -391,7 +411,7 @@ export default function V2CapabilitiesOrb() {
       <div ref={wrapRef} data-pin-wrap style={{ "--pin-length": "130svh" } as React.CSSProperties}>
         <div
           data-pin-stage
-          className="mx-auto flex max-w-page flex-col justify-center px-inset py-20 lg:py-24 pin:py-12"
+          className="mx-auto flex max-w-page flex-col justify-center px-inset pb-20 pt-28 lg:pb-24 lg:pt-28 pin:pt-24 pin:pb-12"
         >
           <div className="grid items-center gap-12 lg:grid-cols-12">
             {/* Left column: Heading + Active Step Detail */}
@@ -400,7 +420,7 @@ export default function V2CapabilitiesOrb() {
                 as="h2"
                 tone="dark"
                 text={HOME_V2.capabilities.headline}
-                className="type-h1 text-[clamp(44px,5.2vw,72px)] font-semibold leading-[0.98] tracking-[-0.03em]"
+                className="max-w-[16ch] text-[clamp(36px,4.1vw,58px)] font-semibold leading-[1.02] tracking-[-0.03em]"
               />
               <p className="type-body mt-5 max-w-[30rem] text-nexr-text-2">{HOME_V2.capabilities.intro}</p>
 
@@ -475,7 +495,7 @@ export default function V2CapabilitiesOrb() {
                             : "border-nexr-hairline bg-nexr-slate-card/90 text-nexr-text-2 hover:border-nexr-accent-bright hover:text-nexr-text"
                         }`}
                       >
-                        {step.number} · {step.title.split(" ")[0]}
+                        {step.number} · {step.title.replace(/[,.:]/g, "").split(" ")[0]}
                       </button>
                     );
                   })}

@@ -8,11 +8,35 @@ import { useScrollMotion } from "@/lib/motion";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import GradientHeading from "./GradientHeading";
 
+const MARQUEE_COLS = [
+  {
+    id: "up",
+    duration: 22,
+    direction: "up" as const,
+    cards: [
+      { src: "/images/v2/product-1.webp", alt: "Electro-optical sight module", tall: true },
+      { src: "/images/facility/optical-assembly.webp", alt: "Cleanroom optical assembly", tall: false },
+      { src: "/images/facility/ess-chamber.webp", alt: "Environmental stress screening chamber", tall: false },
+    ],
+  },
+  {
+    id: "down",
+    duration: 25,
+    direction: "down" as const,
+    cards: [
+      { src: "/images/facility/optical-table-wide.webp", alt: "Precision optical alignment bench", tall: false },
+      { src: "/images/v2/product-2.webp", alt: "Night vision imaging assembly", tall: true },
+      { src: "/images/facility/measuring-machine.webp", alt: "Coordinate metrology inspection", tall: false },
+      { src: "/images/v2/product-3.webp", alt: "Laser rangefinding optics", tall: false },
+    ],
+  },
+] as const;
+
 export default function V2WhoWeAreAndGlance() {
   const rootRef = useRef<HTMLElement>(null);
   const { stats, positioning, atmanirbhar } = HOME_V2;
 
-  useScrollMotion(rootRef, ({ gsap }) => {
+  useScrollMotion(rootRef, ({ gsap, pin }) => {
     const beamL = rootRef.current?.querySelector<HTMLElement>("[data-v2-beam-l]");
     const beamR = rootRef.current?.querySelector<HTMLElement>("[data-v2-beam-r]");
     if (beamL && beamR) {
@@ -38,7 +62,7 @@ export default function V2WhoWeAreAndGlance() {
       );
     }
 
-    // Apple-style section reveals & scroll-linked photo scale
+    // Apple-style section reveals
     rootRef.current?.querySelectorAll<HTMLElement>("[data-apple-rise]").forEach((el) => {
       gsap.fromTo(
         el,
@@ -53,18 +77,72 @@ export default function V2WhoWeAreAndGlance() {
       );
     });
 
-    const media = rootRef.current?.querySelector<HTMLElement>("[data-apple-media]");
-    if (media) {
-      gsap.fromTo(
-        media,
-        { scale: 1.06 },
+    // Expanding arch image (white stage) -> cinematic full-bleed -> centered text overlay reveal
+    const expandWrap = rootRef.current?.querySelector<HTMLElement>("[data-expand-wrap]");
+    const expandFrame = rootRef.current?.querySelector<HTMLElement>("[data-expand-frame]");
+    const expandScrim = rootRef.current?.querySelector<HTMLElement>("[data-expand-scrim]");
+    const expandCopy = rootRef.current?.querySelector<HTMLElement>("[data-expand-copy]");
+
+    if (pin && expandWrap && expandFrame && expandScrim && expandCopy) {
+      gsap.set(expandFrame, {
+        left: "50%",
+        xPercent: -50,
+        bottom: 0,
+        width: "54%",
+        height: "68%",
+        borderTopLeftRadius: "999px",
+        borderTopRightRadius: "999px",
+        borderBottomLeftRadius: "0px",
+        borderBottomRightRadius: "0px",
+        borderWidth: "1px",
+      });
+      gsap.set(expandScrim, { opacity: 0 });
+      gsap.set(expandCopy, { opacity: 0, y: 36 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: expandWrap,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.85,
+        },
+      });
+
+      tl.to(
+        expandFrame,
         {
-          scale: 1,
-          ease: "none",
-          scrollTrigger: { trigger: media, start: "top 92%", end: "top 35%", scrub: true },
-        }
-      );
+          width: "100%",
+          height: "100%",
+          borderTopLeftRadius: "0px",
+          borderTopRightRadius: "0px",
+          borderWidth: "0px",
+          ease: "power2.inOut",
+          duration: 0.65,
+        },
+        0
+      )
+        .to(expandScrim, { opacity: 1, ease: "power1.inOut", duration: 0.4 }, 0.38)
+        .to(expandCopy, { opacity: 1, y: 0, ease: "power3.out", duration: 0.35 }, 0.65);
     }
+
+    // 3-column vertical looping image marquee
+    rootRef.current?.querySelectorAll<HTMLElement>("[data-marquee-track]").forEach((track) => {
+      const dir = track.dataset.marqueeDir;
+      const dur = Number(track.dataset.marqueeDur || "24");
+      if (dir === "down") {
+        gsap.fromTo(
+          track,
+          { yPercent: -50 },
+          { yPercent: 0, duration: dur, ease: "none", repeat: -1 }
+        );
+      } else {
+        gsap.fromTo(
+          track,
+          { yPercent: 0 },
+          { yPercent: -50, duration: dur, ease: "none", repeat: -1 }
+        );
+      }
+    });
   });
 
   return (
@@ -97,26 +175,56 @@ export default function V2WhoWeAreAndGlance() {
         </div>
       </div>
 
-      {/* 03. Bordered 50/50 Split within page frame */}
-      <div className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-page px-inset">
-          <div className="grid items-center border border-nexr-studio-border bg-white lg:grid-cols-12">
-            <div data-apple-rise className="p-6 lg:col-span-6">
+      {/* 03. Arch Image (White Stage) -> Cinematic Full-Bleed -> Centered Overlay Text */}
+      <div
+        data-expand-wrap
+        data-pin-wrap
+        style={{ "--pin-length": "240svh" } as React.CSSProperties}
+        className="bg-white text-nexr-text"
+      >
+        <div
+          data-pin-stage
+          className="relative flex min-h-[75svh] w-full items-center justify-center overflow-hidden bg-white lg:min-h-[100svh]"
+        >
+          {/* Expanding Edge-to-Edge Image Frame anchored at bottom */}
+          <div
+            data-expand-frame
+            className="absolute bottom-0 left-0 h-full w-full overflow-hidden border-nexr-studio-border will-change-[width,height]"
+          >
+            <div className="nexr-duotone-blue h-full w-full">
+              <Image
+                src="/images/v2/multispectral.webp"
+                alt="Multispectral electro-optic imaging system"
+                fill
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
+            <div
+              data-expand-scrim
+              aria-hidden="true"
+              className="absolute inset-0 z-10 bg-nexr-slate-dark/65"
+            />
+          </div>
+
+          {/* Centered Overlay Text & CTA */}
+          <div data-expand-copy className="relative z-10 mx-auto w-full max-w-page px-inset py-20 text-center">
+            <div className="mx-auto w-full">
               <GradientHeading
                 as="h2"
                 text={positioning.headline}
-                tone="light"
+                tone="dark"
                 gradientWords={2}
-                className="type-h1"
+                className="mx-auto max-w-[30ch] text-[clamp(28px,3.8vw,54px)] font-semibold leading-[1.06] tracking-[-0.03em]"
               />
-              <div className="mt-5 space-y-3 text-nexr-ink-2">
+              <div className="mx-auto mt-5 space-y-3 text-nexr-text-2">
                 {positioning.body.map((p) => (
-                  <p key={p} className="type-body-lg max-w-[44ch]">
+                  <p key={p} className="type-body-lg mx-auto max-w-[54ch]">
                     {p}
                   </p>
                 ))}
               </div>
-              <div className="mt-8">
+              <div className="mt-8 flex justify-center">
                 <Link
                   href={positioning.cta.href}
                   className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
@@ -125,48 +233,67 @@ export default function V2WhoWeAreAndGlance() {
                 </Link>
               </div>
             </div>
-
-            <div className="lg:col-span-6">
-              <div className="nexr-duotone-blue overflow-hidden">
-                <div data-apple-media className="w-full">
-                  <Image
-                    src="/images/v2/multispectral.webp"
-                    alt="Multispectral electro-optic imaging system"
-                    width={977}
-                    height={757}
-                    className="h-auto w-full object-contain"
-                  />
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
 
-      {/* 04. Commitment to Atmanirbhar Bharat */}
-      <div className="border-t border-nexr-studio-border bg-nexr-studio-light py-16 lg:py-20">
-        <div className="mx-auto max-w-page px-inset">
-          <div data-apple-rise className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <GradientHeading
-                as="h3"
-                text={atmanirbhar.headline}
-                className="type-h1 max-w-[16ch]"
-              />
+      {/* 04. Commitment to Atmanirbhar Bharat + Edge-to-Edge 2-Column Vertical Image Loop (60/40) */}
+      <div className="overflow-hidden border-t border-nexr-studio-border bg-nexr-studio-light">
+        <div className="grid items-stretch lg:grid-cols-[3fr_2fr]">
+          {/* Left column: 60% width — Heading + Body + Beam */}
+          <div
+            data-apple-rise
+            className="flex flex-col justify-center px-inset py-16 lg:py-24 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-12"
+          >
+            <GradientHeading
+              as="h3"
+              text={atmanirbhar.headline}
+              className="type-h1 max-w-[20ch]"
+            />
+            <div className="mt-6 space-y-3 text-nexr-ink-2">
+              {atmanirbhar.body.map((p) => (
+                <p key={p} className="type-body-lg max-w-[54ch]">
+                  {p}
+                </p>
+              ))}
             </div>
-            <div className="lg:col-span-6">
-              <div className="space-y-3 text-nexr-ink-2">
-                {atmanirbhar.body.map((p) => (
-                  <p key={p} className="type-body-lg">
-                    {p}
-                  </p>
-                ))}
-              </div>
-              <div aria-hidden="true" className="mt-8 flex items-center gap-2">
-                <span data-v2-beam-l className="h-[2px] flex-1 origin-left bg-nexr-accent-bright" />
-                <span className="h-2.5 w-2.5 rounded-full bg-nexr-accent-bright" />
-                <span data-v2-beam-r className="h-[2px] flex-1 origin-right bg-nexr-accent-bright" />
-              </div>
+            <div aria-hidden="true" className="mt-8 flex items-center gap-2">
+              <span data-v2-beam-l className="h-[2px] flex-1 origin-left bg-nexr-accent-bright" />
+              <span className="h-2.5 w-2.5 rounded-full bg-nexr-accent-bright" />
+              <span data-v2-beam-r className="h-[2px] flex-1 origin-right bg-nexr-accent-bright" />
+            </div>
+          </div>
+
+          {/* Right column: 40% width — 2 vertical columns flush top, bottom, and right edge */}
+          <div className="relative min-h-[440px] overflow-hidden sm:min-h-[520px] lg:h-full lg:min-h-[560px]">
+            <div className="absolute inset-0 grid grid-cols-2 gap-3 sm:gap-4">
+              {MARQUEE_COLS.map((col) => (
+                <div key={col.id} className="relative h-full overflow-hidden">
+                  <div
+                    data-marquee-track
+                    data-marquee-dir={col.direction}
+                    data-marquee-dur={col.duration}
+                    className="flex flex-col gap-3 will-change-transform sm:gap-4"
+                  >
+                    {[...col.cards, ...col.cards].map((card, i) => (
+                      <div
+                        key={`${col.id}-${i}`}
+                        className={`nexr-duotone-blue relative w-full overflow-hidden rounded-[12px] border border-nexr-studio-border bg-nexr-studio-card ${
+                          card.tall ? "h-[220px] sm:h-[260px]" : "h-[165px] sm:h-[195px]"
+                        }`}
+                      >
+                        <Image
+                          src={card.src}
+                          alt={card.alt}
+                          fill
+                          sizes="(min-width: 1024px) 20vw, 50vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

@@ -17,14 +17,12 @@ export const NAV: Cta[] = [
   { label: "Facility", href: "/facility" },
 ];
 
-/** v2 menu: the client's navigation tabs, word for word. */
+/** v2 menu: pages from the Google Doc, right-aligned. */
 export const V2_NAV: Cta[] = [
-  { label: "Company", href: "/about" },
-  { label: "Capabilities", href: "/capabilities" },
-  { label: "Products", href: "/product-domains" },
-  { label: "Manufacturing", href: "/facility" },
-  { label: "Contact Us", href: "/partner" },
-  { label: "Careers", href: "/careers" },
+  { label: "Home", href: "/v3" },
+  { label: "Facility", href: "/facility" },
+  { label: "About Us", href: "/about" },
+  { label: "Partner With Us", href: "/partner" },
 ];
 
 export const PARTNER_CTA: Cta = { label: "Partner With Us", href: "/partner" };
