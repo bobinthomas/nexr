@@ -73,9 +73,6 @@ export default function V2HeroSection() {
 
       <div data-hero-copy className="relative z-10 mx-auto w-full max-w-page px-inset py-20 md:py-28">
         <div className="max-w-[44rem]">
-          {h.eyebrow ? (
-            <p className="type-eyebrow mb-4 text-nexr-accent-bright">{h.eyebrow}</p>
-          ) : null}
           <GradientHeading
             as="h1"
             text={h.headline}

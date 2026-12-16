@@ -16,13 +16,8 @@ export function riseAll(root: HTMLElement | null, gsap: MotionApi["gsap"]) {
   });
 }
 
-export function V2Label({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
-  return (
-    <p className={`type-eyebrow flex items-center gap-3 ${tone === "dark" ? "text-nexr-text-2" : "text-nexr-ink-muted"}`}>
-      <span aria-hidden="true" className="h-0.5 w-6 bg-nexr-accent-bright" />
-      {children}
-    </p>
-  );
+export function V2Label({ children: _children, tone: _tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
+  return null;
 }
 
 type Props = {
@@ -65,7 +60,7 @@ export default function V2PageHero({ eyebrow, headline, lead, gradientWords, chi
       <div data-hero-copy className="relative z-10 mx-auto w-full max-w-page px-inset py-20 md:py-28">
         <div className="max-w-[46rem]">
           <V2Label tone="dark">{eyebrow}</V2Label>
-          <GradientHeading as="h1" text={headline} tone="dark" gradientWords={gradientWords} className="type-display mt-6 max-w-[16ch]" />
+          <GradientHeading as="h1" text={headline} tone="dark" gradientWords={gradientWords} className="type-display max-w-[16ch]" />
           <div aria-hidden="true" className="my-6 h-0.5 w-8 bg-nexr-accent-bright" />
           {lead ? <p className="type-h3 max-w-[36ch] text-nexr-text">{lead}</p> : null}
           {children}
