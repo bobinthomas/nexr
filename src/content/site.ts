@@ -21,11 +21,9 @@ export const NAV: Cta[] = [
 export const V2_NAV: Cta[] = [
   { label: "Company", href: "/about" },
   { label: "Facility", href: "/facility" },
-  { label: "Capabilities", href: "#" },
   { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
   { label: "Contact Us", href: "/partner" },
-  { label: "Partner With Us", href: "/partner" },
 ];
 
 export const PARTNER_CTA: Cta = { label: "Partner With Us", href: "/partner" };

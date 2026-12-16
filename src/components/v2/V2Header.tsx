@@ -3,8 +3,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SITE, V2_NAV } from "@/content/site";
+
+const SEARCH_INDEX = [
+  { title: "Company", subtitle: "Who we are, vision, mission, principles & leadership", href: "/about" },
+  { title: "Facility", subtitle: "10,000 sq. ft. facility in Mahape, Navi Mumbai & ISO cleanrooms", href: "/facility" },
+  { title: "Products", subtitle: "Manufacturing across the electro-optical spectrum", href: "/products" },
+  { title: "Tactical", subtitle: "Weapon-mounted optics, night vision & thermal imaging", href: "/products#tactical" },
+  { title: "Payloads", subtitle: "Airborne EO/IR payloads & stabilised camera assemblies", href: "/products#payloads" },
+  { title: "Surveillance", subtitle: "Thermal, multispectral & polarimetric observation systems", href: "/products#surveillance" },
+  { title: "Laser Systems", subtitle: "Eyesafe, open-frame & sealed laser rangefinder modules", href: "/products#laser-systems" },
+  { title: "Services", subtitle: "Engagement models, manufacturing stages & quality framework", href: "/services" },
+  { title: "Build-to-Print Manufacturing", subtitle: "Manufacturing against approved designs and specifications", href: "/services#engagement-models" },
+  { title: "Technology Transfer & Indigenisation", subtitle: "Localisation and progressive indigenisation", href: "/services#engagement-models" },
+  { title: "Repair & Lifecycle Support", subtitle: "Refurbishment, calibration & long-term serviceability", href: "/services#engagement-models" },
+  { title: "Environmental Testing & Validation", subtitle: "In-house ESS, temperature, humidity, thermal shock & vibration", href: "/facility#testing" },
+  { title: "Contact Us", subtitle: "Connect with our specialists or schedule a facility visit", href: "/partner" },
+] as const;
 
 const CARD_STYLES = [
   "bg-nexr-slate-card text-nexr-text border-nexr-hairline",
@@ -19,6 +35,16 @@ export default function V2Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  const searchResults = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return SEARCH_INDEX.slice(0, 6);
+    return SEARCH_INDEX.filter(
+      (item) => item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q),
+    );
+  }, [query]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -28,13 +54,16 @@ export default function V2Header() {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !searchOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        setSearchOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, searchOpen]);
 
   const items = V2_NAV;
 
@@ -77,7 +106,7 @@ export default function V2Header() {
           {/* Conventional desktop nav aligned right */}
           <nav aria-label="Main" className="hidden flex-1 items-center justify-end gap-4 pl-6 lg:flex">
             <ul className="flex items-center gap-1.5 xl:gap-3">
-              {V2_NAV.slice(0, -1).map((item) => {
+              {V2_NAV.map((item) => {
                 const isBlank = item.href === "#";
                 const isActive = !isBlank && item.href === pathname;
                 return (
@@ -102,14 +131,24 @@ export default function V2Header() {
                 );
               })}
             </ul>
-            {V2_NAV.length > 0 ? (
-              <Link
-                href={V2_NAV[V2_NAV.length - 1].href}
-                className="type-small inline-flex shrink-0 items-center gap-2 rounded-full bg-nexr-accent-bright px-5 py-2.5 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
-              >
-                {V2_NAV[V2_NAV.length - 1].label} →
-              </Link>
-            ) : null}
+            <button
+              type="button"
+              aria-label="Search site"
+              onClick={() => {
+                setQuery("");
+                setSearchOpen(true);
+              }}
+              className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                scrolled
+                  ? "border-nexr-studio-border bg-white/70 text-nexr-ink hover:border-nexr-accent-bright hover:text-nexr-accent-ink"
+                  : "border-white/20 bg-white/10 text-nexr-text hover:border-nexr-accent-bright/60 hover:bg-white/15"
+              }`}
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </button>
           </nav>
 
           {/* Mobile MENU == trigger */}
@@ -183,6 +222,67 @@ export default function V2Header() {
                 ))}
               </ul>
             </nav>
+          </div>
+        </div>
+      ) : null}
+
+      {searchOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search NEXR"
+          onClick={() => setSearchOpen(false)}
+          className="fixed inset-0 z-[70] flex items-start justify-center bg-nexr-canvas/70 px-4 pt-24 backdrop-blur-md"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[38rem] overflow-hidden rounded-[16px] border border-nexr-hairline bg-nexr-slate-dark text-nexr-text shadow-2xl"
+          >
+            <div className="flex items-center gap-3 border-b border-nexr-hairline px-5 py-4">
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-nexr-accent-bright" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search products, facility, services..."
+                className="type-body w-full bg-transparent text-nexr-text placeholder:text-nexr-text-2 focus:outline-none"
+              />
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={() => setSearchOpen(false)}
+                className="rounded-md border border-nexr-hairline px-2 py-1 font-mono text-[11px] text-nexr-text-2 hover:text-nexr-text"
+              >
+                ESC
+              </button>
+            </div>
+            <ul className="max-h-[60vh] divide-y divide-nexr-hairline overflow-y-auto">
+              {searchResults.length > 0 ? (
+                searchResults.map((result) => (
+                  <li key={result.href + result.title}>
+                    <Link
+                      href={result.href}
+                      onClick={() => setSearchOpen(false)}
+                      className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-white/5"
+                    >
+                      <div>
+                        <p className="type-small font-semibold text-nexr-text">{result.title}</p>
+                        <p className="type-small text-nexr-text-2">{result.subtitle}</p>
+                      </div>
+                      <span className="font-mono text-xs text-nexr-accent-bright">→</span>
+                    </Link>
+                  </li>
+                ))
+              ) : (
+                <li className="type-small px-5 py-8 text-center text-nexr-text-2">
+                  No matching sections found.
+                </li>
+              )}
+            </ul>
           </div>
         </div>
       ) : null}
