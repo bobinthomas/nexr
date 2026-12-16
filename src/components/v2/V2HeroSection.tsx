@@ -56,7 +56,7 @@ export default function V2HeroSection() {
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
         style={{ willChange: "transform" }}
       >
-        <source src="/videos/hero-bw.mp4" type="video/mp4" />
+        <source src="/videos/nexr-hero.mp4" type="video/mp4" />
       </video>
 
       {/* Subtle blue atmospheric tint over the BW video */}
