@@ -1,12 +1,10 @@
 /**
- * About page (v2 design). Copy is the client's, word for word, from the Google Doc
- * "neXr - Website Shreni", Company section. Do not rewrite it.
+ * Company / About page (v2/v3 design). Copy from Google Doc tab "Company" (t.ps8ws3yhts6o).
  */
 import type { Cta } from "../types";
 
 export type Leader = {
   name: string;
-  /** First part of the client's role line, e.g. "Mentor & Chief Advisor" or "35+ Years | Precision Optics & Electro-Optics". */
   role: string;
   organisation?: "netrX Systems" | "Rayonix";
   bio: string;
@@ -16,19 +14,17 @@ export type Parent = { name: "netrX Systems" | "Rayonix"; focus: string; body: s
 
 export const ABOUT = {
   meta: {
-    title: "About",
+    title: "Company",
     description:
-      "neXr Optronics is an Indian defence optronics company specialising in advanced electro-optical systems and precision manufacturing, established as a joint venture between netrX Systems and Rayonix.",
+      "neXr is an Indian defence optronics company specialising in advanced electro-optical systems, precision engineering and manufacturing.",
   },
 
   hero: {
     eyebrow: "Who We Are",
-    headline: "Advancing India's Defence Electro-Optics Capabilities",
-    lead: "neXr Optronics is a joint venture between netrX Systems and Rayonix, combining global technology access with specialised Indian manufacturing expertise to strengthen India's capabilities in defence electro-optics through precision assembly, integration, testing and localisation.",
+    headline: "Engineering India's Electro-Optical Future.",
+    lead: "neXr is an Indian defence optronics company specialising in advanced electro-optical systems, precision engineering and manufacturing.",
     body: [
-      "Established as a joint venture between netrX Systems and Rayonix, we bring together decades of domain expertise, global technology partnerships and specialised manufacturing capabilities.",
-      "Our integrated capabilities span Build-to-Print manufacturing, assembly, integration, testing and technology localisation, enabling the industrialisation of advanced electro-optical systems in India.",
-      "With precision at our core, we are committed to strengthening India's technological self-reliance in critical defence technologies.",
+      "Our capabilities extend across product engineering, specialised manufacturing, system integration and the industrialisation of critical defence technologies.",
     ],
   },
 
@@ -38,87 +34,88 @@ export const ABOUT = {
     parents: [
       {
         name: "netrX Systems",
-        focus: "Engineering & Manufacturing",
-        body: "Specialised expertise in electro-optical engineering, precision manufacturing and the industrialisation of optical systems, backed by decades of technical experience.",
+        focus: "Electro-Optical Engineering & Manufacturing",
+        body: "Domain expertise in electro-optical engineering, precision manufacturing and system industrialisation.",
       },
       {
         name: "Rayonix",
-        focus: "Defence Technology & Strategic Partnerships",
-        body: "Defence deep-technology expertise encompassing advanced sensing technologies, integrated defence systems and international technology collaborations.",
+        focus: "Defence Technology & Strategy",
+        body: "Defence domain expertise, international technology partnerships and strategic market access.",
       },
     ] satisfies [Parent, Parent],
-    closing: "Together, we are establishing a specialised industrial ecosystem for advanced defence electro-optics in India.",
+    closing: "neXr Optronics brings together the complementary strengths of netrX Systems and Rayonix.",
   },
 
   vision: {
     title: "Our Vision",
-    body: "To establish India as a globally competitive manufacturing hub for advanced defence electro-optical technologies.",
+    body: "A globally recognised Indian enterprise at the forefront of defence optronics and advanced electro-optical manufacturing.",
   },
 
   mission: {
     title: "Our Purpose",
-    body: "Advancing India's self-reliance in mission-critical defence electro-optics by bringing world-class technologies to India.",
+    body: "Advancing India's technological sovereignty in critical electro-optical systems through indigenous engineering and specialised manufacturing.",
   },
 
-  values: [
-    "Technical Excellence",
-    "Integrity",
-    "Collaboration",
-    "Commitment to Self-Reliance",
-  ] as const,
+  principles: {
+    eyebrow: "Our Principles",
+    headline: "Real Infrastructure. Real People.",
+    intro: "We believe capability is demonstrated through infrastructure, expertise and execution.",
+    items: [
+      { title: "Technical Excellence", body: "Precision without compromise." },
+      { title: "Industrial Ownership", body: "Building enduring capabilities within India." },
+      { title: "Integrity", body: "Accountability in every engagement." },
+      { title: "Collaboration", body: "Shared expertise. Collective progress." },
+    ],
+  },
 
   leadership: {
     eyebrow: "Leadership",
-    headline: "Experience That Shapes Capability",
-    intro:
-      "Bringing together defence expertise, technical excellence and strategic leadership to advance India's defence electro-optics capabilities.",
+    headline: "Experience That Shapes Capability.",
+    intro: "An intersection of defence expertise, engineering excellence and industrial leadership.",
     groups: [
       {
-        title: "Advisory Board",
+        title: "Strategic & Business Leadership",
         leaders: [
           {
-            name: "Lt. Gen. A. K. Choudhary (Retd.)",
-            role: "Mentor & Chief Advisor",
-            bio: "Senior defence leadership guiding strategic direction, defence ecosystem alignment and institutional mission readiness.",
+            name: "Ravi Janarthanan",
+            role: "Founder",
+            organisation: "Rayonix",
+            bio: "35+ years of entrepreneurial experience, with a focus on defence technology innovation, strategic investments, technology-led enterprises and advancing indigenous defence capabilities.",
           },
           {
-            name: "Col. Arney Chitkara (Retd.)",
-            role: "Strategic Advisor",
-            bio: "Operational and defence capability advisor supporting programme alignment, end-user requirements and strategic partnerships.",
+            name: "Amit Pande",
+            role: "Co-Founder & Managing Director",
+            organisation: "Rayonix",
+            bio: "30+ years of experience in the defence industry, with expertise in corporate strategy, business execution, strategic partnerships and the development of integrated defence capabilities.",
           },
-        ] satisfies Leader[],
-      },
-      {
-        title: "Technical Leadership",
-        leaders: [
-          {
-            name: "Manoj Gaur",
-            role: "35+ Years | Precision Optics & Electro-Optics",
-            organisation: "netrX Systems",
-            bio: "Veteran electro-optics professional with extensive expertise in precision optics, product engineering, manufacturing, qualification and the complete lifecycle of advanced electro-optical systems.",
-          },
-          {
-            name: "Sunil Verma",
-            role: "30+ Years | Opto-Mechanical Systems, Integration & Testing",
-            organisation: "netrX Systems",
-            bio: "Electro-optics specialist with extensive experience in opto-mechanical engineering, assembly, integration and testing infrastructure, product qualification and industrialisation.",
-          },
-        ] satisfies Leader[],
-      },
-      {
-        title: "Business & Strategic Leadership",
-        leaders: [
           {
             name: "Sagar Mehta",
-            role: "Business Strategy & Global Partnerships",
+            role: "15+ Years of Experience",
             organisation: "netrX Systems",
             bio: "Entrepreneur and international business leader with expertise in commercial strategy, global market development, strategic partnerships and institutional business development.",
           },
           {
             name: "Amar Kothari",
-            role: "Business Operations & Strategic Management",
+            role: "15+ Years of Experience",
             organisation: "netrX Systems",
             bio: "Entrepreneur and business leader specialising in financial strategy, supply-chain management, production management and industrial operations.",
+          },
+        ] satisfies Leader[],
+      },
+      {
+        title: "Technical & Engineering Leadership",
+        leaders: [
+          {
+            name: "Manoj Gaur",
+            role: "35+ Years of Experience",
+            organisation: "netrX Systems",
+            bio: "Veteran electro-optics professional with extensive expertise in precision optics, product engineering, manufacturing, qualification and the complete lifecycle of advanced electro-optical systems.",
+          },
+          {
+            name: "Sunil Verma",
+            role: "30+ Years of Experience",
+            organisation: "netrX Systems",
+            bio: "Electro-optics specialist with extensive experience in opto-mechanical engineering, assembly, integration and testing infrastructure, product qualification and industrialisation.",
           },
         ] satisfies Leader[],
       },
@@ -126,9 +123,9 @@ export const ABOUT = {
   },
 
   cta: {
-    headline: "Let's Build What's Next.",
-    body: "From specialised manufacturing to strategic technology partnerships, let's explore what we can achieve together.",
-    primaryCta: { label: "Connect With neXr", href: "/partner" } satisfies Cta,
-    secondaryCta: { label: "Partner With Us", href: "/partner" } satisfies Cta,
+    headline: "Built on Expertise. Driven by Possibility.",
+    body: "Explore our engagement models across products, manufacturing and technology partnerships.",
+    primaryCta: { label: "Explore Engagement Models", href: "/v3" } satisfies Cta,
+    secondaryCta: { label: "Connect With Us", href: "/partner" } satisfies Cta,
   },
 } as const;

@@ -579,7 +579,7 @@ export function V2Footer() {
         <nav aria-label="Footer" className="lg:col-span-3">
           <ul className="flex flex-col gap-2.5">
             {V2_NAV.map((item) => (
-              <li key={item.href}>
+              <li key={item.label}>
                 <Link href={item.href} className="type-body text-nexr-text-2 hover:text-nexr-text">
                   {item.label}
                 </Link>

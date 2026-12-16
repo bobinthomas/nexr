@@ -284,7 +284,12 @@ export default function V2CapabilitiesOrb() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const size = host.clientWidth || 252;
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+    } catch {
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(size, size);
     host.innerHTML = "";

@@ -72,7 +72,7 @@ export default function V2ProductDomainsDeck() {
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {s.items.map((item, idx) => {
             const img = CARD_IMAGES[idx] ?? CARD_IMAGES[0];
-            const pillLabel = `${item.number} · ${item.keyword.replace(".", "")}`;
+            const pillLabel = item.number;
             const isFeatured = idx === 1;
 
             if (isFeatured) {
@@ -95,13 +95,10 @@ export default function V2ProductDomainsDeck() {
                     </div>
                   </div>
 
-                  {/* Bottom badge, heading & circular arrow link */}
+                  {/* Bottom heading & circular arrow link */}
                   <div className="flex items-end justify-between gap-4 p-6">
                     <div>
-                      <span className="inline-block rounded-full border border-nexr-ink/25 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-nexr-ink">
-                        {pillLabel}
-                      </span>
-                      <h3 className="type-h3 mt-3 text-nexr-ink">{item.title}</h3>
+                      <h3 className="type-h3 text-nexr-ink">{item.title}</h3>
                       <p className="type-small mt-2 text-nexr-ink/80">{item.body}</p>
                     </div>
                     <Link
@@ -123,10 +120,11 @@ export default function V2ProductDomainsDeck() {
                 className="group flex flex-col justify-between overflow-hidden rounded-[20px] border border-nexr-studio-border bg-nexr-studio-light text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-1"
               >
                 <div className="px-6 pt-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-block rounded-full border border-nexr-studio-border bg-white px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-nexr-ink-2">
-                      {pillLabel}
-                    </span>
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="type-h3 text-nexr-ink">{item.title}</h3>
+                      <p className="type-small mt-2 text-nexr-ink-2">{item.body}</p>
+                    </div>
                     <Link
                       href="/partner"
                       aria-label={`Enquire about ${item.title}`}
@@ -135,8 +133,6 @@ export default function V2ProductDomainsDeck() {
                       ↗
                     </Link>
                   </div>
-                  <h3 className="type-h3 mt-5 text-nexr-ink">{item.title}</h3>
-                  <p className="type-small mt-2 text-nexr-ink-2">{item.body}</p>
                 </div>
 
                 {/* Bottom photo spanning edge-to-edge (left, right, and bottom) */}

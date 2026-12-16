@@ -163,7 +163,7 @@ export default function V2Header() {
             <nav aria-label="Main" className="flex w-full flex-1 items-stretch pb-4">
               <ul className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
                 {items.map((item, idx) => (
-                  <li key={item.href} className="flex">
+                  <li key={item.label} className="flex">
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}

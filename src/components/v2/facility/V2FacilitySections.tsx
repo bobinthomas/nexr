@@ -10,89 +10,38 @@ import V2PageHero, { V2Label as Label, riseAll } from "../V2PageHero";
 
 export function V2FacilityHero() {
   const { hero } = FACILITY_V2;
-  return (
-    <V2PageHero eyebrow={hero.eyebrow} headline={hero.headline} lead={hero.lead} gradientWords={3}>
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Link
-          href={hero.primaryCta.href}
-          className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
-        >
-          {hero.primaryCta.label} →
-        </Link>
-        <Link
-          href={hero.secondaryCta.href}
-          className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-accent-bright/60 bg-transparent px-6 py-3 font-medium text-nexr-accent-bright transition-colors hover:bg-nexr-accent-bright/10"
-        >
-          {hero.secondaryCta.label}
-        </Link>
-      </div>
-    </V2PageHero>
-  );
+  return <V2PageHero eyebrow={hero.eyebrow} headline={hero.headline} lead={hero.lead} gradientWords={2} />;
 }
 
-export function V2FacilityOverview() {
+export function V2FacilityGlance() {
   const rootRef = useRef<HTMLElement>(null);
-  const { overview } = FACILITY_V2;
+  const { glance } = FACILITY_V2;
 
   useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
 
   return (
-    <section ref={rootRef} className="border-t border-nexr-hairline bg-nexr-slate-dark py-16 text-nexr-text lg:py-24">
-      <div className="mx-auto grid max-w-page items-center gap-10 px-inset lg:grid-cols-12">
-        <div data-apple-rise className="lg:col-span-5">
-          <Label tone="dark">{overview.eyebrow}</Label>
-          <GradientHeading as="h2" text={overview.headline} tone="dark" gradientWords={2} className="type-h1 mt-4" />
-        </div>
-        <p data-apple-rise className="type-body-lg text-nexr-text-2 lg:col-span-7">
-          {overview.body}
-        </p>
-      </div>
-    </section>
-  );
-}
-
-export function V2FacilityInfrastructure() {
-  const rootRef = useRef<HTMLElement>(null);
-  const { infrastructure } = FACILITY_V2;
-
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
-
-  return (
-    <section ref={rootRef} id="infrastructure" className="bg-white py-20 text-nexr-ink lg:py-28">
+    <section
+      ref={rootRef}
+      id="infrastructure"
+      className="border-t border-nexr-hairline bg-nexr-slate-dark py-20 text-nexr-text lg:py-28"
+    >
       <div className="mx-auto max-w-page px-inset">
-        <div data-apple-rise className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Label>{infrastructure.eyebrow}</Label>
-            <GradientHeading as="h2" text={infrastructure.headline} gradientWords={2} className="type-h1 mt-4" />
-          </div>
-          <Link
-            href={infrastructure.cta.href}
-            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
-          >
-            {infrastructure.cta.label} →
-          </Link>
+        <div data-apple-rise className="max-w-[44rem]">
+          <Label tone="dark">{glance.eyebrow}</Label>
+          <GradientHeading as="h2" text={glance.headline} tone="dark" gradientWords={2} className="type-h1 mt-4" />
         </div>
 
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2">
-          {infrastructure.items.map((item) => (
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {glance.items.map((item) => (
             <li
-              key={item.title}
+              key={item.metric}
               data-apple-rise
-              className="overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light"
+              className="flex flex-col justify-between rounded-[14px] border border-nexr-hairline bg-nexr-bg-2/70 p-6"
             >
-              <div className="nexr-duotone-blue relative aspect-[16/10] w-full overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(min-width: 640px) 48vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="p-6">
-                <p className="font-mono text-sm font-semibold text-nexr-accent-ink">{item.metric}</p>
-                <h3 className="type-h3 mt-2 text-nexr-ink">{item.title}</h3>
-              </div>
+              <p className="font-mono text-2xl font-semibold tracking-tight text-nexr-accent-bright lg:text-[26px]">
+                {item.metric}
+              </p>
+              <p className="type-small mt-4 text-nexr-text-2">{item.label}</p>
             </li>
           ))}
         </ul>
@@ -101,38 +50,34 @@ export function V2FacilityInfrastructure() {
   );
 }
 
-export function V2FacilityCapabilities() {
+export function V2FacilityCleanroom() {
   const rootRef = useRef<HTMLElement>(null);
-  const { capabilities } = FACILITY_V2;
+  const { cleanroom } = FACILITY_V2;
 
   useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
 
   return (
-    <section ref={rootRef} id="capabilities" className="border-t border-nexr-hairline bg-nexr-slate-dark py-20 text-nexr-text lg:py-28">
+    <section ref={rootRef} id="cleanroom" className="bg-white py-20 text-nexr-ink lg:py-28">
       <div className="mx-auto max-w-page px-inset">
-        <div data-apple-rise className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Label tone="dark">{capabilities.eyebrow}</Label>
-            <GradientHeading as="h2" text={capabilities.headline} tone="dark" gradientWords={2} className="type-h1 mt-4" />
+        <div data-apple-rise className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Label>{cleanroom.eyebrow}</Label>
+            <GradientHeading as="h2" text={cleanroom.headline} gradientWords={2} className="type-h1 mt-4" />
           </div>
-          <Link
-            href={capabilities.cta.href}
-            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
-          >
-            {capabilities.cta.label} →
-          </Link>
+          <p className="type-body-lg text-nexr-ink-2 lg:col-span-5">{cleanroom.body}</p>
         </div>
 
-        <ol className="mt-12 grid gap-6 lg:grid-cols-3">
-          {capabilities.items.map((item) => (
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {cleanroom.items.map((item) => (
             <li
-              key={item.number}
+              key={item.code}
               data-apple-rise
-              className="rounded-[14px] border border-nexr-hairline bg-nexr-slate-card p-8"
+              className="flex flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light p-7"
             >
-              <span className="font-mono text-xs text-nexr-accent-bright">{item.number}</span>
-              <h3 className="type-h3 mt-4 text-nexr-text">{item.title}</h3>
-              <p className="type-body mt-3 text-nexr-text-2">{item.body}</p>
+              <span className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-ink">
+                {item.code}
+              </span>
+              <p className="type-body mt-5 text-nexr-ink">{item.body}</p>
             </li>
           ))}
         </ol>
@@ -141,42 +86,122 @@ export function V2FacilityCapabilities() {
   );
 }
 
-export function V2FacilityValidationAndBuiltToPrint() {
+export function V2FacilityAit() {
   const rootRef = useRef<HTMLElement>(null);
-  const { testing, builtToPrint } = FACILITY_V2;
+  const { ait } = FACILITY_V2;
 
   useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
 
   return (
-    <section ref={rootRef} className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-28">
-      <div className="mx-auto max-w-page space-y-16 px-inset">
-        {/* 05. Testing & Validation */}
-        <div data-apple-rise className="grid items-center gap-10 rounded-[16px] border border-nexr-studio-border bg-white p-8 lg:grid-cols-12 lg:p-12">
-          <div className="lg:col-span-6">
-            <Label>{testing.eyebrow}</Label>
-            <GradientHeading as="h2" text={testing.headline} gradientWords={3} className="type-h1 mt-4" />
-            <p className="type-body-lg mt-5 text-nexr-ink-2">{testing.body}</p>
+    <section
+      ref={rootRef}
+      id="ait"
+      className="border-t border-nexr-accent-ice/20 bg-gradient-to-br from-nexr-accent to-nexr-grad-end py-20 text-nexr-text lg:py-28"
+    >
+      <div className="mx-auto max-w-page px-inset">
+        <div data-apple-rise className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Label tone="dark">{ait.eyebrow}</Label>
+            <GradientHeading as="h2" text={ait.headline} tone="dark" gradientWords={2} className="type-h1 mt-4" />
           </div>
-          <div className="lg:col-span-6">
-            <div className="nexr-duotone-blue relative aspect-[16/10] w-full overflow-hidden rounded-[12px]">
-              <Image
-                src={testing.image}
-                alt={testing.headline}
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+          <p className="type-body-lg text-nexr-text-2 lg:col-span-5">{ait.body}</p>
         </div>
 
-        {/* 06. Built to Print */}
-        <div data-apple-rise className="grid items-center gap-8 border-t border-nexr-studio-border pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Label>{builtToPrint.eyebrow}</Label>
-            <GradientHeading as="h2" text={builtToPrint.headline} gradientWords={3} className="type-h1 mt-4" />
+        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {ait.items.map((item) => (
+            <li
+              key={item.number}
+              data-apple-rise
+              className="flex flex-col justify-between rounded-[14px] border border-nexr-accent-ice/25 bg-nexr-slate-dark/25 p-6 backdrop-blur-sm"
+            >
+              <span className="font-mono text-xs font-semibold text-nexr-accent-ice">{item.number}</span>
+              <h3 className="type-h3 mt-6 text-nexr-text">{item.title}</h3>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function V2FacilityTesting() {
+  const rootRef = useRef<HTMLElement>(null);
+  const { testing } = FACILITY_V2;
+
+  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+
+  return (
+    <section
+      ref={rootRef}
+      id="testing"
+      className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-28"
+    >
+      <div className="mx-auto max-w-page px-inset">
+        <div data-apple-rise className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Label>{testing.eyebrow}</Label>
+            <GradientHeading as="h2" text={testing.headline} gradientWords={3} className="type-h1 mt-4" />
           </div>
-          <p className="type-body-lg text-nexr-ink-2 lg:col-span-6">{builtToPrint.body}</p>
+          <p className="type-body-lg text-nexr-ink-2 lg:col-span-5">{testing.body}</p>
+        </div>
+
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {testing.items.map((item) => (
+            <li
+              key={item.code}
+              data-apple-rise
+              className="flex flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-white p-7"
+            >
+              <span className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-ink">
+                {item.code}
+              </span>
+              <p className="type-body mt-4 text-nexr-ink-2">{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function V2FacilityGallery() {
+  const rootRef = useRef<HTMLElement>(null);
+  const { gallery } = FACILITY_V2;
+
+  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+
+  return (
+    <section ref={rootRef} id="gallery" className="bg-white py-20 text-nexr-ink lg:py-28">
+      <div className="mx-auto max-w-page px-inset">
+        <div data-apple-rise className="max-w-[44rem]">
+          <Label>{gallery.eyebrow}</Label>
+          <GradientHeading as="h2" text={gallery.headline} gradientWords={2} className="type-h1 mt-4" />
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+          {gallery.items.map((item, idx) => {
+            const spanClass = idx < 2 ? "lg:col-span-3" : "lg:col-span-2";
+            return (
+              <figure
+                key={item.caption}
+                data-apple-rise
+                className={`overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light ${spanClass}`}
+              >
+                <div className="nexr-duotone-blue relative aspect-[16/10] w-full overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.caption}
+                    fill
+                    sizes={idx < 2 ? "(min-width: 1024px) 46vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"}
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="type-small border-t border-nexr-studio-border px-5 py-4 font-medium text-nexr-ink">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -192,38 +217,30 @@ export function V2FacilityClosing() {
   return (
     <section
       ref={rootRef}
-      className="border-t border-nexr-studio-border bg-gradient-to-b from-nexr-studio-silver-bottom to-nexr-studio-silver-top py-24 text-nexr-ink lg:py-32"
+      className="border-t border-nexr-hairline bg-nexr-slate-dark py-20 text-nexr-text lg:py-28"
     >
-      <div className="mx-auto max-w-page px-inset">
-        <div data-apple-rise className="mx-auto max-w-[46rem] text-center">
-          <Label>{closing.eyebrow}</Label>
-          <GradientHeading as="h2" text={closing.headline} gradientWords={3} className="type-h1 mt-4" />
-          <p className="type-body-lg mt-5 text-nexr-ink-2">{closing.body}</p>
-        </div>
+      <div data-apple-rise className="mx-auto max-w-page px-inset text-center">
+        <GradientHeading
+          as="h2"
+          text={closing.headline}
+          tone="dark"
+          gradientWords={3}
+          className="type-h1 mx-auto max-w-[20ch]"
+        />
+        <p className="type-body-lg mx-auto mt-5 max-w-[54ch] text-nexr-text-2">{closing.body}</p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {closing.audiences.map((aud) => (
-            <Link
-              key={aud.label}
-              href={aud.href}
-              data-apple-rise
-              className="group flex items-center justify-between gap-4 rounded-[14px] border border-nexr-studio-border bg-white p-7 transition-colors hover:border-nexr-accent-bright"
-            >
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.08em] text-nexr-ink-2">{aud.label}</p>
-                <p className="type-h3 mt-2 text-nexr-ink">{aud.action}</p>
-              </div>
-              <span className="font-mono text-lg text-nexr-accent-ink transition-transform group-hover:translate-x-1">→</span>
-            </Link>
-          ))}
-        </div>
-
-        <div data-apple-rise className="mt-10 flex justify-center">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
-            href={closing.cta.href}
-            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-8 py-4 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+            href={closing.primaryCta.href}
+            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
           >
-            {closing.cta.label} →
+            {closing.primaryCta.label} →
+          </Link>
+          <Link
+            href={closing.secondaryCta.href}
+            className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-accent-bright/60 bg-transparent px-6 py-3 font-medium text-nexr-accent-bright transition-colors hover:bg-nexr-accent-bright/10"
+          >
+            {closing.secondaryCta.label} →
           </Link>
         </div>
       </div>

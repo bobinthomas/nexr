@@ -75,26 +75,26 @@ export const HOME_V2 = {
   },
 
   requirements: {
-    headline: "Built Around Your Requirements",
-    intro: "Flexible engagement models across manufacturing, technology localisation and lifecycle support.",
+    headline: "Manufacturing at Our Core.",
+    intro: "Our manufacturing infrastructure is built around the demands of defence electro-optics. Precision, quality and industrial readiness underpin every engagement.",
     items: [
       {
         number: "01",
-        title: "Build-to-Print Manufacturing",
-        keyword: "EXECUTE.",
-        body: "Manufacturing against defined product specifications.",
+        title: "Indigenous Optronics.",
+        keyword: "OPTRONICS.",
+        body: "Advanced electro-optical systems backed by indigenous manufacturing and lifecycle support.",
       },
       {
         number: "02",
-        title: "Technology Transfer & Indigenisation",
-        keyword: "ESTABLISH.",
-        body: "Enabling domestic production through technology collaboration.",
+        title: "Precision Manufacturing.",
+        keyword: "PRECISION.",
+        body: "Specialised manufacturing, assembly and integration for OEMs and platform developers.",
       },
       {
         number: "03",
-        title: "Repair & Lifecycle Support",
-        keyword: "SUSTAIN.",
-        body: "Supporting long-term product reliability and serviceability.",
+        title: "Technology Localisation.",
+        keyword: "LOCALISATION.",
+        body: "Enabling global technology owners to establish and scale manufacturing in India.",
       },
     ],
     closingHeadline: "LET'S DISCUSS YOUR REQUIREMENTS.",

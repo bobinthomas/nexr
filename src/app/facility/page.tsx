@@ -1,12 +1,13 @@
 import V2Header from "@/components/v2/V2Header";
 import { V2Footer } from "@/components/v2/V2LowerSections";
 import {
-  V2FacilityCapabilities,
+  V2FacilityAit,
+  V2FacilityCleanroom,
   V2FacilityClosing,
+  V2FacilityGallery,
+  V2FacilityGlance,
   V2FacilityHero,
-  V2FacilityInfrastructure,
-  V2FacilityOverview,
-  V2FacilityValidationAndBuiltToPrint,
+  V2FacilityTesting,
 } from "@/components/v2/facility/V2FacilitySections";
 import { FACILITY } from "@/content/pages/facility";
 import { pageMetadata } from "@/lib/seo";
@@ -19,10 +20,11 @@ export default function FacilityPage() {
       <V2Header />
       <main id="main">
         <V2FacilityHero />
-        <V2FacilityOverview />
-        <V2FacilityInfrastructure />
-        <V2FacilityCapabilities />
-        <V2FacilityValidationAndBuiltToPrint />
+        <V2FacilityGlance />
+        <V2FacilityCleanroom />
+        <V2FacilityAit />
+        <V2FacilityTesting />
+        <V2FacilityGallery />
         <V2FacilityClosing />
       </main>
       <V2Footer />
