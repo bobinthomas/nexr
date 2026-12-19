@@ -23,6 +23,18 @@ export default function V2ProductDomainsDeck() {
     const cards = rootRef.current.querySelectorAll<HTMLElement>("[data-req-card]");
     if (!cards.length) return;
 
+    rootRef.current.querySelectorAll<HTMLElement>("[data-deck-parallax]").forEach((img) => {
+      gsap.fromTo(
+        img,
+        { yPercent: -6 },
+        {
+          yPercent: 6,
+          ease: "none",
+          scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: 1 },
+        }
+      );
+    });
+
     if (desktop) {
       gsap.fromTo(
         cards,
@@ -31,9 +43,9 @@ export default function V2ProductDomainsDeck() {
           y: 0,
           opacity: 1,
           rotateX: 0,
-          duration: 0.75,
+          duration: 0.85,
           stagger: 0.1,
-          ease: "expo.out",
+          ease: "power3.out",
           scrollTrigger: { trigger: rootRef.current, start: "top 78%", once: true },
         }
       );
@@ -48,8 +60,8 @@ export default function V2ProductDomainsDeck() {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.65,
-          ease: "expo.out",
+          duration: 0.75,
+          ease: "power3.out",
           scrollTrigger: { trigger: card, start: "top 88%", once: true },
         }
       );
@@ -84,7 +96,7 @@ export default function V2ProductDomainsDeck() {
                 >
                   {/* Plain image aligned flush to top without inner top border radius */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
-                    <div className="nexr-duotone-blue h-full w-full">
+                    <div data-deck-parallax className="nexr-duotone-blue relative -top-[7%] h-[114%] w-full will-change-transform">
                       <Image
                         src={img.src}
                         alt={img.alt}
@@ -137,7 +149,7 @@ export default function V2ProductDomainsDeck() {
 
                 {/* Bottom photo spanning edge-to-edge (left, right, and bottom) */}
                 <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden">
-                  <div className="nexr-duotone-blue h-full w-full">
+                  <div data-deck-parallax className="nexr-duotone-blue relative -top-[7%] h-[114%] w-full will-change-transform">
                     <Image
                       src={img.src}
                       alt={img.alt}

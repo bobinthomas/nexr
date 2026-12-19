@@ -11,16 +11,38 @@ export default function V2HeroSection() {
   const h = HOME_V2.hero;
 
   useScrollMotion(rootRef, ({ gsap }) => {
-    const video = rootRef.current?.querySelector<HTMLElement>("[data-hero-video]");
-    const copy = rootRef.current?.querySelector<HTMLElement>("[data-hero-copy]");
+    const el = rootRef.current;
+    if (!el) return;
+
+    const headline = el.querySelector<HTMLElement>("[data-hero-headline]");
+    if (headline) {
+      gsap.fromTo(
+        headline,
+        { yPercent: 108 },
+        { yPercent: 0, duration: 1.05, ease: "power3.out", clearProps: "transform" }
+      );
+    }
+
+    const subline = el.querySelector<HTMLElement>("[data-hero-subline]");
+    if (subline) {
+      gsap.fromTo(
+        subline,
+        { yPercent: 40, opacity: 0.2 },
+        { yPercent: 0, opacity: 1, duration: 0.95, delay: 0.2, ease: "power3.out" }
+      );
+    }
+
+    const video = el.querySelector<HTMLElement>("[data-hero-video]");
+    const copy = el.querySelector<HTMLElement>("[data-hero-copy]");
     if (video) {
       gsap.fromTo(
         video,
-        { scale: 1 },
+        { scale: 1.12, yPercent: -4 },
         {
-          scale: 1.08,
+          scale: 1,
+          yPercent: 4,
           ease: "none",
-          scrollTrigger: { trigger: rootRef.current, start: "top top", end: "bottom top", scrub: true },
+          scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 1 },
         }
       );
     }
@@ -32,7 +54,7 @@ export default function V2HeroSection() {
           y: 44,
           opacity: 0.25,
           ease: "none",
-          scrollTrigger: { trigger: rootRef.current, start: "top top", end: "bottom top", scrub: true },
+          scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 1 },
         }
       );
     }
@@ -73,14 +95,22 @@ export default function V2HeroSection() {
 
       <div data-hero-copy className="relative z-10 mx-auto w-full max-w-page px-inset py-20 md:py-28">
         <div className="max-w-[44rem]">
-          <GradientHeading
-            as="h1"
-            text={h.headline}
-            tone="dark"
-            className="max-w-[18ch] text-[clamp(38px,4.8vw,64px)] font-semibold leading-[1.02] tracking-[-0.03em]"
-          />
+          <div className="overflow-hidden pb-1">
+            <div data-hero-headline className="will-change-transform">
+              <GradientHeading
+                as="h1"
+                text={h.headline}
+                tone="dark"
+                className="max-w-[18ch] text-[clamp(38px,4.8vw,64px)] font-semibold leading-[1.02] tracking-[-0.03em]"
+              />
+            </div>
+          </div>
           <div aria-hidden="true" className="my-6 h-0.5 w-8 bg-nexr-accent-bright" />
-          <p className="type-h3 max-w-[34ch] text-nexr-text">{h.subline}</p>
+          <div className="overflow-hidden">
+            <p data-hero-subline className="type-h3 max-w-[34ch] text-nexr-text will-change-transform">
+              {h.subline}
+            </p>
+          </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href={h.primaryCta.href}

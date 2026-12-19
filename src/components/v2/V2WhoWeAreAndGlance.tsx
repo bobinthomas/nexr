@@ -151,7 +151,7 @@ export default function V2WhoWeAreAndGlance() {
         <div className="mx-auto max-w-page px-inset">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((fig) => (
-              <div key={fig.label} className="border-l border-nexr-hairline pl-5">
+              <div key={fig.label} data-apple-rise className="border-l border-nexr-hairline pl-5">
                 <p className="type-small text-nexr-text-2">{fig.label}</p>
                 <p className="type-h2 mt-3 flex flex-wrap items-baseline gap-x-2 font-mono text-nexr-text">
                   {"value" in fig && typeof fig.value === "number" ? (
@@ -244,11 +244,15 @@ export default function V2WhoWeAreAndGlance() {
             data-apple-rise
             className="flex flex-col justify-center px-inset py-16 lg:py-24 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-12"
           >
-            <GradientHeading
-              as="h3"
-              text={atmanirbhar.headline}
-              className="type-h1 max-w-[20ch]"
-            />
+            <div className="overflow-hidden">
+              <div className="will-change-transform">
+                <GradientHeading
+                  as="h3"
+                  text={atmanirbhar.headline}
+                  className="type-h1 max-w-[20ch] tracking-[-0.03em]"
+                />
+              </div>
+            </div>
             <div className="mt-6 space-y-3 text-nexr-ink-2">
               {atmanirbhar.body.map((p) => (
                 <p key={p} className="type-body-lg max-w-[54ch]">
