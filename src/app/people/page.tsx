@@ -1,0 +1,39 @@
+import V2Header from "@/components/v2/V2Header";
+import { V2FinalCtaSection, V2Footer } from "@/components/v2/V2LowerSections";
+import V2PageHero from "@/components/v2/V2PageHero";
+import { V2AboutLeadership } from "@/components/v2/about/V2AboutSections";
+import { ABOUT } from "@/content/pages/about";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "People",
+  description: ABOUT.leadership.intro,
+  path: "/people",
+});
+
+export default function PeoplePage() {
+  const { leadership } = ABOUT;
+  return (
+    <div className="v2-theme">
+      <V2Header />
+      <main id="main">
+        <V2PageHero
+          eyebrow={leadership.eyebrow}
+          headline={leadership.headline}
+          lead={leadership.intro}
+          gradientWords={2}
+        />
+        <V2AboutLeadership />
+        <V2FinalCtaSection
+          content={{
+            headline: leadership.closing.headline,
+            body: leadership.closing.body,
+            primaryCta: leadership.closing.cta,
+            secondaryCta: { label: "Explore Our Company", href: "/about" },
+          }}
+        />
+      </main>
+      <V2Footer />
+    </div>
+  );
+}

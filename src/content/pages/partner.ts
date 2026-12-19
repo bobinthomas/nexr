@@ -13,14 +13,16 @@ export const PARTNER = {
   },
   hero: {
     eyebrow: "Contact Us",
-    headline: "Let's Build What's Next.",
-    lead: "From specialised manufacturing to strategic technology partnerships, let's explore what we can achieve together.",
+    headline: "Let's Build What Comes Next.",
+    lead: "Connect with neXr for electro-optics manufacturing, technology partnerships, product integration and business opportunities.",
   },
   connect: {
-    headline: "Connect With Us.",
+    headline: "Manufacturing & Business Enquiries",
+    intro: "Have a requirement or collaboration opportunity? Our team is ready to connect.",
     facility: {
-      label: "Manufacturing Facility",
-      lines: ["neXr Optronics", "Mahape, Navi Mumbai", "Maharashtra, India"],
+      label: "Visit Our Facility",
+      lines: ["neXr Optronics", "Mahape, Navi Mumbai, India."],
+      cta: { label: "Request a Facility Visit", href: "/infrastructure" },
     },
     email: { label: "Business Enquiries", value: CONTACT.email },
     phone: { label: "Telephone", value: CONTACT.phone },

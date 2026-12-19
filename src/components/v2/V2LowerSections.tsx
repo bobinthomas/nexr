@@ -72,6 +72,19 @@ export function V2JointVisionSection() {
               className="type-h1"
             />
             <p className="type-body-lg mt-4 max-w-[44ch] text-nexr-text-2">{jointVision.body}</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {jointVision.pillars.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="rounded-[12px] border border-nexr-hairline bg-nexr-slate-dark/65 p-5 backdrop-blur-sm"
+                >
+                  <p className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-bright">
+                    {pillar.title}
+                  </p>
+                  <p className="type-small mt-2 text-nexr-text-2">{pillar.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="flex flex-col items-start gap-5 lg:col-span-6 lg:items-end">
             <div className="grid w-full max-w-[440px] grid-cols-2 gap-4">
@@ -98,6 +111,47 @@ export function V2JointVisionSection() {
             </Link>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function V2HomePeopleSection() {
+  const peopleRef = useRef<HTMLElement>(null);
+  const { people } = HOME_V2;
+
+  useScrollMotion(peopleRef, ({ gsap }) => {
+    const el = peopleRef.current;
+    if (!el) return;
+    gsap.fromTo(
+      el.querySelector("[data-people-inner]"),
+      { y: 24, opacity: 0.2 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.85,
+        ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 82%", once: true },
+      }
+    );
+  });
+
+  return (
+    <section ref={peopleRef} className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-24">
+      <div
+        data-people-inner
+        className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-8 px-inset"
+      >
+        <div>
+          <GradientHeading as="h2" text={people.headline} gradientWords={2} className="type-h1" />
+          <p className="type-body-lg mt-4 max-w-[46ch] text-nexr-ink-2">{people.body}</p>
+        </div>
+        <Link
+          href={people.cta.href}
+          className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+        >
+          {people.cta.label} →
+        </Link>
       </div>
     </section>
   );
@@ -549,10 +603,44 @@ export function V2FinalCtaSection({ content = HOME_V2.finalCta }: { content?: Fi
   );
 }
 
+const WORDMARK_CHARS = "neXr OPTRONICS".split("");
+
 export function V2Footer() {
+  const footerRef = useRef<HTMLElement>(null);
   const year = new Date().getFullYear();
+
+  useScrollMotion(footerRef, ({ gsap, ScrollTrigger, desktop }) => {
+    const el = footerRef.current;
+    if (!el || !desktop) return;
+    const chars = Array.from(el.querySelectorAll<HTMLElement>("[data-wordmark-char]"));
+    if (chars.length === 0) return;
+
+    const mid = (chars.length - 1) / 2;
+    let resetTimer: ReturnType<typeof setTimeout> | undefined;
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: "top bottom",
+      end: "bottom bottom",
+      onUpdate: (self) => {
+        const vel = Math.max(-1800, Math.min(1800, self.getVelocity()));
+        const spread = (Math.abs(vel) / 1800) * 6;
+        chars.forEach((char, idx) => {
+          const offset = (idx - mid) * spread;
+          gsap.to(char, { x: offset, duration: 0.4, ease: "power3.out", overwrite: "auto" });
+        });
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          gsap.to(chars, { x: 0, duration: 0.75, ease: "power3.out", overwrite: "auto" });
+        }, 120);
+      },
+    });
+
+    return () => clearTimeout(resetTimer);
+  });
+
   return (
-    <footer className="border-t border-nexr-hairline bg-nexr-slate-dark text-nexr-text">
+    <footer ref={footerRef} className="overflow-hidden border-t border-nexr-hairline bg-nexr-slate-dark text-nexr-text">
       <div className="mx-auto grid max-w-page gap-12 px-inset py-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="inline-flex rounded-[8px] bg-white px-3 py-1.5">
@@ -585,11 +673,6 @@ export function V2Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/" className="type-body text-nexr-accent-bright hover:underline">
-                Compare v1 ↗
-              </Link>
-            </li>
           </ul>
         </nav>
 
@@ -601,6 +684,24 @@ export function V2Footer() {
           </address>
         </div>
       </div>
+
+      {/* Oversized kinetic wordmark */}
+      <div aria-hidden="true" className="border-t border-nexr-hairline/60 py-6 lg:py-8">
+        <div className="mx-auto flex max-w-page justify-center overflow-hidden px-inset">
+          <p className="flex select-none items-baseline whitespace-nowrap font-display text-[clamp(44px,10.5vw,148px)] font-semibold leading-[0.9] tracking-[-0.03em] text-nexr-text/10">
+            {WORDMARK_CHARS.map((ch, i) => (
+              <span
+                key={i}
+                data-wordmark-char
+                className="inline-block will-change-transform"
+              >
+                {ch === " " ? "\u00A0" : ch}
+              </span>
+            ))}
+          </p>
+        </div>
+      </div>
+
       <div className="border-t border-nexr-hairline">
         <div className="type-small mx-auto flex max-w-page justify-between px-inset py-6 text-nexr-muted">
           <span>

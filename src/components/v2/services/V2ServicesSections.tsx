@@ -12,6 +12,91 @@ export function V2ServicesHero() {
   return <V2PageHero eyebrow={hero.eyebrow} headline={hero.headline} lead={hero.lead} gradientWords={2} />;
 }
 
+export function V2ServicesStages() {
+  const rootRef = useRef<HTMLElement>(null);
+  const { stages } = SERVICES_V2;
+
+  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+
+  return (
+    <section
+      ref={rootRef}
+      id="precision-manufacturing"
+      className="bg-white py-20 text-nexr-ink lg:py-28"
+    >
+      <div className="mx-auto max-w-page px-inset">
+        <div data-apple-rise className="max-w-[44rem]">
+          <Label>{stages.eyebrow}</Label>
+          <GradientHeading as="h2" text={stages.headline} gradientWords={2} className="type-h1 mt-4" />
+        </div>
+
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {stages.items.map((item) => (
+            <li
+              key={item.code}
+              data-apple-rise
+              className="flex flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light p-7"
+            >
+              <div>
+                <span className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-ink">
+                  {item.code}
+                </span>
+                <h3 className="type-h3 mt-4 text-nexr-ink">{item.title}</h3>
+              </div>
+              <p className="type-body mt-4 text-nexr-ink-2">{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function V2ServicesQuality() {
+  const rootRef = useRef<HTMLElement>(null);
+  const { quality } = SERVICES_V2;
+
+  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+
+  return (
+    <section
+      ref={rootRef}
+      id="industrial-execution"
+      className="border-t border-nexr-hairline bg-nexr-slate-dark py-20 text-nexr-text lg:py-28"
+    >
+      <div className="mx-auto max-w-page px-inset">
+        <div data-apple-rise className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-[42rem]">
+            <Label tone="dark">{quality.eyebrow}</Label>
+            <GradientHeading as="h2" text={quality.headline} tone="dark" gradientWords={2} className="type-h1 mt-4" />
+          </div>
+          <Link
+            href={quality.cta.href}
+            className="type-small inline-flex items-center gap-2 rounded-full bg-nexr-accent-bright px-6 py-3 font-semibold text-nexr-ink transition-transform duration-300 ease-nexr hover:-translate-y-0.5"
+          >
+            {quality.cta.label} →
+          </Link>
+        </div>
+
+        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {quality.steps.map((step) => (
+            <li
+              key={step.code}
+              data-apple-rise
+              className="flex flex-col justify-between rounded-[14px] border border-nexr-hairline bg-nexr-bg-2/70 p-6"
+            >
+              <span className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-bright">
+                {step.code}
+              </span>
+              <p className="type-small mt-5 text-nexr-text-2">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 export function V2ServicesEngagement() {
   const rootRef = useRef<HTMLElement>(null);
   const { engagement } = SERVICES_V2;
@@ -19,24 +104,28 @@ export function V2ServicesEngagement() {
   useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
 
   return (
-    <section ref={rootRef} id="engagement-models" className="bg-white py-20 text-nexr-ink lg:py-28">
+    <section
+      ref={rootRef}
+      id="working-with-nexr"
+      className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-28"
+    >
       <div className="mx-auto max-w-page px-inset">
         <div data-apple-rise className="max-w-[44rem]">
           <Label>{engagement.eyebrow}</Label>
           <GradientHeading as="h2" text={engagement.headline} gradientWords={2} className="type-h1 mt-4" />
         </div>
 
-        <ol className="mt-12 grid gap-6 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {engagement.items.map((item, idx) => {
-            const isFeatured = idx === 1;
+            const isFeatured = idx === 3;
             return (
               <li
                 key={item.code}
                 data-apple-rise
-                className={`flex flex-col justify-between rounded-[16px] border p-8 ${
+                className={`flex flex-col justify-between rounded-[16px] border p-7 ${
                   isFeatured
                     ? "border-nexr-accent-ice/30 bg-gradient-to-br from-nexr-accent to-nexr-grad-end text-nexr-text"
-                    : "border-nexr-studio-border bg-nexr-studio-light text-nexr-ink"
+                    : "border-nexr-studio-border bg-white text-nexr-ink"
                 }`}
               >
                 <div>
@@ -64,86 +153,6 @@ export function V2ServicesEngagement() {
               </li>
             );
           })}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-export function V2ServicesStages() {
-  const rootRef = useRef<HTMLElement>(null);
-  const { stages } = SERVICES_V2;
-
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
-
-  return (
-    <section
-      ref={rootRef}
-      id="services-stages"
-      className="border-t border-nexr-hairline bg-nexr-slate-dark py-20 text-nexr-text lg:py-28"
-    >
-      <div className="mx-auto max-w-page px-inset">
-        <div data-apple-rise className="max-w-[44rem]">
-          <Label tone="dark">{stages.eyebrow}</Label>
-          <GradientHeading as="h2" text={stages.headline} tone="dark" gradientWords={2} className="type-h1 mt-4" />
-        </div>
-
-        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
-          {stages.items.map((item, idx) => {
-            const spanClass = idx < 2 ? "lg:col-span-3" : "lg:col-span-2";
-            return (
-              <li
-                key={item.code}
-                data-apple-rise
-                className={`flex flex-col justify-between rounded-[14px] border border-nexr-hairline bg-nexr-bg-2/70 p-7 ${spanClass}`}
-              >
-                <span className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-bright">
-                  {item.code}
-                </span>
-                <p className="type-body-lg mt-5 text-nexr-text">{item.body}</p>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-export function V2ServicesQuality() {
-  const rootRef = useRef<HTMLElement>(null);
-  const { quality } = SERVICES_V2;
-
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
-
-  return (
-    <section
-      ref={rootRef}
-      id="quality-execution"
-      className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-28"
-    >
-      <div className="mx-auto max-w-page px-inset">
-        <div data-apple-rise className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Label>{quality.eyebrow}</Label>
-            <GradientHeading as="h2" text={quality.headline} gradientWords={2} className="type-h1 mt-4" />
-          </div>
-          <p className="type-body-lg text-nexr-ink-2 lg:col-span-5">{quality.intro}</p>
-        </div>
-
-        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {quality.steps.map((step) => (
-            <li
-              key={step.code}
-              data-apple-rise
-              className="flex flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-white p-6"
-            >
-              <span className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-ink">
-                {step.code}
-              </span>
-              <p className="type-small mt-5 text-nexr-ink-2">{step.body}</p>
-            </li>
-          ))}
         </ol>
       </div>
     </section>

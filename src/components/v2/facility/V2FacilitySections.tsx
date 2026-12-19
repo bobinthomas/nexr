@@ -31,7 +31,7 @@ export function V2FacilityGlance() {
           <GradientHeading as="h2" text={glance.headline} tone="dark" gradientWords={2} className="type-h1 mt-4" />
         </div>
 
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {glance.items.map((item) => (
             <li
               key={item.metric}
@@ -60,11 +60,11 @@ export function V2FacilityCleanroom() {
     <section ref={rootRef} id="cleanroom" className="bg-white py-20 text-nexr-ink lg:py-28">
       <div className="mx-auto max-w-page px-inset">
         <div data-apple-rise className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <Label>{cleanroom.eyebrow}</Label>
             <GradientHeading as="h2" text={cleanroom.headline} gradientWords={2} className="type-h1 mt-4" />
           </div>
-          <p className="type-body-lg text-nexr-ink-2 lg:col-span-5">{cleanroom.body}</p>
+          <p className="type-body-lg text-nexr-ink-2 lg:col-span-6">{cleanroom.body}</p>
         </div>
 
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -100,22 +100,25 @@ export function V2FacilityAit() {
     >
       <div className="mx-auto max-w-page px-inset">
         <div data-apple-rise className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <Label tone="dark">{ait.eyebrow}</Label>
             <GradientHeading as="h2" text={ait.headline} tone="dark" gradientWords={2} className="type-h1 mt-4" />
           </div>
-          <p className="type-body-lg text-nexr-text-2 lg:col-span-5">{ait.body}</p>
+          <p className="type-body-lg text-nexr-text-2 lg:col-span-6">{ait.body}</p>
         </div>
 
-        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {ait.items.map((item) => (
             <li
               key={item.number}
               data-apple-rise
-              className="flex flex-col justify-between rounded-[14px] border border-nexr-accent-ice/25 bg-nexr-slate-dark/25 p-6 backdrop-blur-sm"
+              className="flex flex-col justify-between rounded-[14px] border border-nexr-accent-ice/25 bg-nexr-slate-dark/25 p-7 backdrop-blur-sm"
             >
               <span className="font-mono text-xs font-semibold text-nexr-accent-ice">{item.number}</span>
-              <h3 className="type-h3 mt-6 text-nexr-text">{item.title}</h3>
+              <div>
+                <h3 className="type-h3 mt-5 text-nexr-text">{item.title}</h3>
+                <p className="type-small mt-3 text-nexr-text-2">{item.body}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -138,24 +141,24 @@ export function V2FacilityTesting() {
     >
       <div className="mx-auto max-w-page px-inset">
         <div data-apple-rise className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <Label>{testing.eyebrow}</Label>
-            <GradientHeading as="h2" text={testing.headline} gradientWords={3} className="type-h1 mt-4" />
+            <GradientHeading as="h2" text={testing.headline} gradientWords={2} className="type-h1 mt-4" />
           </div>
-          <p className="type-body-lg text-nexr-ink-2 lg:col-span-5">{testing.body}</p>
+          <p className="type-body-lg text-nexr-ink-2 lg:col-span-6">{testing.body}</p>
         </div>
 
-        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {testing.items.map((item) => (
             <li
               key={item.code}
               data-apple-rise
-              className="flex flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-white p-7"
+              className="flex flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-white p-6"
             >
               <span className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-ink">
                 {item.code}
               </span>
-              <p className="type-body mt-4 text-nexr-ink-2">{item.body}</p>
+              <p className="type-small mt-4 text-nexr-ink-2">{item.body}</p>
             </li>
           ))}
         </ol>
@@ -224,7 +227,7 @@ export function V2FacilityClosing() {
           as="h2"
           text={closing.headline}
           tone="dark"
-          gradientWords={3}
+          gradientWords={1}
           className="type-h1 mx-auto max-w-[20ch]"
         />
         <p className="type-body-lg mx-auto mt-5 max-w-[54ch] text-nexr-text-2">{closing.body}</p>

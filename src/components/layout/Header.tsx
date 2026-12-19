@@ -24,7 +24,7 @@ export default function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  if (pathname?.startsWith("/v2") || pathname?.startsWith("/v3") || pathname?.startsWith("/orb-process") || pathname === "/about" || pathname === "/facility" || pathname === "/partner" || pathname === "/careers" || pathname === "/products" || pathname === "/services") return null;
+  if (pathname === "/" || pathname === "/about" || pathname === "/facility" || pathname === "/infrastructure" || pathname === "/partner" || pathname === "/careers" || pathname === "/products" || pathname === "/services" || pathname === "/manufacturing" || pathname === "/people") return null;
 
   const solid = scrolled || open;
 

@@ -20,9 +20,10 @@ export const NAV: Cta[] = [
 /** v2 menu: requested navigation items, right-aligned. */
 export const V2_NAV: Cta[] = [
   { label: "Company", href: "/about" },
-  { label: "Facility", href: "/facility" },
+  { label: "Infrastructure", href: "/infrastructure" },
+  { label: "Manufacturing", href: "/manufacturing" },
   { label: "Products", href: "/products" },
-  { label: "Services", href: "/services" },
+  { label: "People", href: "/people" },
   { label: "Contact Us", href: "/partner" },
 ];
 

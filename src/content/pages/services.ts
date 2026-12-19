@@ -2,94 +2,100 @@ import type { Cta } from "../types";
 
 export const SERVICES_V2 = {
   meta: {
-    title: "Services",
+    title: "Manufacturing",
     description:
-      "Specialised manufacturing and industrial support across the electro-optical product lifecycle, from precision manufacturing and technology localisation to long-term sustenance.",
+      "Specialised manufacturing capabilities for optical, mechanical and electronic systems supporting security and surveillance applications.",
   },
   hero: {
-    eyebrow: "OUR SERVICES",
-    headline: "From Technology to Trusted Production",
-    lead: "Specialised manufacturing and industrial support across the electro-optical product lifecycle, from precision manufacturing and technology localisation to long-term sustenance.",
-  },
-  engagement: {
-    eyebrow: "Our Engagement Models",
-    headline: "Built Around Your Requirements.",
-    items: [
-      {
-        code: "01 · EXECUTE",
-        title: "Build-to-Print Manufacturing",
-        body: "Precision manufacturing, assembly, integration and testing against approved product designs, technical specifications and defined acceptance criteria.",
-      },
-      {
-        code: "02 · ESTABLISH",
-        title: "Technology Transfer & Indigenisation",
-        body: "Structured technology transfer, manufacturing process localisation and progressive indigenisation of advanced electro-optical technologies.",
-      },
-      {
-        code: "03 · SUSTAIN",
-        title: "Repair & Lifecycle Support",
-        body: "Specialised repair, refurbishment, calibration and technical support for long-term product reliability and serviceability.",
-      },
-    ],
+    eyebrow: "MANUFACTURING",
+    headline: "Technology to Trusted Production.",
+    lead: "Specialised manufacturing capabilities for optical, mechanical and electronic systems supporting security and surveillance applications.",
   },
   stages: {
-    eyebrow: "OUR SERVICES",
-    headline: "Precision at Every Stage",
+    eyebrow: "Precision Manufacturing",
+    headline: "Precision Manufacturing. Purpose-Built for Electro-Optics.",
     items: [
       {
-        code: "01. BUILT-TO-PRINT MANUFACTURING",
-        body: "Manufacturing to approved designs, drawings and specifications.",
+        code: "01. MECHANICAL MANUFACTURING",
+        title: "Mechanical Manufacturing",
+        body: "Precision CNC components and opto-mechanical assemblies.",
       },
       {
         code: "02. PRECISION OPTICAL ASSEMBLY",
-        body: "Optical assembly, lens integration, alignment and calibration.",
+        title: "Precision Optical Assembly",
+        body: "Optical component assembly, alignment and integration.",
       },
       {
-        code: "03. MECHANICAL MANUFACTURING",
-        body: "Precision components and opto-mechanical assembly.",
+        code: "03. ELECTRONICS INTEGRATION",
+        title: "Electronics Integration",
+        body: "PCB, electronic component and wiring harness integration.",
       },
       {
-        code: "04. ELECTRONICS INTEGRATION",
-        body: "PCB integration, wiring harnesses and electronic subsystems.",
-      },
-      {
-        code: "05. ASSEMBLY, INTEGRATION & TESTING",
-        body: "System integration, inspection and performance validation.",
+        code: "04. ASSEMBLY, INTEGRATION & TESTING",
+        title: "Assembly, Integration & Testing",
+        body: "System integration, inspection and product-specific validation.",
       },
     ],
   },
   quality: {
-    eyebrow: "Quality & Execution",
-    headline: "From Specification to Acceptance.",
+    eyebrow: "Industrial Execution",
+    headline: "A Structured Approach to Industrial Execution.",
     intro:
-      "A structured Build-to-Print manufacturing framework governed by technical specifications, quality controls and defined acceptance criteria.",
+      "From design review and industrialisation to verified production release against agreed acceptance criteria.",
+    cta: { label: "Explore Our Infrastructure", href: "/infrastructure" } satisfies Cta,
     steps: [
       {
         code: "01 · DEFINE",
-        body: "Design authority, approved drawings, product specifications and acceptance criteria.",
+        body: "Review of approved drawings, product specifications, design authority and acceptance criteria.",
       },
       {
         code: "02 · INDUSTRIALISE",
-        body: "Tooling, component procurement and production readiness.",
+        body: "Manufacturing feasibility, process planning, tooling and component procurement.",
       },
       {
         code: "03 · BUILD",
-        body: "Precision manufacturing, optical alignment, mechanical assembly and electronics integration.",
+        body: "Precision manufacturing, assembly and system integration.",
       },
       {
         code: "04 · VERIFY",
-        body: "Quality inspection, performance validation and environmental testing.",
+        body: "Quality inspection, functional testing and performance validation.",
       },
       {
         code: "05 · ACCEPT",
-        body: "Production records, configuration control, traceability and documentation release.",
+        body: "Configuration control, production documentation and release against agreed acceptance criteria.",
+      },
+    ],
+  },
+  engagement: {
+    eyebrow: "Working With neXr",
+    headline: "Working With neXr",
+    items: [
+      {
+        code: "01",
+        title: "Build-to-Print",
+        body: "Manufacturing against customer-approved designs, drawings and technical specifications.",
+      },
+      {
+        code: "02",
+        title: "Contract Manufacturing",
+        body: "Dedicated production capabilities for OEMs and platform developers.",
+      },
+      {
+        code: "03",
+        title: "Assembly, Integration & Testing",
+        body: "Specialised AIT support for electro-optical systems and subsystems.",
+      },
+      {
+        code: "04",
+        title: "Technology Transfer & Localisation",
+        body: "Establishing domestic manufacturing through knowledge transfer, industrialisation and progressive indigenisation.",
       },
     ],
   },
   closing: {
-    headline: "Your Technology. Our Manufacturing Expertise.",
-    body: "Engage with us across precision manufacturing, technology localisation and long-term industrial partnerships.",
-    primaryCta: { label: "Discuss Your Requirements", href: "/partner" } satisfies Cta,
-    secondaryCta: { label: "Schedule a Facility Visit", href: "/facility" } satisfies Cta,
+    headline: "Discuss Your Manufacturing Requirements.",
+    body: "Connect with our engineering and manufacturing specialists to discuss your programme.",
+    primaryCta: { label: "Connect With neXr", href: "/partner" } satisfies Cta,
+    secondaryCta: { label: "Explore Our Infrastructure", href: "/infrastructure" } satisfies Cta,
   },
 } as const;

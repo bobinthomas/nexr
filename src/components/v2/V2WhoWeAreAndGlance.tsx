@@ -149,7 +149,7 @@ export default function V2WhoWeAreAndGlance() {
       {/* 02. Statistics Strip — directly below Hero */}
       <div className="border-t border-nexr-hairline bg-nexr-slate-dark pb-14 pt-14 text-nexr-text lg:pb-16 lg:pt-16">
         <div className="mx-auto max-w-page px-inset">
-          <div className="grid gap-10 sm:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((fig) => (
               <div key={fig.label} className="border-l border-nexr-hairline pl-5">
                 <p className="type-small text-nexr-text-2">{fig.label}</p>

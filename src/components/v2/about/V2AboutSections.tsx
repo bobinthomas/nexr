@@ -1,29 +1,147 @@
 "use client";
 
-import { useRef } from "react";
+import Image from "next/image";
+import { useRef, useState } from "react";
 import { ABOUT, type Leader } from "@/content/pages/about";
-import { useScrollMotion } from "@/lib/motion";
+import { useScrollMotion, type MotionApi } from "@/lib/motion";
 import GradientHeading from "../GradientHeading";
-import V2PageHero, { V2Label as Label, riseAll } from "../V2PageHero";
 
-/* 01. Hero + introduction strip */
+function maskedReveal(root: HTMLElement | null, gsap: MotionApi["gsap"]) {
+  if (!root) return;
+  root.querySelectorAll<HTMLElement>("[data-mask-line]").forEach((el, idx) => {
+    gsap.fromTo(
+      el,
+      { yPercent: 108 },
+      {
+        yPercent: 0,
+        duration: 0.95,
+        delay: (idx % 4) * 0.06,
+        ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true },
+      }
+    );
+  });
+}
+
+/* 01. Full-viewport editorial hero + introduction strip */
 export function V2AboutHero() {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   const { hero } = ABOUT;
 
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+  useScrollMotion(heroRef, ({ gsap }) => {
+    const el = heroRef.current;
+    if (!el) return;
+
+    const lines = el.querySelectorAll<HTMLElement>("[data-hero-line]");
+    if (lines.length > 0) {
+      gsap.fromTo(
+        lines,
+        { yPercent: 112 },
+        { yPercent: 0, duration: 1.05, stagger: 0.11, ease: "power3.out", clearProps: "transform" }
+      );
+    }
+
+    const lead = el.querySelector<HTMLElement>("[data-hero-lead]");
+    if (lead) {
+      gsap.fromTo(
+        lead,
+        { yPercent: 40, opacity: 0.2 },
+        { yPercent: 0, opacity: 1, duration: 0.95, delay: 0.25, ease: "power3.out" }
+      );
+    }
+
+    const media = el.querySelector<HTMLElement>("[data-hero-media]");
+    if (media) {
+      gsap.fromTo(
+        media,
+        { scale: 1.15, yPercent: -6 },
+        {
+          scale: 1,
+          yPercent: 6,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 1 },
+        }
+      );
+    }
+  });
+
+  useScrollMotion(stripRef, ({ gsap }) => maskedReveal(stripRef.current, gsap));
+
+  const headlineLines = ["Engineering India's", "Electro-Optical", "Future."];
 
   return (
     <>
-      <V2PageHero eyebrow={hero.eyebrow} headline={hero.headline} lead={hero.lead} gradientWords={3} />
+      <section
+        ref={heroRef}
+        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-nexr-canvas pt-[72px] text-nexr-text"
+      >
+        <div
+          data-hero-media
+          aria-hidden="true"
+          className="absolute inset-0 z-0 will-change-transform"
+        >
+          <Image
+            src="/images/v2/joint-vision-bg.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-55"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-tr from-nexr-accent/30 via-nexr-accent-bright/10 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-nexr-canvas/95 via-nexr-canvas/65 to-nexr-canvas/25"
+        />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-page flex-1 flex-col justify-center px-inset py-24 md:py-36">
+          <div className="py-12 lg:py-20">
+            <h1 className="type-display max-w-[16ch] tracking-[-0.03em] text-nexr-text">
+              {headlineLines.map((line, i) => (
+                <span key={line} className="block overflow-hidden pb-1">
+                  <span
+                    data-hero-line
+                    className={`block will-change-transform ${
+                      i === 2 ? "text-nexr-accent-bright" : ""
+                    }`}
+                  >
+                    {line}
+                  </span>
+                </span>
+              ))}
+            </h1>
+          </div>
+
+          <div className="mt-8 grid items-end gap-6 lg:grid-cols-12">
+            <div aria-hidden="true" className="hidden h-px bg-nexr-accent-bright/60 lg:col-span-3 lg:block" />
+            <div className="overflow-hidden lg:col-span-9">
+              <p data-hero-lead className="type-h3 max-w-[38ch] text-nexr-text">
+                {hero.lead}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Introduction strip */}
-      <div ref={rootRef} className="border-t border-nexr-hairline bg-nexr-slate-dark py-14 text-nexr-text lg:py-16">
+      <div ref={stripRef} className="border-t border-nexr-hairline bg-nexr-slate-dark py-16 text-nexr-text lg:py-20">
         <div className="mx-auto max-w-page px-inset">
-          {hero.body.map((p) => (
-            <p key={p} data-apple-rise className="type-h3 max-w-[46ch] border-l border-nexr-accent-bright pl-5 text-nexr-text-2">
-              {p}
-            </p>
-          ))}
+          <div className="overflow-hidden">
+            {hero.body.map((p) => (
+              <p
+                key={p}
+                data-mask-line
+                className="type-h3 max-w-[46ch] border-l border-nexr-accent-bright pl-6 text-nexr-text-2 will-change-transform"
+              >
+                {p}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
     </>
@@ -36,7 +154,7 @@ export function V2AboutFoundation() {
   const { foundation } = ABOUT;
 
   useScrollMotion(rootRef, ({ gsap, desktop }) => {
-    riseAll(rootRef.current, gsap);
+    maskedReveal(rootRef.current, gsap);
     const beams = rootRef.current?.querySelectorAll<HTMLElement>("[data-join-beam]");
     beams?.forEach((beam) => {
       gsap.fromTo(
@@ -45,33 +163,38 @@ export function V2AboutFoundation() {
         {
           ...(desktop ? { scaleY: 1 } : { scaleX: 1 }),
           opacity: 1,
-          ease: "expo.out",
-          scrollTrigger: { trigger: beam, start: "top 88%", end: "top 50%", scrub: true },
+          ease: "power3.out",
+          scrollTrigger: { trigger: beam, start: "top 88%", end: "top 50%", scrub: 1 },
         }
       );
     });
   });
 
   return (
-    <section ref={rootRef} id="foundation" className="bg-white py-16 text-nexr-ink lg:py-24">
+    <section ref={rootRef} id="foundation" className="bg-white py-20 text-nexr-ink lg:py-28">
       <div className="mx-auto max-w-page px-inset">
-        <div data-apple-rise className="max-w-[40rem]">
-          <Label>{foundation.eyebrow}</Label>
-          <GradientHeading as="h2" text={foundation.headline} gradientWords={2} className="type-h1 mt-5" />
+        <div className="overflow-hidden">
+          <div data-mask-line className="will-change-transform">
+            <GradientHeading
+              as="h2"
+              text={foundation.headline}
+              gradientWords={2}
+              className="type-h1 max-w-[20ch] tracking-[-0.03em]"
+            />
+          </div>
         </div>
 
-        <div className="mt-12 border border-nexr-studio-border lg:mt-16">
+        <div className="mt-14 border border-nexr-studio-border lg:mt-16">
           <div className="grid lg:grid-cols-[1fr_auto_1fr]">
             {foundation.parents.map((parent, i) => (
               <ParentPanel key={parent.name} index={i} {...parent} showJoin={i === 0} />
             ))}
           </div>
-          <p
-            data-apple-rise
-            className="type-h3 border-t border-nexr-studio-border bg-nexr-studio-light p-6 text-center text-nexr-ink lg:px-12 lg:py-10"
-          >
-            {foundation.closing}
-          </p>
+          <div className="overflow-hidden border-t border-nexr-studio-border bg-nexr-studio-light p-6 lg:px-12 lg:py-10">
+            <p data-mask-line className="type-h3 text-center text-nexr-ink will-change-transform">
+              {foundation.closing}
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -93,41 +216,66 @@ function ParentPanel({
 }) {
   return (
     <>
-      <article data-parent data-apple-rise className="flex flex-col p-6 lg:p-10">
-        <span className="font-mono text-nexr-accent-ink type-small">0{index + 1}</span>
-        <h3 className="type-h2 mt-4 text-nexr-ink">{name}</h3>
+      <article data-parent className="flex flex-col p-6 lg:p-10">
+        <span className="font-mono text-xs tracking-[0.14em] text-nexr-accent-ink">0{index + 1}</span>
+        <div className="mt-4 overflow-hidden">
+          <h3 data-mask-line className="type-h2 tracking-[-0.03em] text-nexr-ink will-change-transform">
+            {name}
+          </h3>
+        </div>
         <p className="type-eyebrow mt-3 text-nexr-ink-muted">{focus}</p>
-        <p className="type-body-lg mt-6 max-w-[44ch] text-nexr-ink-2">{body}</p>
+        <div className="mt-6 overflow-hidden">
+          <p data-mask-line className="type-body-lg max-w-[44ch] text-nexr-ink-2 will-change-transform">
+            {body}
+          </p>
+        </div>
       </article>
       {showJoin ? (
         <div aria-hidden="true" className="flex items-center gap-2 px-6 lg:flex-col lg:px-0 lg:py-10">
-          <span data-join-beam className="h-[2px] flex-1 origin-left bg-nexr-accent-bright lg:h-auto lg:w-[2px] lg:origin-top" />
+          <span
+            data-join-beam
+            className="h-[2px] flex-1 origin-left bg-nexr-accent-bright lg:h-auto lg:w-[2px] lg:origin-top"
+          />
           <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-nexr-accent-bright" />
-          <span data-join-beam className="h-[2px] flex-1 origin-right bg-nexr-accent-bright lg:h-auto lg:w-[2px] lg:origin-bottom" />
+          <span
+            data-join-beam
+            className="h-[2px] flex-1 origin-right bg-nexr-accent-bright lg:h-auto lg:w-[2px] lg:origin-bottom"
+          />
         </div>
       ) : null}
     </>
   );
 }
 
-/* 03. Vision & Mission */
+/* 03. Vision & Purpose (Horizontal stacked rows) */
 export function V2AboutVisionMission() {
   const rootRef = useRef<HTMLElement>(null);
   const { vision, mission } = ABOUT;
 
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+  useScrollMotion(rootRef, ({ gsap }) => maskedReveal(rootRef.current, gsap));
 
   return (
-    <section ref={rootRef} id="vision-mission" className="border-t border-nexr-studio-border bg-nexr-studio-light py-16 text-nexr-ink lg:py-24">
-      <div className="mx-auto grid max-w-page gap-12 px-inset lg:grid-cols-2 lg:gap-0">
+    <section
+      ref={rootRef}
+      id="vision-mission"
+      className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-28"
+    >
+      <div className="mx-auto max-w-page divide-y divide-nexr-studio-border px-inset">
         {[vision, mission].map((item, i) => (
           <div
             key={item.title}
-            data-apple-rise
-            className={i === 1 ? "border-t border-nexr-studio-border pt-12 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0" : "lg:pr-12"}
+            className={`grid items-baseline gap-6 lg:grid-cols-12 ${i === 0 ? "pb-14" : "pt-14"}`}
           >
-            <GradientHeading as="h2" text={item.title} gradientWords={2} className="type-h1" />
-            <p className="type-h3 mt-6 max-w-[30ch] text-nexr-ink-2">{item.body}</p>
+            <div className="overflow-hidden lg:col-span-5">
+              <div data-mask-line className="will-change-transform">
+                <GradientHeading as="h2" text={item.title} gradientWords={2} className="type-h1 tracking-[-0.03em]" />
+              </div>
+            </div>
+            <div className="overflow-hidden lg:col-span-7">
+              <p data-mask-line className="type-h3 max-w-[44ch] text-nexr-ink-2 will-change-transform">
+                {item.body}
+              </p>
+            </div>
           </div>
         ))}
       </div>
@@ -135,13 +283,237 @@ export function V2AboutVisionMission() {
   );
 }
 
-/* 04. Leadership */
+/* 04. Pinned Storytelling Section (200vh pin, 3 cross-fading frames, vertical progress hairline) */
+export function V2AboutStorytelling() {
+  const rootRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const { storytelling } = ABOUT;
+
+  useScrollMotion(rootRef, ({ gsap, desktop, pin }) => {
+    const el = rootRef.current;
+    if (!el) return;
+
+    const hairline = el.querySelector<HTMLElement>("[data-story-hairline]");
+    const frames = Array.from(el.querySelectorAll<HTMLElement>("[data-story-frame]"));
+    const imgs = Array.from(el.querySelectorAll<HTMLElement>("[data-story-img]"));
+
+    if (desktop && pin && frames.length === 3) {
+      gsap.set(frames[0], { opacity: 1 });
+      gsap.set(frames.slice(1), { opacity: 0 });
+      if (hairline) gsap.set(hairline, { scaleY: 0 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: el,
+          start: "top top",
+          end: "+=200%",
+          pin: true,
+          scrub: 1,
+          onUpdate: (self) => {
+            const p = self.progress;
+            const next = p < 0.33 ? 0 : p < 0.66 ? 1 : 2;
+            setActiveIndex(next);
+          },
+        },
+      });
+
+      if (hairline) {
+        tl.to(hairline, { scaleY: 1, ease: "none", duration: 2 }, 0);
+      }
+      // Subtle scrubbed parallax inside each frame
+      imgs.forEach((img) => {
+        tl.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: "none", duration: 2 }, 0);
+      });
+      // Cross-fade frames
+      tl.to(frames[0], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 0.55);
+      tl.to(frames[1], { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 0.55);
+      tl.to(frames[1], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 1.25);
+      tl.to(frames[2], { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 1.25);
+    } else {
+      imgs.forEach((img) => {
+        gsap.fromTo(
+          img,
+          { yPercent: -6 },
+          {
+            yPercent: 6,
+            ease: "none",
+            scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: 1 },
+          }
+        );
+      });
+    }
+  });
+
+  const activeFrame = storytelling.frames[activeIndex] ?? storytelling.frames[0];
+
+  return (
+    <section
+      ref={rootRef}
+      id="storytelling"
+      className="relative border-t border-nexr-hairline bg-nexr-canvas py-20 text-nexr-text lg:flex lg:min-h-[100svh] lg:items-center lg:py-0"
+    >
+      <div className="mx-auto grid w-full max-w-page items-center gap-12 px-inset lg:grid-cols-12">
+        {/* Left: Progress hairline + Active caption */}
+        <div className="flex gap-6 lg:col-span-5">
+          <div aria-hidden="true" className="relative hidden w-px shrink-0 bg-nexr-hairline lg:block">
+            <span
+              data-story-hairline
+              className="absolute inset-0 origin-top bg-nexr-accent-bright will-change-transform"
+            />
+          </div>
+
+          <div className="flex flex-col justify-between">
+            <div className="space-y-6">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-nexr-text-2">
+                {activeFrame.index} · {activeFrame.tag}
+              </p>
+              <h2 className="type-h1 tracking-[-0.03em] text-nexr-text">{activeFrame.title}</h2>
+              <p className="type-body-lg max-w-[38ch] text-nexr-text-2">{activeFrame.caption}</p>
+            </div>
+
+            <div className="mt-10 flex items-center gap-3 font-mono text-xs text-nexr-text-2">
+              {storytelling.frames.map((f, idx) => (
+                <span
+                  key={f.index}
+                  className={`rounded-full border px-3 py-1 transition-colors ${
+                    idx === activeIndex
+                      ? "border-nexr-accent-bright text-nexr-accent-bright"
+                      : "border-nexr-hairline text-nexr-text-2"
+                  }`}
+                >
+                  {f.index}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right: 3 cross-fading visual frames with scrubbed parallax */}
+        <div className="lg:col-span-7">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-nexr-hairline bg-nexr-slate-dark">
+            {storytelling.frames.map((frame, idx) => (
+              <div
+                key={frame.index}
+                data-story-frame
+                className={`nexr-duotone-blue absolute inset-0 overflow-hidden ${
+                  idx === 0 ? "opacity-100" : "opacity-0 lg:opacity-0"
+                }`}
+              >
+                <div data-story-img className="relative h-[118%] w-full -top-[9%] will-change-transform">
+                  <Image
+                    src={frame.image}
+                    alt={frame.title}
+                    fill
+                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* 05. Horizontal Scrub Gallery (4 asymmetric image cards) */
+export function V2AboutGallery() {
+  const rootRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { gallery } = ABOUT;
+
+  useScrollMotion(rootRef, ({ gsap, desktop, pin }) => {
+    const el = rootRef.current;
+    const track = trackRef.current;
+    if (!el || !track) return;
+
+    maskedReveal(el, gsap);
+
+    const imgs = el.querySelectorAll<HTMLElement>("[data-gallery-img]");
+    imgs.forEach((img) => {
+      gsap.fromTo(
+        img,
+        { yPercent: -8 },
+        {
+          yPercent: 8,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1 },
+        }
+      );
+    });
+
+    if (desktop && pin) {
+      const distance = () => Math.max(0, track.scrollWidth - el.clientWidth + 64);
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top top",
+          end: () => `+=${Math.max(900, distance())}`,
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+    }
+  });
+
+  return (
+    <section
+      ref={rootRef}
+      id="gallery"
+      className="overflow-hidden border-t border-nexr-studio-border bg-white py-20 text-nexr-ink lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-page px-inset">
+        <div className="overflow-hidden">
+          <div data-mask-line className="will-change-transform">
+            <GradientHeading as="h2" text={gallery.headline} gradientWords={1} className="type-h1 tracking-[-0.03em]" />
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-12 px-inset lg:px-0 lg:pl-[max(24px,calc((100vw-1360px)/2+24px))]">
+        <div
+          ref={trackRef}
+          className="grid gap-6 sm:grid-cols-2 lg:flex lg:w-max lg:items-end lg:gap-8 lg:pr-16 will-change-transform"
+        >
+          {gallery.cards.map((card) => (
+            <figure
+              key={card.index}
+              className={`group shrink-0 overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light ${card.widthClass} max-lg:w-full`}
+            >
+              <div className={`nexr-duotone-blue relative w-full overflow-hidden ${card.aspect}`}>
+                <div data-gallery-img className="relative h-[118%] w-full -top-[9%] will-change-transform">
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    sizes="(min-width: 1024px) 36vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+              <figcaption className="flex items-center justify-between border-t border-nexr-studio-border px-5 py-4">
+                <span className="type-small font-medium text-nexr-ink">{card.title}</span>
+                <span className="font-mono text-xs text-nexr-accent-ink">{card.index}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* 06. Leadership */
 export function V2AboutLeadership() {
   const rootRef = useRef<HTMLElement>(null);
   const { leadership } = ABOUT;
 
   useScrollMotion(rootRef, ({ gsap, desktop }) => {
-    riseAll(rootRef.current, gsap);
+    maskedReveal(rootRef.current, gsap);
     rootRef.current?.querySelectorAll<HTMLElement>("[data-leader-group]").forEach((group) => {
       const cards = group.querySelectorAll<HTMLElement>("[data-leader-card]");
       gsap.fromTo(
@@ -150,10 +522,10 @@ export function V2AboutLeadership() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.75,
+          duration: 0.85,
           stagger: desktop ? 0.08 : 0,
-          ease: "expo.out",
-          scrollTrigger: { trigger: group, start: "top 80%", once: true },
+          ease: "power3.out",
+          scrollTrigger: { trigger: group, start: "top 82%", once: true },
         }
       );
     });
@@ -162,18 +534,31 @@ export function V2AboutLeadership() {
   return (
     <section ref={rootRef} id="leadership" className="border-t border-nexr-hairline bg-nexr-slate-dark py-20 text-nexr-text lg:py-28">
       <div className="mx-auto max-w-page px-inset">
-        <div data-apple-rise className="grid items-end gap-6 lg:grid-cols-12">
+        <div className="grid items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Label tone="dark">{leadership.eyebrow}</Label>
-            <GradientHeading as="h2" text={leadership.headline} tone="dark" gradientWords={3} className="type-h1 mt-5 max-w-[18ch]" />
+            <div className="overflow-hidden">
+              <div data-mask-line className="will-change-transform">
+                <GradientHeading
+                  as="h2"
+                  text={leadership.headline}
+                  tone="dark"
+                  gradientWords={3}
+                  className="type-h1 max-w-[18ch] tracking-[-0.03em]"
+                />
+              </div>
+            </div>
           </div>
-          <p className="type-body-lg text-nexr-text-2 lg:col-span-5">{leadership.intro}</p>
+          <div className="overflow-hidden lg:col-span-5">
+            <p data-mask-line className="type-body-lg text-nexr-text-2 will-change-transform">
+              {leadership.intro}
+            </p>
+          </div>
         </div>
 
         {leadership.groups.map((group) => (
           <div key={group.title} data-leader-group className="mt-14 lg:mt-20">
             <div className="flex items-center gap-4 border-b border-nexr-hairline pb-4">
-              <h3 className="type-h3 text-nexr-text">{group.title}</h3>
+              <h3 className="type-h3 tracking-[-0.03em] text-nexr-text">{group.title}</h3>
             </div>
             <ul className={`mt-6 grid gap-5 sm:grid-cols-2 ${group.leaders.length > 2 ? "lg:grid-cols-4" : ""}`}>
               {group.leaders.map((leader) => (
@@ -212,9 +597,12 @@ function LeaderCard({ name, role, organisation, bio, wide }: Leader & { wide: bo
           <span className="type-eyebrow text-right text-nexr-text-2">{organisation}</span>
         ) : null}
       </div>
-      <p className={`type-h3 text-nexr-text ${wide ? "mt-8" : "mt-6"}`}>{name}</p>
+      <p className={`type-h3 tracking-[-0.03em] text-nexr-text ${wide ? "mt-8" : "mt-6"}`}>{name}</p>
       <p className="type-small mt-2 text-nexr-text-2">{role}</p>
-      <div aria-hidden="true" className="my-5 h-px w-8 bg-nexr-hairline transition-colors duration-300 ease-nexr group-hover:bg-nexr-accent-bright" />
+      <div
+        aria-hidden="true"
+        className="my-5 h-px w-8 bg-nexr-hairline transition-colors duration-300 ease-nexr group-hover:bg-nexr-accent-bright"
+      />
       <p className={`text-nexr-text-2 ${wide ? "type-body max-w-[52ch]" : "type-small"}`}>{bio}</p>
     </li>
   );
