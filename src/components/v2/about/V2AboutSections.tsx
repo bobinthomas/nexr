@@ -100,7 +100,7 @@ export function V2AboutHero() {
         />
 
         <div className="relative z-10 mx-auto flex w-full max-w-page flex-1 flex-col justify-center px-inset py-24 md:py-36">
-          <div className="py-12 lg:py-20">
+          <div className="max-w-[52rem]">
             <h1 className="type-display max-w-[16ch] tracking-[-0.03em] text-nexr-text">
               {headlineLines.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-1">
@@ -115,11 +115,8 @@ export function V2AboutHero() {
                 </span>
               ))}
             </h1>
-          </div>
-
-          <div className="mt-8 grid items-end gap-6 lg:grid-cols-12">
-            <div aria-hidden="true" className="hidden h-px bg-nexr-accent-bright/60 lg:col-span-3 lg:block" />
-            <div className="overflow-hidden lg:col-span-9">
+            <div aria-hidden="true" className="my-6 h-0.5 w-8 bg-nexr-accent-bright" />
+            <div className="overflow-hidden">
               <p data-hero-lead className="type-h3 max-w-[38ch] text-nexr-text">
                 {hero.lead}
               </p>

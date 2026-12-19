@@ -128,16 +128,14 @@ export default function V2PageHero({ headline, lead, gradientWords = 2, children
             ) : null}
           </h1>
 
-          <div className="mt-8 grid items-end gap-6 lg:grid-cols-12">
-            <div aria-hidden="true" className="hidden h-px bg-nexr-accent-bright/60 lg:col-span-3 lg:block" />
-            <div className="overflow-hidden lg:col-span-9">
-              {lead ? (
-                <p data-hero-lead className="type-h3 max-w-[38ch] text-nexr-text">
-                  {lead}
-                </p>
-              ) : null}
+          <div aria-hidden="true" className="my-6 h-0.5 w-8 bg-nexr-accent-bright" />
+          {lead ? (
+            <div className="overflow-hidden">
+              <p data-hero-lead className="type-h3 max-w-[38ch] text-nexr-text">
+                {lead}
+              </p>
             </div>
-          </div>
+          ) : null}
 
           {children}
         </div>
