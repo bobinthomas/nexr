@@ -27,7 +27,7 @@ export function V2ServicesStages() {
       <div className="mx-auto max-w-page px-inset">
         <div data-apple-rise className="max-w-[44rem]">
           <Label>{stages.eyebrow}</Label>
-          <GradientHeading as="h2" text={stages.headline} gradientWords={2} className="type-h1 mt-4" />
+          <GradientHeading as="h2" text={stages.headline} gradientWords={2} className="type-h1 mt-4 tracking-[-0.03em]" />
         </div>
 
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -68,7 +68,7 @@ export function V2ServicesQuality() {
         <div data-apple-rise className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[42rem]">
             <Label tone="dark">{quality.eyebrow}</Label>
-            <GradientHeading as="h2" text={quality.headline} tone="dark" gradientWords={2} className="type-h1 mt-4" />
+            <GradientHeading as="h2" text={quality.headline} tone="dark" gradientWords={2} className="type-h1 mt-4 tracking-[-0.03em]" />
           </div>
           <Link
             href={quality.cta.href}
@@ -112,7 +112,7 @@ export function V2ServicesEngagement() {
       <div className="mx-auto max-w-page px-inset">
         <div data-apple-rise className="max-w-[44rem]">
           <Label>{engagement.eyebrow}</Label>
-          <GradientHeading as="h2" text={engagement.headline} gradientWords={2} className="type-h1 mt-4" />
+          <GradientHeading as="h2" text={engagement.headline} gradientWords={2} className="type-h1 mt-4 tracking-[-0.03em]" />
         </div>
 
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

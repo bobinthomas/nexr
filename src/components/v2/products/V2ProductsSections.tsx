@@ -41,7 +41,22 @@ export function V2ProductDomainsGrid() {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const { domains } = PRODUCTS_V2;
 
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+  useScrollMotion(rootRef, ({ gsap }) => {
+    const el = rootRef.current;
+    if (!el) return;
+    riseAll(el, gsap);
+    el.querySelectorAll<HTMLElement>("[data-product-parallax]").forEach((img) => {
+      gsap.fromTo(
+        img,
+        { yPercent: -8 },
+        {
+          yPercent: 8,
+          ease: "none",
+          scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: 1 },
+        }
+      );
+    });
+  });
 
   return (
     <section ref={rootRef} id="product-domains" className="bg-white py-20 text-nexr-ink lg:py-28">
@@ -71,15 +86,17 @@ export function V2ProductDomainsGrid() {
                 className={`group relative flex min-h-[340px] cursor-pointer scroll-mt-28 flex-col justify-end overflow-hidden rounded-[16px] border border-nexr-studio-border bg-nexr-slate-dark outline-none focus-visible:ring-2 focus-visible:ring-nexr-accent-bright lg:min-h-[380px] ${spanClass}`}
               >
                 <div className="nexr-duotone-blue absolute inset-0 overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes={spanClass.includes("col-span-7") ? "(min-width: 1024px) 56vw, 100vw" : "(min-width: 1024px) 36vw, 100vw"}
-                    className={`object-cover transition-transform duration-700 ease-nexr group-hover:scale-105 ${
-                      isActive ? "scale-105" : ""
-                    }`}
-                  />
+                  <div data-product-parallax className="relative -top-[9%] h-[118%] w-full will-change-transform">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes={spanClass.includes("col-span-7") ? "(min-width: 1024px) 56vw, 100vw" : "(min-width: 1024px) 36vw, 100vw"}
+                      className={`object-cover transition-transform duration-700 ease-nexr group-hover:scale-105 ${
+                        isActive ? "scale-105" : ""
+                      }`}
+                    />
+                  </div>
                 </div>
 
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-nexr-slate-dark via-nexr-slate-dark/45 to-transparent" />
@@ -124,7 +141,22 @@ export function V2ProductsFocusClosing() {
   const rootRef = useRef<HTMLElement>(null);
   const { focus } = PRODUCTS_V2;
 
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+  useScrollMotion(rootRef, ({ gsap }) => {
+    const el = rootRef.current;
+    if (!el) return;
+    riseAll(el, gsap);
+    el.querySelectorAll<HTMLElement>("[data-product-parallax]").forEach((img) => {
+      gsap.fromTo(
+        img,
+        { yPercent: -8 },
+        {
+          yPercent: 8,
+          ease: "none",
+          scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: 1 },
+        }
+      );
+    });
+  });
 
   return (
     <section

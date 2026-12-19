@@ -1,3 +1,4 @@
+import LenisSync from "@/components/v2/LenisSync";
 import V2Header from "@/components/v2/V2Header";
 import { V2FinalCtaSection, V2Footer } from "@/components/v2/V2LowerSections";
 import V2PageHero from "@/components/v2/V2PageHero";
@@ -15,6 +16,7 @@ export default function PeoplePage() {
   const { leadership } = ABOUT;
   return (
     <div className="v2-theme">
+      <LenisSync />
       <V2Header />
       <main id="main">
         <V2PageHero

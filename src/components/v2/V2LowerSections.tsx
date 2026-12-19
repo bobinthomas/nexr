@@ -28,30 +28,47 @@ export function V2JointVisionSection() {
   const { jointVision } = HOME_V2;
 
   useScrollMotion(jvRef, ({ gsap }) => {
-    const body = jvRef.current?.querySelector<HTMLElement>("[data-jv-body]");
-    if (!body) return;
-    gsap.fromTo(
-      body,
-      { y: 28, opacity: 0.2 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.85,
-        ease: "expo.out",
-        scrollTrigger: { trigger: jvRef.current, start: "top 80%", once: true },
-      }
-    );
+    const el = jvRef.current;
+    if (!el) return;
+    const body = el.querySelector<HTMLElement>("[data-jv-body]");
+    if (body) {
+      gsap.fromTo(
+        body,
+        { y: 28, opacity: 0.2 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 80%", once: true },
+        }
+      );
+    }
+    const bg = el.querySelector<HTMLElement>("[data-jv-bg]");
+    if (bg) {
+      gsap.fromTo(
+        bg,
+        { yPercent: -8, scale: 1.08 },
+        {
+          yPercent: 8,
+          scale: 1,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1 },
+        }
+      );
+    }
   });
 
   return (
     <section ref={jvRef} className="relative overflow-hidden border-t border-nexr-hairline bg-nexr-canvas py-24 text-nexr-text lg:py-32">
-      <Image
-        src="/images/v2/joint-vision-bg.webp"
-        alt=""
-        fill
-        aria-hidden="true"
-        className="pointer-events-none z-0 object-cover opacity-55"
-      />
+      <div data-jv-bg aria-hidden="true" className="pointer-events-none absolute -top-[8%] inset-x-0 z-0 h-[116%] will-change-transform">
+        <Image
+          src="/images/v2/joint-vision-bg.webp"
+          alt=""
+          fill
+          className="object-cover opacity-55"
+        />
+      </div>
       {/* Subtle blue gradient tinge */}
       <div
         aria-hidden="true"

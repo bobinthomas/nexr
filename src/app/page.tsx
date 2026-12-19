@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import LenisSync from "@/components/v2/LenisSync";
 import V2Header from "@/components/v2/V2Header";
 import V2HeroSection from "@/components/v2/V2HeroSection";
 import V2WhoWeAreAndGlance from "@/components/v2/V2WhoWeAreAndGlance";
@@ -23,6 +24,7 @@ export const metadata: Metadata = pageMetadata({
 export default function HomePage() {
   return (
     <div className="v2-theme">
+      <LenisSync />
       <V2Header />
       <main id="main">
         <V2HeroSection />

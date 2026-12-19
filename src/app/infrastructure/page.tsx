@@ -1,3 +1,4 @@
+import LenisSync from "@/components/v2/LenisSync";
 import V2Header from "@/components/v2/V2Header";
 import { V2Footer } from "@/components/v2/V2LowerSections";
 import {
@@ -17,6 +18,7 @@ export const metadata = pageMetadata({ ...FACILITY_V2.meta, path: "/infrastructu
 export default function InfrastructurePage() {
   return (
     <div className="v2-theme">
+      <LenisSync />
       <V2Header />
       <main id="main">
         <V2FacilityHero />

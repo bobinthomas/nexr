@@ -169,42 +169,93 @@ export function V2FacilityTesting() {
 
 export function V2FacilityGallery() {
   const rootRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const { gallery } = FACILITY_V2;
 
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+  useScrollMotion(rootRef, ({ gsap, desktop, pin }) => {
+    const el = rootRef.current;
+    const track = trackRef.current;
+    if (!el || !track) return;
+
+    riseAll(el, gsap);
+
+    el.querySelectorAll<HTMLElement>("[data-facility-img]").forEach((img) => {
+      gsap.fromTo(
+        img,
+        { yPercent: -8 },
+        {
+          yPercent: 8,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1 },
+        }
+      );
+    });
+
+    if (desktop && pin) {
+      const distance = () => Math.max(0, track.scrollWidth - el.clientWidth + 64);
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top top",
+          end: () => `+=${Math.max(900, distance())}`,
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+    }
+  });
 
   return (
-    <section ref={rootRef} id="gallery" className="bg-white py-20 text-nexr-ink lg:py-28">
-      <div className="mx-auto max-w-page px-inset">
-        <div data-apple-rise className="max-w-[44rem]">
+    <section
+      ref={rootRef}
+      id="gallery"
+      className="overflow-hidden bg-white py-20 text-nexr-ink lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-page px-inset">
+        <div data-apple-rise className="max-w-[44rem] overflow-hidden">
           <Label>{gallery.eyebrow}</Label>
-          <GradientHeading as="h2" text={gallery.headline} gradientWords={2} className="type-h1 mt-4" />
+          <div data-mask-line className="will-change-transform">
+            <GradientHeading as="h2" text={gallery.headline} gradientWords={2} className="type-h1 mt-4 tracking-[-0.03em]" />
+          </div>
         </div>
+      </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
-          {gallery.items.map((item, idx) => {
-            const spanClass = idx < 2 ? "lg:col-span-3" : "lg:col-span-2";
-            return (
-              <figure
-                key={item.caption}
-                data-apple-rise
-                className={`overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light ${spanClass}`}
+      <div className="mt-12 px-inset lg:px-0 lg:pl-[max(24px,calc((100vw-1360px)/2+24px))]">
+        <div
+          ref={trackRef}
+          className="grid gap-6 sm:grid-cols-2 lg:flex lg:w-max lg:items-end lg:gap-8 lg:pr-16 will-change-transform"
+        >
+          {gallery.items.map((item, idx) => (
+            <figure
+              key={item.caption}
+              className={`shrink-0 overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light max-lg:w-full ${
+                idx % 2 === 0 ? "lg:w-[34vw]" : "lg:w-[27vw]"
+              }`}
+            >
+              <div
+                className={`nexr-duotone-blue relative w-full overflow-hidden ${
+                  idx % 2 === 0 ? "aspect-[16/10]" : "aspect-[4/5]"
+                }`}
               >
-                <div className="nexr-duotone-blue relative aspect-[16/10] w-full overflow-hidden">
+                <div data-facility-img className="relative -top-[9%] h-[118%] w-full will-change-transform">
                   <Image
                     src={item.image}
                     alt={item.caption}
                     fill
-                    sizes={idx < 2 ? "(min-width: 1024px) 46vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"}
+                    sizes="(min-width: 1024px) 36vw, 100vw"
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="type-small border-t border-nexr-studio-border px-5 py-4 font-medium text-nexr-ink">
-                  {item.caption}
-                </figcaption>
-              </figure>
-            );
-          })}
+              </div>
+              <figcaption className="type-small flex items-center justify-between border-t border-nexr-studio-border px-5 py-4 font-medium text-nexr-ink">
+                <span>{item.caption}</span>
+                <span className="font-mono text-xs text-nexr-accent-ink">0{idx + 1}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
