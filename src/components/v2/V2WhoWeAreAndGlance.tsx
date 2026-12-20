@@ -35,7 +35,7 @@ export default function V2WhoWeAreAndGlance() {
   const rootRef = useRef<HTMLElement>(null);
   const { stats, positioning, atmanirbhar } = HOME_V2;
 
-  useScrollMotion(rootRef, ({ gsap, pin }) => {
+  useScrollMotion(rootRef, ({ gsap, desktop }) => {
     const beamL = rootRef.current?.querySelector<HTMLElement>("[data-v2-beam-l]");
     const beamR = rootRef.current?.querySelector<HTMLElement>("[data-v2-beam-r]");
     if (beamL && beamR) {
@@ -82,13 +82,13 @@ export default function V2WhoWeAreAndGlance() {
     const expandScrim = rootRef.current?.querySelector<HTMLElement>("[data-expand-scrim]");
     const expandCopy = rootRef.current?.querySelector<HTMLElement>("[data-expand-copy]");
 
-    if (pin && expandWrap && expandFrame && expandScrim && expandCopy) {
+    if (expandWrap && expandFrame && expandScrim && expandCopy) {
       gsap.set(expandFrame, {
         left: "50%",
         xPercent: -50,
         bottom: 0,
-        width: "54%",
-        height: "68%",
+        width: desktop ? "54%" : "82%",
+        height: desktop ? "68%" : "58%",
         borderTopLeftRadius: "999px",
         borderTopRightRadius: "999px",
         borderBottomLeftRadius: "0px",
@@ -179,11 +179,11 @@ export default function V2WhoWeAreAndGlance() {
         data-expand-wrap
         data-pin-wrap
         style={{ "--pin-length": "240svh" } as React.CSSProperties}
-        className="bg-white text-nexr-text"
+        className="relative h-[220svh] bg-white text-nexr-text"
       >
         <div
           data-pin-stage
-          className="relative flex min-h-[75svh] w-full items-center justify-center overflow-hidden bg-white lg:min-h-[100svh]"
+          className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-white"
         >
           {/* Expanding Edge-to-Edge Image Frame anchored at bottom */}
           <div

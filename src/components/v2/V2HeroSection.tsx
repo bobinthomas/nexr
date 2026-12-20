@@ -165,8 +165,16 @@ export default function V2HeroSection() {
           </div>
           <div aria-hidden="true" className="my-6 h-0.5 w-8 bg-nexr-accent-bright" />
           <div className="overflow-hidden">
-            <p data-hero-subline className="type-h3 max-w-[34ch] text-nexr-text will-change-transform">
-              {h.subline}
+            <p data-hero-subline className="type-h3 max-w-[42ch] text-nexr-text will-change-transform">
+              {h.subline.includes("Build-to-Print Manufacturing.") ? (
+                <>
+                  {h.subline.split("Build-to-Print Manufacturing.")[0]}
+                  <span className="whitespace-nowrap">Build-to-Print Manufacturing.</span>
+                  {h.subline.split("Build-to-Print Manufacturing.")[1]}
+                </>
+              ) : (
+                h.subline
+              )}
             </p>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">

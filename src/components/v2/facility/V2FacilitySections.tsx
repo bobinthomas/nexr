@@ -172,7 +172,7 @@ export function V2FacilityGallery() {
   const trackRef = useRef<HTMLDivElement>(null);
   const { gallery } = FACILITY_V2;
 
-  useScrollMotion(rootRef, ({ gsap, desktop, pin }) => {
+  useScrollMotion(rootRef, ({ gsap }) => {
     const el = rootRef.current;
     const track = trackRef.current;
     if (!el || !track) return;
@@ -191,50 +191,48 @@ export function V2FacilityGallery() {
       );
     });
 
-    if (desktop && pin) {
-      const distance = () => Math.max(0, track.scrollWidth - el.clientWidth + 64);
-      gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: () => `+=${Math.max(900, distance())}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-    }
+    const distance = () => Math.max(0, track.scrollWidth - el.clientWidth + 48);
+    gsap.to(track, {
+      x: () => -distance(),
+      ease: "none",
+      scrollTrigger: {
+        trigger: el,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      },
+    });
   });
 
   return (
     <section
       ref={rootRef}
       id="gallery"
-      className="overflow-hidden bg-white py-20 text-nexr-ink lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-24"
+      className="relative h-[200svh] bg-white text-nexr-ink lg:h-[220svh]"
     >
-      <div className="mx-auto w-full max-w-page px-inset">
-        <div data-apple-rise className="max-w-[44rem] overflow-hidden">
-          <Label>{gallery.eyebrow}</Label>
-          <div data-mask-line className="will-change-transform">
-            <GradientHeading as="h2" text={gallery.headline} gradientWords={2} className="type-h1 mt-4 tracking-[-0.03em]" />
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+        <div className="mx-auto w-full max-w-page px-inset">
+          <div data-apple-rise className="max-w-[44rem] overflow-hidden">
+            <Label>{gallery.eyebrow}</Label>
+            <div data-mask-line className="will-change-transform">
+              <GradientHeading as="h2" text={gallery.headline} gradientWords={2} className="type-h1 mt-4 tracking-[-0.03em]" />
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="mt-12 px-inset lg:px-0 lg:pl-[max(24px,calc((100vw-1360px)/2+24px))]">
-        <div
-          ref={trackRef}
-          className="grid gap-6 sm:grid-cols-2 lg:flex lg:w-max lg:items-end lg:gap-8 lg:pr-16 will-change-transform"
-        >
-          {gallery.items.map((item, idx) => (
-            <figure
-              key={item.caption}
-              className={`shrink-0 overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light max-lg:w-full ${
-                idx % 2 === 0 ? "lg:w-[34vw]" : "lg:w-[27vw]"
-              }`}
-            >
+        <div className="mt-8 pl-inset lg:mt-12 lg:px-0 lg:pl-[max(24px,calc((100vw-1360px)/2+24px))]">
+          <div
+            ref={trackRef}
+            className="flex w-max items-end gap-5 pr-8 lg:gap-8 lg:pr-16 will-change-transform"
+          >
+            {gallery.items.map((item, idx) => (
+              <figure
+                key={item.caption}
+                className={`shrink-0 overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light ${
+                  idx % 2 === 0 ? "w-[78vw] sm:w-[48vw] lg:w-[34vw]" : "w-[70vw] sm:w-[42vw] lg:w-[27vw]"
+                }`}
+              >
               <div
                 className={`nexr-duotone-blue relative w-full overflow-hidden ${
                   idx % 2 === 0 ? "aspect-[16/10]" : "aspect-[4/5]"
@@ -256,6 +254,7 @@ export function V2FacilityGallery() {
               </figcaption>
             </figure>
           ))}
+        </div>
         </div>
       </div>
     </section>

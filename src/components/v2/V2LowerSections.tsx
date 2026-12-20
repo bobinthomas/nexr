@@ -413,16 +413,30 @@ export function V2QualityAndCtaSection() {
   useScrollMotion(wrapRef, ({ gsap, desktop, pin }) => {
     if (!wrapRef.current) return;
     if (!desktop) {
-      wrapRef.current.querySelectorAll<HTMLElement>("li").forEach((li) => {
+      wrapRef.current.querySelectorAll<HTMLElement>("li").forEach((li, idx) => {
         gsap.fromTo(
           li,
-          { x: -14, opacity: 0.3 },
+          { x: -16, opacity: 0.25 },
           {
             x: 0,
             opacity: 1,
-            duration: 0.6,
+            duration: 0.65,
+            delay: (idx % 3) * 0.04,
             ease: "expo.out",
             scrollTrigger: { trigger: li, start: "top 88%", once: true },
+          }
+        );
+      });
+      gsap.utils.toArray<HTMLElement>("[data-v2-process-glow]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, scale: 0.4 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            ease: "expo.out",
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
           }
         );
       });
@@ -430,11 +444,11 @@ export function V2QualityAndCtaSection() {
       if (closing) {
         gsap.fromTo(
           closing,
-          { y: 20, opacity: 0.3 },
+          { y: 20, opacity: 0.25 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.7,
+            duration: 0.75,
             ease: "expo.out",
             scrollTrigger: { trigger: closing, start: "top 90%", once: true },
           }
@@ -615,11 +629,12 @@ export function V2Footer() {
 
   useScrollMotion(footerRef, ({ gsap, ScrollTrigger, desktop }) => {
     const el = footerRef.current;
-    if (!el || !desktop) return;
+    if (!el) return;
     const chars = Array.from(el.querySelectorAll<HTMLElement>("[data-wordmark-char]"));
     if (chars.length === 0) return;
 
     const mid = (chars.length - 1) / 2;
+    const maxSpread = desktop ? 6 : 2.2;
     let resetTimer: ReturnType<typeof setTimeout> | undefined;
 
     ScrollTrigger.create({
@@ -628,7 +643,7 @@ export function V2Footer() {
       end: "bottom bottom",
       onUpdate: (self) => {
         const vel = Math.max(-1800, Math.min(1800, self.getVelocity()));
-        const spread = (Math.abs(vel) / 1800) * 6;
+        const spread = (Math.abs(vel) / 1800) * maxSpread;
         chars.forEach((char, idx) => {
           const offset = (idx - mid) * spread;
           gsap.to(char, { x: offset, duration: 0.4, ease: "power3.out", overwrite: "auto" });

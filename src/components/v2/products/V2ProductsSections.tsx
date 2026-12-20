@@ -140,9 +140,10 @@ export function V2ProductPortfolio() {
           ease: "power3.out",
           scrollTrigger: {
             trigger: node,
-            start: "top 90%",
-            end: "bottom 10%",
+            start: "top 92%",
+            end: "bottom top",
             toggleActions: "play reverse play reverse",
+            invalidateOnRefresh: true,
           },
         }
       );
@@ -159,9 +160,10 @@ export function V2ProductPortfolio() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: card,
-          start: "top 90%",
-          end: "bottom 8%",
+          start: "top 92%",
+          end: "bottom top",
           toggleActions: "play reverse play reverse",
+          invalidateOnRefresh: true,
         },
       });
 

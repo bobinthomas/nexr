@@ -12,6 +12,7 @@ export default function LenisSync() {
     let lenisInstance: { destroy: () => void } | null = null;
     let tickerFn: ((time: number) => void) | null = null;
     let gsapRef: Awaited<ReturnType<typeof loadGsap>>["gsap"] | null = null;
+    let nativeScrollHandler: (() => void) | null = null;
     let idleTimer: number | undefined;
     let idleId: number | undefined;
 
@@ -19,6 +20,19 @@ export default function LenisSync() {
       if (cancelled || started) return;
       started = true;
       cleanupTriggers();
+      const isTouchPrimary =
+        window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+
+      if (isTouchPrimary) {
+        loadGsap().then(({ ScrollTrigger }) => {
+          if (cancelled) return;
+          const onScroll = () => ScrollTrigger.update();
+          nativeScrollHandler = onScroll;
+          window.addEventListener("scroll", onScroll, { passive: true });
+        });
+        return;
+      }
+
       Promise.all([import("lenis"), loadGsap()]).then(([{ default: Lenis }, { gsap, ScrollTrigger }]) => {
         if (cancelled) return;
 
@@ -64,6 +78,9 @@ export default function LenisSync() {
     return () => {
       cancelled = true;
       cleanupTriggers();
+      if (nativeScrollHandler) {
+        window.removeEventListener("scroll", nativeScrollHandler);
+      }
       if (gsapRef && tickerFn) {
         gsapRef.ticker.remove(tickerFn);
       }

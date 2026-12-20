@@ -59,10 +59,12 @@ function SpotlightRow({ group, rowIndex }: { group: GroupData; rowIndex: number 
           {
             clipPath: direction > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)",
             scale: 1.08,
+            opacity: 0.25,
           },
           {
             clipPath: "inset(0 0 0 0%)",
             scale: 1,
+            opacity: 1,
             duration: 0.72,
             ease: "power3.out",
             clearProps: "clipPath",

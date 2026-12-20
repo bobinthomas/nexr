@@ -35,6 +35,7 @@ let loading: Promise<{ gsap: Gsap; ScrollTrigger: ST }> | null = null;
 export function loadGsap() {
   loading ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([g, st]) => {
     g.gsap.registerPlugin(st.ScrollTrigger);
+    st.ScrollTrigger.config({ ignoreMobileResize: true });
     g.gsap.defaults({ ease: "expo.out" });
     return { gsap: g.gsap, ScrollTrigger: st.ScrollTrigger };
   });
@@ -85,6 +86,9 @@ function schedule() {
       mode = readMode();
       entries.forEach(build);
       l.ScrollTrigger.refresh();
+      if (document.readyState !== "complete") {
+        window.addEventListener("load", () => l.ScrollTrigger.refresh(), { once: true });
+      }
       window.addEventListener("resize", onResize);
       document.documentElement.dataset.motion = "ready";
     });

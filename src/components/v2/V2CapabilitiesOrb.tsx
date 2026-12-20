@@ -256,15 +256,15 @@ export default function V2CapabilitiesOrb() {
     wrapRef,
     ({ gsap: gsapInstance, pin }) => {
       gsapRef.current = gsapInstance;
-      if (!pin || !wrapRef.current) return;
+      if (!wrapRef.current) return;
       const state = { p: 0 };
       gsapInstance.to(state, {
         p: 1,
         ease: "none",
         scrollTrigger: {
           trigger: wrapRef.current,
-          start: "top top",
-          end: "bottom bottom",
+          start: pin ? "top top" : "top 70%",
+          end: pin ? "bottom bottom" : "bottom 30%",
           scrub: 0.15,
           onUpdate: (self) => {
             const p = self.progress;

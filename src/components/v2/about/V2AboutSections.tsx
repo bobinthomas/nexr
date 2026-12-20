@@ -280,13 +280,14 @@ export function V2AboutVisionMission() {
   );
 }
 
-/* 04. Pinned Storytelling Section (200vh pin, 3 cross-fading frames, vertical progress hairline) */
+/* 04. Pinned Storytelling Section (sticky 280svh track, 3 cross-fading frames, vertical progress hairline) */
 export function V2AboutStorytelling() {
   const rootRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const activeIdxRef = useRef(0);
   const { storytelling } = ABOUT;
 
-  useScrollMotion(rootRef, ({ gsap, desktop, pin }) => {
+  useScrollMotion(rootRef, ({ gsap }) => {
     const el = rootRef.current;
     if (!el) return;
 
@@ -294,7 +295,7 @@ export function V2AboutStorytelling() {
     const frames = Array.from(el.querySelectorAll<HTMLElement>("[data-story-frame]"));
     const imgs = Array.from(el.querySelectorAll<HTMLElement>("[data-story-img]"));
 
-    if (desktop && pin && frames.length === 3) {
+    if (frames.length === 3) {
       gsap.set(frames[0], { opacity: 1 });
       gsap.set(frames.slice(1), { opacity: 0 });
       if (hairline) gsap.set(hairline, { scaleY: 0 });
@@ -303,43 +304,44 @@ export function V2AboutStorytelling() {
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: "+=200%",
-          pin: true,
-          scrub: 1,
+          end: "bottom bottom",
+          scrub: 0.2,
           onUpdate: (self) => {
             const p = self.progress;
             const next = p < 0.33 ? 0 : p < 0.66 ? 1 : 2;
-            setActiveIndex(next);
+            if (next !== activeIdxRef.current) {
+              activeIdxRef.current = next;
+              setActiveIndex(next);
+            }
           },
         },
       });
 
       if (hairline) {
-        tl.to(hairline, { scaleY: 1, ease: "none", duration: 2 }, 0);
+        tl.fromTo(hairline, { scaleY: 0 }, { scaleY: 1, ease: "none", duration: 2 }, 0);
       }
-      // Subtle scrubbed parallax inside each frame
       imgs.forEach((img) => {
         tl.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: "none", duration: 2 }, 0);
       });
-      // Cross-fade frames
-      tl.to(frames[0], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 0.55);
-      tl.to(frames[1], { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 0.55);
-      tl.to(frames[1], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 1.25);
-      tl.to(frames[2], { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 1.25);
-    } else {
-      imgs.forEach((img) => {
-        gsap.fromTo(
-          img,
-          { yPercent: -6 },
-          {
-            yPercent: 6,
-            ease: "none",
-            scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: 1 },
-          }
-        );
-      });
+      tl.to(frames[0], { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 0.52);
+      tl.to(frames[1], { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 0.52);
+      tl.to(frames[1], { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 1.24);
+      tl.to(frames[2], { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 1.24);
     }
   });
+
+  const jumpToFrame = (idx: number) => {
+    const el = rootRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollable = Math.max(0, el.offsetHeight - window.innerHeight);
+    const ratios = [0.05, 0.5, 0.92];
+    window.scrollTo({
+      top: sectionTop + scrollable * (ratios[idx] ?? 0),
+      behavior: "smooth",
+    });
+  };
 
   const activeFrame = storytelling.frames[activeIndex] ?? storytelling.frames[0];
 
@@ -347,66 +349,71 @@ export function V2AboutStorytelling() {
     <section
       ref={rootRef}
       id="storytelling"
-      className="relative border-t border-nexr-hairline bg-nexr-canvas py-20 text-nexr-text lg:flex lg:min-h-[100svh] lg:items-center lg:py-0"
+      className="relative h-[230svh] border-t border-nexr-hairline bg-nexr-canvas text-nexr-text md:h-[260svh]"
     >
-      <div className="mx-auto grid w-full max-w-page items-center gap-12 px-inset lg:grid-cols-12">
-        {/* Left: Progress hairline + Active caption */}
-        <div className="flex gap-6 lg:col-span-5">
-          <div aria-hidden="true" className="relative hidden w-px shrink-0 bg-nexr-hairline lg:block">
-            <span
-              data-story-hairline
-              className="absolute inset-0 origin-top bg-nexr-accent-bright will-change-transform"
-            />
-          </div>
-
-          <div className="flex flex-col justify-between">
-            <div className="space-y-6">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-nexr-text-2">
-                {activeFrame.index} · {activeFrame.tag}
-              </p>
-              <h2 className="type-h1 tracking-[-0.03em] text-nexr-text">{activeFrame.title}</h2>
-              <p className="type-body-lg max-w-[38ch] text-nexr-text-2">{activeFrame.caption}</p>
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
+        <div className="mx-auto grid w-full max-w-page items-center gap-6 px-inset lg:grid-cols-12 lg:gap-12">
+          {/* Left: Progress hairline + Active caption */}
+          <div className="flex gap-4 lg:col-span-5 lg:gap-6">
+            <div aria-hidden="true" className="relative w-px shrink-0 bg-nexr-hairline">
+              <span
+                data-story-hairline
+                className="absolute inset-0 origin-top bg-nexr-accent-bright will-change-transform"
+              />
             </div>
 
-            <div className="mt-10 flex items-center gap-3 font-mono text-xs text-nexr-text-2">
-              {storytelling.frames.map((f, idx) => (
-                <span
-                  key={f.index}
-                  className={`rounded-full border px-3 py-1 transition-colors ${
-                    idx === activeIndex
-                      ? "border-nexr-accent-bright text-nexr-accent-bright"
-                      : "border-nexr-hairline text-nexr-text-2"
+            <div className="flex flex-col justify-between">
+              <div key={activeFrame.index} className="space-y-3 lg:space-y-5">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-nexr-accent-bright">
+                  {activeFrame.index} · {activeFrame.tag}
+                </p>
+                <h2 className="type-h1 tracking-[-0.03em] text-nexr-text">{activeFrame.title}</h2>
+                <p className="type-body-lg max-w-[38ch] text-nexr-text-2">{activeFrame.caption}</p>
+              </div>
+
+              <div className="mt-6 flex items-center gap-3 font-mono text-xs text-nexr-text-2 lg:mt-10">
+                {storytelling.frames.map((f, idx) => (
+                  <button
+                    key={f.index}
+                    type="button"
+                    onClick={() => jumpToFrame(idx)}
+                    aria-label={`Jump to ${f.title}`}
+                    className={`rounded-full border px-3 py-1 transition-colors ${
+                      idx === activeIndex
+                        ? "border-nexr-accent-bright bg-nexr-accent-bright/15 text-nexr-accent-bright"
+                        : "border-nexr-hairline text-nexr-text-2 hover:border-nexr-accent-bright/50 hover:text-nexr-text"
+                    }`}
+                  >
+                    {f.index}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: 3 cross-fading visual frames with scrubbed parallax */}
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-nexr-hairline bg-nexr-slate-dark">
+              {storytelling.frames.map((frame, idx) => (
+                <div
+                  key={frame.index}
+                  data-story-frame
+                  className={`absolute inset-0 overflow-hidden ${
+                    idx === 0 ? "opacity-100" : "opacity-0"
                   }`}
                 >
-                  {f.index}
-                </span>
+                  <div data-story-img className="nexr-duotone-blue relative h-[118%] w-full -top-[9%] will-change-transform">
+                    <Image
+                      src={frame.image}
+                      alt={frame.title}
+                      fill
+                      sizes="(min-width: 1024px) 55vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
               ))}
             </div>
-          </div>
-        </div>
-
-        {/* Right: 3 cross-fading visual frames with scrubbed parallax */}
-        <div className="lg:col-span-7">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-nexr-hairline bg-nexr-slate-dark">
-            {storytelling.frames.map((frame, idx) => (
-              <div
-                key={frame.index}
-                data-story-frame
-                className={`absolute inset-0 overflow-hidden ${
-                  idx === 0 ? "opacity-100" : "opacity-0 lg:opacity-0"
-                }`}
-              >
-                <div data-story-img className="nexr-duotone-blue relative h-[118%] w-full -top-[9%] will-change-transform">
-                  <Image
-                    src={frame.image}
-                    alt={frame.title}
-                    fill
-                    sizes="(min-width: 1024px) 55vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>
@@ -414,13 +421,13 @@ export function V2AboutStorytelling() {
   );
 }
 
-/* 05. Horizontal Scrub Gallery (4 asymmetric image cards) */
+/* 05. Horizontal Scrub Gallery (4 asymmetric image cards on sticky track) */
 export function V2AboutGallery() {
   const rootRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const { gallery } = ABOUT;
 
-  useScrollMotion(rootRef, ({ gsap, desktop, pin }) => {
+  useScrollMotion(rootRef, ({ gsap }) => {
     const el = rootRef.current;
     const track = trackRef.current;
     if (!el || !track) return;
@@ -440,64 +447,63 @@ export function V2AboutGallery() {
       );
     });
 
-    if (desktop && pin) {
-      const distance = () => Math.max(0, track.scrollWidth - el.clientWidth + 64);
-      gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: () => `+=${Math.max(900, distance())}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-    }
+    const distance = () => Math.max(0, track.scrollWidth - el.clientWidth + 48);
+    gsap.to(track, {
+      x: () => -distance(),
+      ease: "none",
+      scrollTrigger: {
+        trigger: el,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      },
+    });
   });
 
   return (
     <section
       ref={rootRef}
       id="gallery"
-      className="overflow-hidden border-t border-nexr-studio-border bg-white py-20 text-nexr-ink lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-24"
+      className="relative h-[200svh] border-t border-nexr-studio-border bg-white text-nexr-ink lg:h-[220svh]"
     >
-      <div className="mx-auto w-full max-w-page px-inset">
-        <div className="overflow-hidden">
-          <div data-mask-line className="will-change-transform">
-            <GradientHeading as="h2" text={gallery.headline} gradientWords={1} className="type-h1 tracking-[-0.03em]" />
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+        <div className="mx-auto w-full max-w-page px-inset">
+          <div className="overflow-hidden">
+            <div data-mask-line className="will-change-transform">
+              <GradientHeading as="h2" text={gallery.headline} gradientWords={1} className="type-h1 tracking-[-0.03em]" />
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="mt-12 px-inset lg:px-0 lg:pl-[max(24px,calc((100vw-1360px)/2+24px))]">
-        <div
-          ref={trackRef}
-          className="grid gap-6 sm:grid-cols-2 lg:flex lg:w-max lg:items-end lg:gap-8 lg:pr-16 will-change-transform"
-        >
-          {gallery.cards.map((card) => (
-            <figure
-              key={card.index}
-              className={`group shrink-0 overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light ${card.widthClass} max-lg:w-full`}
-            >
-              <div className={`nexr-duotone-blue relative w-full overflow-hidden ${card.aspect}`}>
-                <div data-gallery-img className="relative h-[118%] w-full -top-[9%] will-change-transform">
-                  <Image
-                    src={card.image}
-                    alt={card.title}
-                    fill
-                    sizes="(min-width: 1024px) 36vw, 100vw"
-                    className="object-cover"
-                  />
+        <div className="mt-8 pl-inset lg:mt-12 lg:px-0 lg:pl-[max(24px,calc((100vw-1360px)/2+24px))]">
+          <div
+            ref={trackRef}
+            className="flex w-max items-end gap-5 pr-8 lg:gap-8 lg:pr-16 will-change-transform"
+          >
+            {gallery.cards.map((card) => (
+              <figure
+                key={card.index}
+                className={`group shrink-0 overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light ${card.widthClass}`}
+              >
+                <div className={`nexr-duotone-blue relative w-full overflow-hidden ${card.aspect}`}>
+                  <div data-gallery-img className="relative h-[118%] w-full -top-[9%] will-change-transform">
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      fill
+                      sizes="(min-width: 1024px) 36vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
-              </div>
-              <figcaption className="flex items-center justify-between border-t border-nexr-studio-border px-5 py-4">
-                <span className="type-small font-medium text-nexr-ink">{card.title}</span>
-                <span className="font-mono text-xs text-nexr-accent-ink">{card.index}</span>
-              </figcaption>
-            </figure>
-          ))}
+                <figcaption className="flex items-center justify-between border-t border-nexr-studio-border px-5 py-4">
+                  <span className="type-small font-medium text-nexr-ink">{card.title}</span>
+                  <span className="font-mono text-xs text-nexr-accent-ink">{card.index}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>
