@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ABOUT, type Leader } from "@/content/pages/about";
 import { useScrollMotion, type MotionApi } from "@/lib/motion";
+import TopoLines from "../TopoLines";
 import GradientHeading from "../GradientHeading";
 
 function maskedReveal(root: HTMLElement | null, gsap: MotionApi["gsap"]) {
@@ -74,50 +75,25 @@ export function V2AboutHero() {
     <>
       <section
         ref={heroRef}
-        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-nexr-canvas pt-[72px] text-nexr-text"
+        className="relative flex min-h-[80svh] flex-col justify-center overflow-hidden border-b border-nexr-studio-border bg-white pb-24 pt-[136px] text-nexr-ink lg:pb-28 lg:pt-[160px]"
       >
-        <div
-          data-hero-media
-          aria-hidden="true"
-          className="absolute inset-0 z-0 will-change-transform"
-        >
-          <Image
-            src="/images/v2/joint-vision-bg.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-55"
-          />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <TopoLines opacity={0.22} />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent" />
         </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-tr from-nexr-accent/30 via-nexr-accent-bright/10 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-nexr-canvas/95 via-nexr-canvas/65 to-nexr-canvas/25"
-        />
-
-        <div className="relative z-10 mx-auto flex w-full max-w-page flex-1 flex-col justify-center px-inset py-24 md:py-36">
-          <div className="max-w-[52rem]">
-            <h1 className="type-display max-w-[16ch] tracking-[-0.03em] text-nexr-text">
-              {headlineLines.map((line, i) => (
-                <span key={line} className="block overflow-hidden pb-1">
-                  <span
-                    data-hero-line
-                    className={`block will-change-transform ${
-                      i === 2 ? "text-nexr-accent-bright" : ""
-                    }`}
-                  >
-                    {line}
-                  </span>
+        <div className="relative z-10 mx-auto w-full max-w-page px-inset">
+          <div className="max-w-[46rem]">
+            <h1 className="type-h1 tracking-[-0.03em] text-nexr-ink">
+              <span className="block overflow-hidden pb-1">
+                <span data-hero-line className="block will-change-transform">
+                  Electro-Optics for the{" "}
+                  <span className="text-nexr-accent-ink">AI Era.</span>
                 </span>
-              ))}
+              </span>
             </h1>
             <div aria-hidden="true" className="my-6 h-0.5 w-8 bg-nexr-accent-bright" />
             <div className="overflow-hidden">
-              <p data-hero-lead className="type-h3 max-w-[38ch] text-nexr-text">
+              <p data-hero-lead className="type-body-lg max-w-[48ch] text-nexr-ink-2">
                 {hero.lead}
               </p>
             </div>

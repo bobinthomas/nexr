@@ -17,7 +17,54 @@ export function V2FacilityGlance() {
   const rootRef = useRef<HTMLElement>(null);
   const { glance } = FACILITY_V2;
 
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+  useScrollMotion(rootRef, ({ gsap }) => {
+    const el = rootRef.current;
+    if (!el) return;
+    riseAll(el, gsap);
+
+    const cards = el.querySelectorAll<HTMLElement>("[data-stat-card]");
+    if (cards.length > 0) {
+      gsap.fromTo(
+        cards,
+        { y: 36, scale: 0.97, opacity: 0.15 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 86%",
+            end: "bottom top",
+            toggleActions: "play reverse play reverse",
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    }
+
+    el.querySelectorAll<HTMLElement>("[data-stat-metric]").forEach((metric, idx) => {
+      gsap.fromTo(
+        metric,
+        { yPercent: 105 },
+        {
+          yPercent: 0,
+          duration: 0.75,
+          delay: idx * 0.06,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 86%",
+            end: "bottom top",
+            toggleActions: "play reverse play reverse",
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
+  });
 
   return (
     <section
@@ -35,13 +82,18 @@ export function V2FacilityGlance() {
           {glance.items.map((item) => (
             <li
               key={item.metric}
-              data-apple-rise
-              className="flex flex-col justify-between rounded-[14px] border border-nexr-hairline bg-nexr-bg-2/70 p-6"
+              data-stat-card
+              className="flex flex-col justify-between rounded-[16px] border border-nexr-hairline bg-nexr-slate-card/85 p-7 transition-colors duration-300 hover:border-nexr-accent-bright/50"
             >
-              <p className="font-mono text-2xl font-semibold tracking-tight text-nexr-accent-bright lg:text-[26px]">
-                {item.metric}
-              </p>
-              <p className="type-small mt-4 text-nexr-text-2">{item.label}</p>
+              <div className="overflow-hidden">
+                <p
+                  data-stat-metric
+                  className="font-mono text-[26px] font-semibold leading-[1.1] tracking-[-0.02em] text-nexr-accent-bright will-change-transform lg:text-[30px]"
+                >
+                  {item.metric}
+                </p>
+              </div>
+              <p className="type-small mt-5 text-nexr-text-2">{item.label}</p>
             </li>
           ))}
         </ul>
@@ -50,11 +102,144 @@ export function V2FacilityGlance() {
   );
 }
 
+function animateLineIcons(root: HTMLElement | null, gsap: Parameters<Parameters<typeof useScrollMotion>[1]>[0]["gsap"]) {
+  if (!root) return;
+  root.querySelectorAll<SVGSVGElement>("[data-line-icon]").forEach((svg, idx) => {
+    const shapes = Array.from(svg.querySelectorAll<SVGGeometryElement>("path, circle, rect, line, polyline"));
+    shapes.forEach((shape) => {
+      const len = typeof shape.getTotalLength === "function" ? shape.getTotalLength() : 64;
+      gsap.set(shape, { strokeDasharray: len, strokeDashoffset: len });
+    });
+    gsap.to(shapes, {
+      strokeDashoffset: 0,
+      duration: 0.9,
+      delay: (idx % 5) * 0.06,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: svg,
+        start: "top 88%",
+        end: "bottom top",
+        toggleActions: "play reverse play reverse",
+        invalidateOnRefresh: true,
+      },
+    });
+  });
+}
+
+function CleanroomIcon({ idx }: { idx: number }) {
+  const props = {
+    "data-line-icon": true,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className: "h-8 w-8 text-nexr-accent-ink",
+    "aria-hidden": true as const,
+  };
+  if (idx === 0) {
+    return (
+      <svg {...props}>
+        <path d="M10 14.5V5a2 2 0 1 1 4 0v9.5a3.5 3.5 0 1 1-4 0Z" />
+        <path d="M12 12v4" />
+        <path d="M18 8.5c1.2 1.4 2 2.7 2 3.8a2 2 0 1 1-4 0c0-1.1.8-2.4 2-3.8Z" />
+      </svg>
+    );
+  }
+  if (idx === 1) {
+    return (
+      <svg {...props}>
+        <path d="M3 8h11a3 3 0 1 0-3-3" />
+        <path d="M3 12h15a3 3 0 1 1-3 3" />
+        <path d="M3 16h8a2.5 2.5 0 1 1-2.5 2.5" />
+      </svg>
+    );
+  }
+  if (idx === 2) {
+    return (
+      <svg {...props}>
+        <rect x="4" y="3" width="16" height="18" rx="2" />
+        <path d="M12 3v18" />
+        <path d="M9 12h.01" />
+        <path d="M15 12h.01" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...props}>
+      <path d="M13 2L4.5 13.5h6.5L10 22l8.5-11.5H12L13 2Z" />
+    </svg>
+  );
+}
+
+function TestingIcon({ idx }: { idx: number }) {
+  const props = {
+    "data-line-icon": true,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className: "h-8 w-8 text-nexr-accent-ink",
+    "aria-hidden": true as const,
+  };
+  if (idx === 0) {
+    return (
+      <svg {...props}>
+        <path d="M12 14.5V4a2 2 0 1 0-4 0v10.5a3.5 3.5 0 1 0 4 0Z" />
+        <path d="M16 9h4" />
+        <path d="M16 13h3" />
+      </svg>
+    );
+  }
+  if (idx === 1) {
+    return (
+      <svg {...props}>
+        <path d="M12 3v18" />
+        <path d="M6 7l6-4 6 4" />
+        <path d="M6 17l6 4 6-4" />
+        <path d="M4 12h16" />
+      </svg>
+    );
+  }
+  if (idx === 2) {
+    return (
+      <svg {...props}>
+        <path d="M2 12h3l2.5-6 3 12 3-9 2.5 5 2-2h4" />
+      </svg>
+    );
+  }
+  if (idx === 3) {
+    return (
+      <svg {...props}>
+        <path d="M7 14a4 4 0 0 1-.5-7.95 5.5 5.5 0 0 1 10.6-1.05A4 4 0 1 1 18 14H7Z" />
+        <path d="M9 18l-1 3" />
+        <path d="M13 18l-1 3" />
+        <path d="M17 18l-1 3" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...props}>
+      <path d="M4 12h5" />
+      <path d="M12 8l6-3" />
+      <path d="M12 12h8" />
+      <path d="M12 16l6 3" />
+      <circle cx="9" cy="12" r="2" />
+    </svg>
+  );
+}
+
 export function V2FacilityCleanroom() {
   const rootRef = useRef<HTMLElement>(null);
   const { cleanroom } = FACILITY_V2;
 
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+  useScrollMotion(rootRef, ({ gsap }) => {
+    riseAll(rootRef.current, gsap);
+    animateLineIcons(rootRef.current, gsap);
+  });
 
   return (
     <section ref={rootRef} id="cleanroom" className="bg-white py-20 text-nexr-ink lg:py-28">
@@ -68,15 +253,20 @@ export function V2FacilityCleanroom() {
         </div>
 
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {cleanroom.items.map((item) => (
+          {cleanroom.items.map((item, idx) => (
             <li
               key={item.code}
               data-apple-rise
               className="flex flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light p-7"
             >
-              <span className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-ink">
-                {item.code}
-              </span>
+              <div>
+                <div className="mb-5">
+                  <CleanroomIcon idx={idx} />
+                </div>
+                <span className="block font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-ink">
+                  {item.code}
+                </span>
+              </div>
               <p className="type-body mt-5 text-nexr-ink">{item.body}</p>
             </li>
           ))}
@@ -131,7 +321,10 @@ export function V2FacilityTesting() {
   const rootRef = useRef<HTMLElement>(null);
   const { testing } = FACILITY_V2;
 
-  useScrollMotion(rootRef, ({ gsap }) => riseAll(rootRef.current, gsap));
+  useScrollMotion(rootRef, ({ gsap }) => {
+    riseAll(rootRef.current, gsap);
+    animateLineIcons(rootRef.current, gsap);
+  });
 
   return (
     <section
@@ -149,15 +342,20 @@ export function V2FacilityTesting() {
         </div>
 
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {testing.items.map((item) => (
+          {testing.items.map((item, idx) => (
             <li
               key={item.code}
               data-apple-rise
               className="flex flex-col justify-between rounded-[14px] border border-nexr-studio-border bg-white p-6"
             >
-              <span className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-ink">
-                {item.code}
-              </span>
+              <div>
+                <div className="mb-5">
+                  <TestingIcon idx={idx} />
+                </div>
+                <span className="block font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-ink">
+                  {item.code}
+                </span>
+              </div>
               <p className="type-small mt-4 text-nexr-ink-2">{item.body}</p>
             </li>
           ))}

@@ -124,7 +124,7 @@ export function V2ServicesEngagement() {
                 data-apple-rise
                 className={`flex flex-col justify-between rounded-[16px] border p-7 ${
                   isFeatured
-                    ? "border-nexr-accent-ice/30 bg-gradient-to-br from-nexr-accent to-nexr-grad-end text-nexr-text"
+                    ? "border-nexr-accent-ice/30 bg-gradient-to-br from-nexr-accent to-nexr-slate-dark text-nexr-text"
                     : "border-nexr-studio-border bg-white text-nexr-ink"
                 }`}
               >

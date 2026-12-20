@@ -192,8 +192,8 @@ export default function V2WhoWeAreAndGlance() {
           >
             <div className="nexr-duotone-blue h-full w-full">
               <Image
-                src="/images/v2/multispectral.webp"
-                alt="Multispectral electro-optic imaging system"
+                src="/images/v2/tech-build-bg.webp"
+                alt="Precision electro-optical manufacturing and integration"
                 fill
                 sizes="100vw"
                 className="object-cover object-center"
