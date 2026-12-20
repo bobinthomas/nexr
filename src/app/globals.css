@@ -124,10 +124,12 @@ h3 {
   animation: nexr-gradient-shift 9s ease-in-out infinite;
 }
 
-/* Cyan-blue duotone treatment using the accent-bright token */
-.nexr-duotone-blue {
-  position: relative;
-  background-color: var(--nexr-canvas);
+@layer components {
+  /* Cyan-blue duotone treatment using the accent-bright token */
+  .nexr-duotone-blue {
+    position: relative;
+    background-color: var(--nexr-canvas);
+  }
 }
 .nexr-duotone-blue img {
   filter: grayscale(100%) contrast(1.22) brightness(1.04);
@@ -162,4 +164,85 @@ h3 {
 .v2-theme .type-h2-held,
 .v2-theme .type-h3 {
   font-family: var(--font-urbanist), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@keyframes nexr-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nexr-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nexr-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes nexr-modal-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+}
+
+@keyframes nexr-img-swap {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.nexr-backdrop-in {
+  animation: nexr-backdrop-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nexr-backdrop-out {
+  animation: nexr-backdrop-out 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.nexr-modal-in {
+  animation: nexr-modal-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nexr-modal-out {
+  animation: nexr-modal-out 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.nexr-img-swap {
+  animation: nexr-img-swap 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexr-backdrop-in,
+  .nexr-backdrop-out,
+  .nexr-modal-in,
+  .nexr-modal-out,
+  .nexr-img-swap {
+    animation: none;
+  }
 }

@@ -3,16 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import gsap from "gsap";
-import { Draggable } from "gsap/Draggable";
 import { HOME_V2 } from "@/content/home-v2";
 import { SITE } from "@/content/site";
-import { useScrollMotion } from "@/lib/motion";
+import { loadGsap, useScrollMotion } from "@/lib/motion";
 import { tokens } from "@/lib/tokens";
 import GradientHeading from "./GradientHeading";
 
-gsap.registerPlugin(Draggable);
+type GsapInstance = Awaited<ReturnType<typeof loadGsap>>["gsap"];
 
 type StepShaderParams = {
   speed: number;
@@ -193,6 +190,7 @@ export default function V2CapabilitiesOrb() {
   const ringRef = useRef<HTMLDivElement>(null);
   const dragProxyRef = useRef<HTMLDivElement>(null);
 
+  const gsapRef = useRef<GsapInstance | null>(null);
   const rotationProxy = useRef({ angle: 0 });
   const shaderUniformsRef = useRef<{
     uTime: { value: number };
@@ -213,7 +211,8 @@ export default function V2CapabilitiesOrb() {
   const morphShaderToStep = useCallback((idx: number) => {
     const stage = STEP_SHADER_PARAMS[idx] ?? STEP_SHADER_PARAMS[0];
     const uniforms = shaderUniformsRef.current;
-    if (uniforms) {
+    const gsap = gsapRef.current;
+    if (uniforms && gsap) {
       gsap.to(uniforms.uSpeed, { value: stage.speed, duration: 0.9, ease: "power3.out" });
       gsap.to(uniforms.uTurbulence, { value: stage.turbulence, duration: 0.9, ease: "power3.out" });
       gsap.to(uniforms.uWarp, { value: stage.warp, duration: 0.9, ease: "power3.out" });
@@ -232,15 +231,20 @@ export default function V2CapabilitiesOrb() {
       const delta = ((((targetMod - current) % 360) + 540) % 360) - 180;
       const nextAngle = current + delta;
 
-      gsap.to(rotationProxy.current, {
-        angle: nextAngle,
-        duration: 0.9,
-        ease: "power3.out",
-        overwrite: true,
-        onUpdate: () => {
-          applyRingAngle(rotationProxy.current.angle);
-        },
-      });
+      const gsap = gsapRef.current;
+      if (gsap) {
+        gsap.to(rotationProxy.current, {
+          angle: nextAngle,
+          duration: 0.9,
+          ease: "power3.out",
+          overwrite: true,
+          onUpdate: () => {
+            applyRingAngle(rotationProxy.current.angle);
+          },
+        });
+      } else {
+        applyRingAngle(nextAngle);
+      }
 
       morphShaderToStep(normalized);
     },
@@ -251,6 +255,7 @@ export default function V2CapabilitiesOrb() {
   useScrollMotion(
     wrapRef,
     ({ gsap: gsapInstance, pin }) => {
+      gsapRef.current = gsapInstance;
       if (!pin || !wrapRef.current) return;
       const state = { p: 0 };
       gsapInstance.to(state, {
@@ -276,133 +281,212 @@ export default function V2CapabilitiesOrb() {
     [applyRingAngle, morphShaderToStep, stageCount, stepAngle]
   );
 
-  // WebGL Three.js Fluid Shader Orb (NEXR optical blue/cyan/ice palette)
+  // Dynamically load WebGL Three.js Fluid Shader Orb only when approaching viewport
   useEffect(() => {
     const host = canvasHostRef.current;
-    if (!host) return;
+    const section = wrapRef.current;
+    if (!host || !section) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const size = host.clientWidth || 252;
-
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-    } catch {
-      return;
-    }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(size, size);
-    host.innerHTML = "";
-    host.appendChild(renderer.domElement);
-    renderer.domElement.style.width = "100%";
-    renderer.domElement.style.height = "100%";
-    renderer.domElement.style.display = "block";
-    renderer.domElement.style.borderRadius = "9999px";
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-    camera.position.z = 3.9;
-
-    const initial = STEP_SHADER_PARAMS[0];
-    const uniforms = {
-      uTime: { value: 0 },
-      uSpeed: { value: initial.speed },
-      uTurbulence: { value: initial.turbulence },
-      uWarp: { value: initial.warp },
-      uAccentMix: { value: initial.accentMix },
-      uCobalt: { value: new THREE.Color(tokens.colors.gradEnd) },
-      uRoyal: { value: new THREE.Color(tokens.colors.accent) },
-      uPeriwinkle: { value: new THREE.Color(tokens.colors.accentBright) },
-      uMilky: { value: new THREE.Color(tokens.colors.accentIce) },
-    };
-    shaderUniformsRef.current = uniforms;
-
-    const geometry = new THREE.SphereGeometry(1, 96, 96);
-    const material = new THREE.ShaderMaterial({
-      vertexShader: VERTEX_SHADER,
-      fragmentShader: FRAGMENT_SHADER,
-      uniforms,
-    });
-    const sphere = new THREE.Mesh(geometry, material);
-    scene.add(sphere);
-
-    const handleResize = () => {
-      if (!host) return;
-      const nextSize = host.clientWidth || 252;
-      renderer.setSize(nextSize, nextSize);
-    };
-    window.addEventListener("resize", handleResize);
-
-    const clock = new THREE.Clock();
+    let disposed = false;
+    let visible = false;
     let rafId = 0;
+    let cleanupThree: (() => void) | null = null;
+    let startLoop: (() => void) | null = null;
 
-    const renderLoop = () => {
-      const elapsed = clock.getElapsedTime();
-      uniforms.uTime.value = reducedMotion ? 1.25 : elapsed;
-      sphere.rotation.y = reducedMotion ? 0.2 : elapsed * 0.04;
-      renderer.render(scene, camera);
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(renderLoop);
-      }
+    const initThree = () => {
+      if (disposed || cleanupThree) return;
+      import("three").then((THREE) => {
+        if (disposed || cleanupThree) return;
+        const size = host.clientWidth || 252;
+
+        let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+        try {
+          renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+        } catch {
+          return;
+        }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.setSize(size, size);
+        host.innerHTML = "";
+        host.appendChild(renderer.domElement);
+        renderer.domElement.style.width = "100%";
+        renderer.domElement.style.height = "100%";
+        renderer.domElement.style.display = "block";
+        renderer.domElement.style.borderRadius = "9999px";
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+        camera.position.z = 3.9;
+
+        const initial = STEP_SHADER_PARAMS[0];
+        const uniforms = {
+          uTime: { value: 0 },
+          uSpeed: { value: initial.speed },
+          uTurbulence: { value: initial.turbulence },
+          uWarp: { value: initial.warp },
+          uAccentMix: { value: initial.accentMix },
+          uCobalt: { value: new THREE.Color(tokens.colors.gradEnd) },
+          uRoyal: { value: new THREE.Color(tokens.colors.accent) },
+          uPeriwinkle: { value: new THREE.Color(tokens.colors.accentBright) },
+          uMilky: { value: new THREE.Color(tokens.colors.accentIce) },
+        };
+        shaderUniformsRef.current = uniforms;
+
+        const geometry = new THREE.SphereGeometry(1, 48, 48);
+        const material = new THREE.ShaderMaterial({
+          vertexShader: VERTEX_SHADER,
+          fragmentShader: FRAGMENT_SHADER,
+          uniforms,
+        });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        const handleResize = () => {
+          const nextSize = host.clientWidth || 252;
+          renderer.setSize(nextSize, nextSize);
+        };
+        window.addEventListener("resize", handleResize);
+
+        const clock = new THREE.Clock();
+        const renderOnce = () => {
+          const elapsed = clock.getElapsedTime();
+          uniforms.uTime.value = reducedMotion ? 1.25 : elapsed;
+          sphere.rotation.y = reducedMotion ? 0.2 : elapsed * 0.04;
+          renderer.render(scene, camera);
+        };
+
+        const renderLoop = () => {
+          if (disposed || !visible) {
+            rafId = 0;
+            return;
+          }
+          renderOnce();
+          if (!reducedMotion) {
+            rafId = requestAnimationFrame(renderLoop);
+          }
+        };
+
+        startLoop = () => {
+          if (!rafId && !disposed) {
+            renderLoop();
+          }
+        };
+
+        renderOnce();
+        if (visible && !reducedMotion) startLoop();
+
+        cleanupThree = () => {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+          window.removeEventListener("resize", handleResize);
+          geometry.dispose();
+          material.dispose();
+          renderer.dispose();
+          shaderUniformsRef.current = null;
+        };
+      });
     };
-    renderLoop();
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          if (!cleanupThree) initThree();
+          else startLoop?.();
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    io.observe(section);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", handleResize);
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      shaderUniformsRef.current = null;
+      disposed = true;
+      io.disconnect();
+      cleanupThree?.();
     };
   }, []);
 
-  // GSAP Draggable on detached proxy (orb stays centered while dragging rotates ring)
+  // Dynamically load GSAP Draggable when approaching viewport
   useEffect(() => {
     const triggerEl = dragProxyRef.current;
-    if (!triggerEl) return;
+    const section = wrapRef.current;
+    if (!triggerEl || !section) return;
 
-    const dummy = document.createElement("div");
-    let startAngle = 0;
-
-    const [draggable] = Draggable.create(dummy, {
-      type: "x",
-      trigger: triggerEl,
-      inertia: false,
-      onPress: () => {
-        isDraggingRef.current = true;
-        gsap.killTweensOf(rotationProxy.current);
-        startAngle = rotationProxy.current.angle;
-      },
-      onDrag: function () {
-        const nextAngle = startAngle + this.x * 0.5;
-        applyRingAngle(nextAngle);
-
-        const rawIdx = Math.round(-nextAngle / stepAngle);
-        const normalized = ((rawIdx % stageCount) + stageCount) % stageCount;
-        setActiveIdx(normalized);
-        setTrailFraction((normalized + 1) / stageCount);
-      },
-      onRelease: function () {
-        isDraggingRef.current = false;
-        gsap.set(dummy, { x: 0 });
-        const rawIdx = Math.round(-rotationProxy.current.angle / stepAngle);
-        rotateToStage(rawIdx);
-      },
-    });
-
+    let disposed = false;
+    let visible = false;
+    let initialized = false;
+    let cleanupDrag: (() => void) | null = null;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const autoTimer = reducedMotion
-      ? null
-      : window.setInterval(() => {
-          if (!isDraggingRef.current) {
-            rotateToStage((activeIdxRef.current + 1) % stageCount);
-          }
-        }, 3200);
+
+    const initDrag = () => {
+      if (disposed || initialized) return;
+      initialized = true;
+      Promise.all([loadGsap(), import("gsap/Draggable")]).then(([{ gsap }, { Draggable }]) => {
+        if (disposed) return;
+        gsapRef.current = gsap;
+        gsap.registerPlugin(Draggable);
+
+        const dummy = document.createElement("div");
+        let startAngle = 0;
+
+        const [draggable] = Draggable.create(dummy, {
+          type: "x",
+          trigger: triggerEl,
+          inertia: false,
+          onPress: () => {
+            isDraggingRef.current = true;
+            gsap.killTweensOf(rotationProxy.current);
+            startAngle = rotationProxy.current.angle;
+          },
+          onDrag: function () {
+            const nextAngle = startAngle + this.x * 0.5;
+            applyRingAngle(nextAngle);
+
+            const rawIdx = Math.round(-nextAngle / stepAngle);
+            const normalized = ((rawIdx % stageCount) + stageCount) % stageCount;
+            setActiveIdx(normalized);
+            setTrailFraction((normalized + 1) / stageCount);
+          },
+          onRelease: function () {
+            isDraggingRef.current = false;
+            gsap.set(dummy, { x: 0 });
+            const rawIdx = Math.round(-rotationProxy.current.angle / stepAngle);
+            rotateToStage(rawIdx);
+          },
+        });
+
+        const autoTimer = reducedMotion
+          ? null
+          : window.setInterval(() => {
+              if (visible && !isDraggingRef.current) {
+                rotateToStage((activeIdxRef.current + 1) % stageCount);
+              }
+            }, 3200);
+
+        cleanupDrag = () => {
+          if (autoTimer !== null) window.clearInterval(autoTimer);
+          draggable.kill();
+        };
+      });
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) initDrag();
+      },
+      { rootMargin: "400px" }
+    );
+    io.observe(section);
 
     return () => {
-      if (autoTimer !== null) window.clearInterval(autoTimer);
-      draggable.kill();
+      disposed = true;
+      io.disconnect();
+      cleanupDrag?.();
     };
   }, [applyRingAngle, rotateToStage, stageCount, stepAngle]);
 
@@ -527,7 +611,7 @@ export default function V2CapabilitiesOrb() {
                   <div ref={canvasHostRef} className="h-full w-full overflow-hidden rounded-full" />
                   <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
                     <Image
-                      src="/images/v2/nexr-logo.png"
+                      src="/images/v2/nexr-logo.webp"
                       alt={SITE.name}
                       width={116}
                       height={36}

@@ -1,14 +1,54 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HOME_V2 } from "@/content/home-v2";
 import { useScrollMotion } from "@/lib/motion";
 import GradientHeading from "./GradientHeading";
 
 export default function V2HeroSection() {
   const rootRef = useRef<HTMLElement>(null);
+  const [loadVideo, setLoadVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const h = HOME_V2.hero;
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    let timer: number | undefined;
+    const isMobile = window.innerWidth < 768;
+
+    const trigger = () => {
+      if (cancelled) return;
+      cleanup();
+      setLoadVideo(true);
+    };
+
+    const scheduleAfterLoad = () => {
+      timer = window.setTimeout(trigger, isMobile ? 4500 : 2500);
+    };
+
+    const events = ["scroll", "pointerdown", "touchstart", "keydown"] as const;
+    events.forEach((ev) => window.addEventListener(ev, trigger, { once: true, passive: true }));
+
+    if (document.readyState === "complete") {
+      scheduleAfterLoad();
+    } else {
+      window.addEventListener("load", scheduleAfterLoad, { once: true });
+    }
+
+    const cleanup = () => {
+      events.forEach((ev) => window.removeEventListener(ev, trigger));
+      window.removeEventListener("load", scheduleAfterLoad);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
+  }, []);
 
   useScrollMotion(rootRef, ({ gsap }) => {
     const el = rootRef.current;
@@ -65,21 +105,39 @@ export default function V2HeroSection() {
       ref={rootRef}
       className="relative flex min-h-[min(92svh,860px)] flex-col justify-center overflow-hidden bg-nexr-canvas pt-[72px] text-nexr-text"
     >
-      <video
+      <div
         data-hero-video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        width={1920}
-        height={1080}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
-        style={{ willChange: "transform" }}
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full will-change-transform"
       >
-        <source src="/videos/nexr-hero.mp4" type="video/mp4" />
-      </video>
+        <Image
+          src="/images/v2/hero-poster.webp"
+          alt=""
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover"
+        />
+        {loadVideo ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/images/v2/hero-poster.webp"
+            width={1280}
+            height={720}
+            onCanPlay={() => setVideoReady(true)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+              videoReady ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <source src="/videos/nexr-hero.mp4" type="video/mp4" />
+          </video>
+        ) : null}
+      </div>
 
       {/* Subtle blue atmospheric tint over the BW video */}
       <div

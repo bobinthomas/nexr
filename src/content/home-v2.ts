@@ -2,75 +2,77 @@ import type { Cta, DomainSlug, Item } from "./types";
 
 /**
  * Final homepage copy from Google Doc ("Final Content", tab=t.0).
+ * Keeps `people` and `requirements` ("Manufacturing at Our Core.") intact per user instruction.
  */
 export const HOME_V2 = {
   hero: {
     eyebrow: "INDIA'S DEFENCE ELECTRO-OPTICS",
-    headline: "Precision Electro-Optics. Built for India.",
-    subline: "Global technology. Indian manufacturing. Advanced defence capabilities.",
+    headline: "A New Frontier in Defence Optronics.",
+    subline: "Global Technology. Build-to-Print Manufacturing. Advanced Defence Capabilities",
     primaryCta: { label: "Explore Our Capabilities", href: "/manufacturing" } satisfies Cta,
-    secondaryCta: { label: "Explore Our Capabilities", href: "/manufacturing" } satisfies Cta,
+    secondaryCta: { label: "Explore Our Facility", href: "/infrastructure" } satisfies Cta,
   },
 
   stats: [
-    { value: 10000, suffix: "", display: "10,000", unit: " Sq. Ft.", label: "Designated Facility Area" },
-    { display: "ISO Class 7/8", label: "Cleanroom Areas" },
-    { display: "ESS", label: "Environmental Stress Screening" },
-    { display: "AIT", label: "Assembly, Integration & Testing" },
+    { value: 10000, suffix: "", display: "10,000", unit: " Sq. Ft.", label: "Dedicated manufacturing facility" },
+    { display: "ISO 7 & 8", label: "Controlled cleanroom environments" },
+    { display: "ESS", label: "Environmental Stress Screening facility" },
+    { display: "AIT", label: "Assembly, Integration & Testing infrastructure" },
   ],
 
   positioning: {
-    headline: "Bringing Global Technology to India.",
+    headline: "Technology Is Only as Strong as the Ability to Build It",
     body: [
-      "Strengthening India's defence electro-optics through manufacturing and localisation.",
+      "neXr is built around a strategic vision to strengthen India's indigenous competencies in electro-optical system engineering, custom development and precision manufacturing.",
     ],
     cta: { label: "Discover neXr", href: "/about" } satisfies Cta,
   },
 
   atmanirbhar: {
-    headline: "Bringing Global Technology to India.",
+    headline: "Battle-Tested Global Optronics Now in India",
     body: [
-      "Strengthening India's defence electro-optics through manufacturing and localisation.",
+      "neXr brings battle-tested electro-optical technologies to India, backed by experienced engineering teams and specialised manufacturing infrastructure. Progressive localisation remains central to its vision of advancing India's self-reliance in defence electro-optics.",
     ],
   },
 
   capabilities: {
-    headline: "From Technology to Precision.",
-    intro: "Specialised capabilities across optical, mechanical and electronic systems.",
+    headline: "Precision Across Every Process",
+    intro: "From approved specifications to precision-built systems, our capabilities bring every stage of electro-optics manufacturing together.",
     items: [
       {
         number: "01",
-        title: "OPTICAL ASSEMBLY",
-        body: "Precision alignment and integration.",
+        title: "Research & Development",
+        body: "Development and advancement of electro-optical technologies.",
       },
       {
         number: "02",
-        title: "MECHANICAL MANUFACTURING",
-        body: "Precision components and assemblies.",
+        title: "System Engineering",
+        body: "Custom engineering aligned with specific operational requirements.",
       },
       {
         number: "03",
-        title: "ELECTRONICS INTEGRATION",
-        body: "Electronic subsystem integration.",
+        title: "Mechanical Manufacturing",
+        body: "Precision fabrication of mechanical components and assemblies.",
       },
       {
         number: "04",
-        title: "AIT",
-        body: "Assembly, integration and testing.",
+        title: "Optical & Electronic Assembly",
+        body: "Assembly and integration of optical and electronic subsystems.",
+      },
+      {
+        number: "05",
+        title: "Assembly, Integration & Testing",
+        body: "System-level integration, environmental screening and performance validation.",
       },
     ] satisfies Item[],
-    cta: { label: "Explore Manufacturing", href: "/manufacturing" } satisfies Cta,
+    cta: { label: "Explore Our Capabilities", href: "/manufacturing" } satisfies Cta,
   },
 
   jointVision: {
-    headline: "The Strength of Two. One Vision.",
-    body: "A joint venture combining the strengths of netrX Systems and Rayonix.",
+    headline: "A Joint Vision for Strategic Self-Reliance",
+    body: "A strategic joint venture between netrX Systems and Rayonix, bringing together global technology expertise, specialised engineering and indigenous manufacturing capabilities advancing the Atmanirbhar Bharat vision in defence electro-optics.",
     parents: ["netrX Systems", "Rayonix"] as const,
-    pillars: [
-      { title: "GLOBAL TECHNOLOGY", body: "Access to international technologies." },
-      { title: "INDIAN MANUFACTURING", body: "Advancing domestic capabilities." },
-    ],
-    cta: { label: "Explore Our Company", href: "/about" } satisfies Cta,
+    cta: { label: "Discover Our Foundation", href: "/about" } satisfies Cta,
   },
 
   people: {
@@ -81,7 +83,7 @@ export const HOME_V2 = {
 
   requirements: {
     headline: "Manufacturing at Our Core.",
-    intro: "Specialised capabilities for optical, mechanical and electronic systems.",
+    intro: "Our manufacturing infrastructure is built around the demands of defence electro-optics. Precision, quality and industrial readiness underpin every engagement.",
     items: [
       {
         number: "01",
@@ -131,10 +133,10 @@ export const HOME_V2 = {
     body: "Specialised facilities for manufacturing, assembly and testing.",
     listTitle: "Our Infrastructure at a Glance",
     highlights: [
-      { label: "10,000 Sq. Ft. Designated Facility Area", highlight: 3 },
-      { label: "ISO Class 7/8 Cleanroom Areas", highlight: 4 },
-      { label: "ESS Environmental Stress Screening", highlight: 1 },
-      { label: "AIT Assembly, Integration & Testing", highlight: 1 },
+      { label: "10,000 Sq. Ft. Dedicated manufacturing facility", highlight: 3 },
+      { label: "ISO 7 & 8 Controlled cleanroom environments", highlight: 4 },
+      { label: "ESS Environmental Stress Screening facility", highlight: 1 },
+      { label: "AIT Assembly, Integration & Testing infrastructure", highlight: 1 },
     ],
     cta: { label: "Explore Our Facility", href: "/infrastructure" } satisfies Cta,
   },
@@ -153,9 +155,9 @@ export const HOME_V2 = {
   },
 
   finalCta: {
-    headline: "Shaping the Future of Electro-Optics.",
-    body: "Global technology and Indian manufacturing for India's defence future.",
-    primaryCta: { label: "Connect With neXr", href: "/partner" } satisfies Cta,
-    secondaryCta: { label: "Explore Our Facility", href: "/infrastructure" } satisfies Cta,
+    headline: "Engineered Around Your Requirements",
+    body: "From application-specific electro-optical systems to specialised components and subsystems, neXr accommodates diverse engineering, development and manufacturing requirements.",
+    primaryCta: { label: "Discuss Your Requirements", href: "/partner" } satisfies Cta,
+    secondaryCta: { label: "Visit Our Facility", href: "/infrastructure" } satisfies Cta,
   },
 } as const;

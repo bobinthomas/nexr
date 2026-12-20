@@ -19,7 +19,7 @@ const PARTNER_LOGOS: Record<string, string> = {
 };
 
 const JV_LOGOS = [
-  { name: "NEXR Optronics", src: "/images/v2/nexr-logo.png" },
+  { name: "NEXR Optronics", src: "/images/v2/nexr-logo.webp" },
   { name: "Rayonix", src: "/images/v2/logos/rayonix.webp" },
 ];
 
@@ -89,19 +89,6 @@ export function V2JointVisionSection() {
               className="type-h1"
             />
             <p className="type-body-lg mt-4 max-w-[44ch] text-nexr-text-2">{jointVision.body}</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {jointVision.pillars.map((pillar) => (
-                <div
-                  key={pillar.title}
-                  className="rounded-[12px] border border-nexr-hairline bg-nexr-slate-dark/65 p-5 backdrop-blur-sm"
-                >
-                  <p className="font-mono text-xs font-semibold tracking-[0.12em] text-nexr-accent-bright">
-                    {pillar.title}
-                  </p>
-                  <p className="type-small mt-2 text-nexr-text-2">{pillar.body}</p>
-                </div>
-              ))}
-            </div>
           </div>
           <div className="flex flex-col items-start gap-5 lg:col-span-6 lg:items-end">
             <div className="grid w-full max-w-[440px] grid-cols-2 gap-4">
@@ -662,7 +649,7 @@ export function V2Footer() {
         <div className="lg:col-span-5">
           <div className="inline-flex rounded-[8px] bg-white px-3 py-1.5">
             <Image
-              src="/images/v2/nexr-logo.png"
+              src="/images/v2/nexr-logo.webp"
               alt={SITE.name}
               width={136}
               height={42}

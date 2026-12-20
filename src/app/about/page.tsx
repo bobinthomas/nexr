@@ -5,7 +5,6 @@ import {
   V2AboutFoundation,
   V2AboutGallery,
   V2AboutHero,
-  V2AboutLeadership,
   V2AboutStorytelling,
   V2AboutVisionMission,
 } from "@/components/v2/about/V2AboutSections";
@@ -27,7 +26,6 @@ export default function AboutPage() {
         <V2AboutStorytelling />
         <V2PrinciplesGrid />
         <V2AboutGallery />
-        <V2AboutLeadership />
         <V2FinalCtaSection content={ABOUT.cta} />
       </main>
       <V2Footer />

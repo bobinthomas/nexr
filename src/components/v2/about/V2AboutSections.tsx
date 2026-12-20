@@ -68,7 +68,7 @@ export function V2AboutHero() {
 
   useScrollMotion(stripRef, ({ gsap }) => maskedReveal(stripRef.current, gsap));
 
-  const headlineLines = ["Engineering India's", "Electro-Optical", "Future."];
+  const headlineLines = ["Electro-Optics", "for the", "AI Era."];
 
   return (
     <>
@@ -392,11 +392,11 @@ export function V2AboutStorytelling() {
               <div
                 key={frame.index}
                 data-story-frame
-                className={`nexr-duotone-blue absolute inset-0 overflow-hidden ${
+                className={`absolute inset-0 overflow-hidden ${
                   idx === 0 ? "opacity-100" : "opacity-0 lg:opacity-0"
                 }`}
               >
-                <div data-story-img className="relative h-[118%] w-full -top-[9%] will-change-transform">
+                <div data-story-img className="nexr-duotone-blue relative h-[118%] w-full -top-[9%] will-change-transform">
                   <Image
                     src={frame.image}
                     alt={frame.title}

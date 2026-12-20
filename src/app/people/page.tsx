@@ -2,7 +2,7 @@ import LenisSync from "@/components/v2/LenisSync";
 import V2Header from "@/components/v2/V2Header";
 import { V2FinalCtaSection, V2Footer } from "@/components/v2/V2LowerSections";
 import V2PageHero from "@/components/v2/V2PageHero";
-import { V2AboutLeadership } from "@/components/v2/about/V2AboutSections";
+import V2PeopleShowcase from "@/components/v2/people/V2PeopleShowcase";
 import { ABOUT } from "@/content/pages/about";
 import { pageMetadata } from "@/lib/seo";
 
@@ -25,7 +25,7 @@ export default function PeoplePage() {
           lead={leadership.intro}
           gradientWords={2}
         />
-        <V2AboutLeadership />
+        <V2PeopleShowcase />
         <V2FinalCtaSection
           content={{
             headline: leadership.closing.headline,

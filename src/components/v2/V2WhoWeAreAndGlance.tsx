@@ -14,9 +14,9 @@ const MARQUEE_COLS = [
     duration: 22,
     direction: "up" as const,
     cards: [
-      { src: "/images/v2/marquee/image-12.png", alt: "Electro-optical system component", tall: true },
-      { src: "/images/v2/marquee/image-13.png", alt: "Precision optical assembly hardware", tall: false },
-      { src: "/images/v2/marquee/image-14.png", alt: "Defence optronics sensor module", tall: false },
+      { src: "/images/v2/marquee/image-12.webp", alt: "Electro-optical system component", tall: true },
+      { src: "/images/v2/marquee/image-13.webp", alt: "Precision optical assembly hardware", tall: false },
+      { src: "/images/v2/marquee/image-14.webp", alt: "Defence optronics sensor module", tall: false },
     ],
   },
   {
@@ -24,9 +24,9 @@ const MARQUEE_COLS = [
     duration: 25,
     direction: "down" as const,
     cards: [
-      { src: "/images/v2/marquee/image-15.png", alt: "Optical testing and calibration unit", tall: false },
-      { src: "/images/v2/marquee/image-16.png", alt: "Integrated electro-optical payload", tall: true },
-      { src: "/images/v2/marquee/image-17.png", alt: "Advanced defence imaging optics", tall: false },
+      { src: "/images/v2/marquee/image-15.webp", alt: "Optical testing and calibration unit", tall: false },
+      { src: "/images/v2/marquee/image-16.webp", alt: "Integrated electro-optical payload", tall: true },
+      { src: "/images/v2/marquee/image-17.webp", alt: "Advanced defence imaging optics", tall: false },
     ],
   },
 ] as const;
@@ -149,23 +149,23 @@ export default function V2WhoWeAreAndGlance() {
       {/* 02. Statistics Strip — directly below Hero */}
       <div className="border-t border-nexr-hairline bg-nexr-slate-dark pb-14 pt-14 text-nexr-text lg:pb-16 lg:pt-16">
         <div className="mx-auto max-w-page px-inset">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
             {stats.map((fig) => (
-              <div key={fig.label} data-apple-rise className="border-l border-nexr-hairline pl-5">
+              <div key={fig.label} data-apple-rise className="min-w-0 border-l border-nexr-hairline pl-5">
                 <p className="type-small text-nexr-text-2">{fig.label}</p>
-                <p className="type-h2 mt-3 flex flex-wrap items-baseline gap-x-2 font-mono text-nexr-text">
+                <p className="type-h2 mt-3 flex flex-wrap items-baseline gap-x-2 font-mono leading-[1.1] text-nexr-text">
                   {"value" in fig && typeof fig.value === "number" ? (
                     <>
-                      <span className="whitespace-nowrap">
+                      <span>
                         <AnimatedCounter target={fig.value} />
                         {fig.suffix ? <span className="text-nexr-accent-bright">{fig.suffix}</span> : null}
                       </span>
                       {"unit" in fig && fig.unit ? (
-                        <span className="type-body whitespace-nowrap text-nexr-text-2">{fig.unit.trim()}</span>
+                        <span className="type-body text-nexr-text-2">{fig.unit.trim()}</span>
                       ) : null}
                     </>
                   ) : (
-                    <span className="whitespace-nowrap">{fig.display}</span>
+                    <span>{fig.display}</span>
                   )}
                 </p>
               </div>

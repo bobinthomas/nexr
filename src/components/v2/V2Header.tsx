@@ -10,12 +10,11 @@ const SEARCH_INDEX = [
   { title: "Company", subtitle: "The Strength of Two, purpose, approach & leadership", href: "/about" },
   { title: "Infrastructure", subtitle: "10,000 sq. ft. facility, ISO Class 7/8 cleanrooms & dedicated labs", href: "/infrastructure" },
   { title: "Manufacturing", subtitle: "Optical assembly, mechanical manufacturing, electronics & AIT", href: "/manufacturing" },
-  { title: "Products", subtitle: "Electro-optics for security & surveillance across 5 domains", href: "/products" },
-  { title: "Weapon-Mounted Electro-Optics", subtitle: "Thermal and visible-spectrum sighting systems", href: "/products#weapon-mounted-eo" },
-  { title: "Night Vision", subtitle: "Low-light observation technologies", href: "/products#night-vision" },
-  { title: "Laser Systems", subtitle: "Laser ranging and precision optical subsystems", href: "/products#laser-systems" },
-  { title: "Surveillance Systems", subtitle: "Fixed, mobile and long-range imaging solutions", href: "/products#surveillance-systems" },
-  { title: "Airborne Payloads", subtitle: "EO/IR camera modules and stabilised payloads", href: "/products#airborne-payloads" },
+  { title: "Products", subtitle: "Technology for every critical mission across 4 portfolios", href: "/products" },
+  { title: "Tactical", subtitle: "Weapon-mounted optics, night vision & thermal imaging", href: "/products#tactical" },
+  { title: "Payloads", subtitle: "Airborne EO/IR payloads & stabilised camera assemblies", href: "/products#payloads" },
+  { title: "Surveillance", subtitle: "Thermal, multispectral & polarimetric observation systems", href: "/products#surveillance" },
+  { title: "Laser Systems", subtitle: "Eyesafe, open-frame & sealed laser rangefinder modules", href: "/products#laser-systems" },
   { title: "People", subtitle: "Strategic leadership, technical specialists & defence advisors", href: "/people" },
   { title: "Build-to-Print & Contract Manufacturing", subtitle: "Dedicated production & AIT against approved designs", href: "/manufacturing#working-with-nexr" },
   { title: "Environmental Validation (ESS)", subtitle: "Temperature, humidity, thermal shock, vibration, rain & salt spray", href: "/infrastructure#testing" },
@@ -94,7 +93,7 @@ export default function V2Header() {
             }`}
           >
             <Image
-              src="/images/v2/nexr-logo.png"
+              src="/images/v2/nexr-logo.webp"
               alt={SITE.name}
               width={136}
               height={42}
