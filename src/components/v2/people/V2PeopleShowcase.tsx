@@ -164,10 +164,8 @@ function SpotlightRow({ group, rowIndex }: { group: GroupData; rowIndex: number 
                         alt={leader.name}
                         fill
                         sizes="(min-width: 1024px) 100px, 22vw"
-                        className={`object-cover object-top transition-all duration-500 ease-nexr ${
-                          isActive
-                            ? "grayscale-0"
-                            : "grayscale group-hover:scale-105 group-hover:grayscale-0"
+                        className={`object-cover object-top grayscale transition-all duration-500 ease-nexr ${
+                          isActive ? "" : "group-hover:scale-105"
                         }`}
                       />
                     ) : null}
@@ -201,7 +199,7 @@ function SpotlightRow({ group, rowIndex }: { group: GroupData; rowIndex: number 
                   alt={active.name}
                   fill
                   sizes="(min-width: 1024px) 32vw, 100vw"
-                  className="object-cover object-top"
+                  className="object-cover object-top grayscale"
                   priority={rowIndex === 0}
                 />
               ) : null}
