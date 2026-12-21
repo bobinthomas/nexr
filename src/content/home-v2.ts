@@ -77,7 +77,7 @@ export const HOME_V2 = {
 
   people: {
     headline: "Real People. Real Expertise.",
-    body: "Leadership, technical specialists and defence advisors driving electro-optics innovation.",
+    body: "Guided by industry experience, technical excellence and strategic vision.",
     cta: { label: "Meet Our Leadership", href: "/people" } satisfies Cta,
   },
 

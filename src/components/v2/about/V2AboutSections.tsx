@@ -160,87 +160,92 @@ export function V2AboutFoundation() {
     });
   });
 
-  return (
-    <section ref={rootRef} id="foundation" className="bg-white py-20 text-nexr-ink lg:py-28">
-      <div className="mx-auto max-w-page px-inset">
-        <div className="overflow-hidden">
-          <div data-mask-line className="will-change-transform">
-            <GradientHeading
-              as="h2"
-              text={foundation.headline}
-              gradientWords={2}
-              className="type-h1 max-w-[20ch] tracking-[-0.03em]"
-            />
-          </div>
-        </div>
+  const foundationImages = [
+    { src: "/images/v2/foundation-netrx.webp", alt: "netrX Systems electro-optical system" },
+    { src: "/images/v2/foundation-rayonix.webp", alt: "Rayonix defence tactical optics" },
+  ];
 
-        <div className="mt-14 border border-nexr-studio-border lg:mt-16">
-          <div className="grid lg:grid-cols-[1fr_auto_1fr]">
-            {foundation.parents.map((parent, i) => (
-              <ParentPanel key={parent.name} index={i} {...parent} showJoin={i === 0} />
-            ))}
+  return (
+    <section ref={rootRef} id="foundation" className="bg-white py-0 text-nexr-ink">
+      <div className="mx-auto max-w-page px-inset">
+        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Heading (2 lines) + thin animated reticle line + dark closing statement */}
+          <div className="flex flex-col justify-start py-16 lg:col-span-5 lg:py-24">
+            <div className="overflow-hidden">
+              <div data-mask-line className="will-change-transform">
+                <GradientHeading
+                  as="h2"
+                  text={foundation.headline}
+                  gradientWords={2}
+                  className="text-[clamp(34px,3.2vw,48px)] font-semibold leading-[1.08] tracking-[-0.03em]"
+                />
+              </div>
+            </div>
+
+            <div aria-hidden="true" className="my-6 flex items-center gap-3">
+              <span data-join-beam className="h-px flex-1 origin-left bg-nexr-accent-bright" />
+              <span data-v2-reticle className="inline-flex h-6 w-6 shrink-0 items-center justify-center text-nexr-accent-bright will-change-transform">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" className="h-5 w-5">
+                  <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+                  <circle cx="12" cy="12" r="4.5" />
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+                  <path d="M12 5v2M12 17v2M5 12h2M17 12h2" />
+                </svg>
+              </span>
+              <span data-join-beam className="h-px flex-1 origin-right bg-nexr-accent-bright" />
+            </div>
+
+            <div className="overflow-hidden">
+              <p data-mask-line className="type-body-lg max-w-[38ch] font-medium text-nexr-ink will-change-transform">
+                {foundation.closing}
+              </p>
+            </div>
           </div>
-          <div className="overflow-hidden border-t border-nexr-studio-border bg-nexr-studio-light p-6 lg:px-12 lg:py-10">
-            <p data-mask-line className="type-h3 text-center text-nexr-ink will-change-transform">
-              {foundation.closing}
-            </p>
+
+          {/* Right: Flush 2x2 checkerboard (no gap, no radius, no duotone, natural color) */}
+          <div className="grid gap-0 lg:col-span-7">
+            {foundation.parents.map((parent, i) => {
+              const img = foundationImages[i];
+              const isSecond = i === 1;
+              return (
+                <article
+                  key={parent.name}
+                  data-parent
+                  className="grid items-center gap-0 sm:grid-cols-2"
+                >
+                  <div
+                    className={`nexr-duotone-blue relative aspect-[4/5] w-full overflow-hidden bg-nexr-studio-light ${
+                      isSecond ? "sm:order-2" : ""
+                    }`}
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(min-width: 1024px) 28vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className={`px-6 py-8 lg:px-10 ${isSecond ? "sm:order-1" : ""}`}>
+                    <div className="overflow-hidden">
+                      <h3 data-mask-line className="type-h3 font-semibold tracking-[-0.02em] text-nexr-ink will-change-transform">
+                        {parent.name}
+                      </h3>
+                    </div>
+                    <p className="type-eyebrow mt-2 text-nexr-ink-muted">{parent.focus}</p>
+                    <div className="mt-4 overflow-hidden">
+                      <p data-mask-line className="type-small max-w-[34ch] text-nexr-ink-2 will-change-transform">
+                        {parent.body}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function ParentPanel({
-  name,
-  focus,
-  body,
-  index,
-  showJoin,
-}: {
-  name: string;
-  focus: string;
-  body: string;
-  index: number;
-  showJoin: boolean;
-}) {
-  return (
-    <>
-      <article data-parent className="flex flex-col p-6 lg:p-10">
-        <span className="font-mono text-xs tracking-[0.14em] text-nexr-accent-ink">0{index + 1}</span>
-        <div className="mt-4 overflow-hidden">
-          <h3 data-mask-line className="type-h2 tracking-[-0.03em] text-nexr-ink will-change-transform">
-            {name}
-          </h3>
-        </div>
-        <p className="type-eyebrow mt-3 text-nexr-ink-muted">{focus}</p>
-        <div className="mt-6 overflow-hidden">
-          <p data-mask-line className="type-body-lg max-w-[44ch] text-nexr-ink-2 will-change-transform">
-            {body}
-          </p>
-        </div>
-      </article>
-      {showJoin ? (
-        <div aria-hidden="true" className="flex items-center gap-3 px-6 lg:flex-col lg:px-0 lg:py-10">
-          <span
-            data-join-beam
-            className="h-[2px] flex-1 origin-left bg-nexr-accent-bright lg:h-auto lg:w-[2px] lg:origin-top"
-          />
-          <span data-v2-reticle className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-nexr-accent-bright will-change-transform">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" className="h-6 w-6">
-              <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
-              <circle cx="12" cy="12" r="4.5" />
-              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
-              <path d="M12 5v2M12 17v2M5 12h2M17 12h2" />
-            </svg>
-          </span>
-          <span
-            data-join-beam
-            className="h-[2px] flex-1 origin-right bg-nexr-accent-bright lg:h-auto lg:w-[2px] lg:origin-bottom"
-          />
-        </div>
-      ) : null}
-    </>
   );
 }
 
@@ -258,23 +263,28 @@ export function V2AboutVisionMission() {
       className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-28"
     >
       <div className="mx-auto max-w-page divide-y divide-nexr-studio-border px-inset">
-        {[vision, mission].map((item, i) => (
-          <div
-            key={item.title}
-            className={`grid items-baseline gap-6 lg:grid-cols-12 ${i === 0 ? "pb-14" : "pt-14"}`}
-          >
-            <div className={`overflow-hidden lg:col-span-5 ${i === 1 ? "lg:order-2 lg:text-right" : ""}`}>
-              <div data-mask-line className="will-change-transform">
-                <GradientHeading as="h2" text={item.title} gradientWords={2} className="type-h1 tracking-[-0.03em]" />
+        {[vision, mission].map((item, i) => {
+          const isPurpose = i === 1;
+          return (
+            <div key={item.title} className={isPurpose ? "pt-14" : "pb-14"}>
+              <div className={`flex items-baseline gap-4 ${isPurpose ? "flex-row-reverse" : ""}`}>
+                <div className="shrink-0 overflow-hidden">
+                  <div data-mask-line className="will-change-transform">
+                    <GradientHeading as="h2" text={item.title} gradientWords={2} className="type-h1 tracking-[-0.03em]" />
+                  </div>
+                </div>
+                <span aria-hidden="true" className="h-px flex-1 bg-nexr-accent-bright/45" />
+              </div>
+              <div className="mt-6 grid lg:grid-cols-12">
+                <div className={`overflow-hidden lg:col-span-6 ${isPurpose ? "lg:col-start-1" : "lg:col-start-6"}`}>
+                  <p data-mask-line className="type-body-lg max-w-[44ch] text-nexr-ink-2 will-change-transform">
+                    {item.body}
+                  </p>
+                </div>
               </div>
             </div>
-            <div className={`overflow-hidden lg:col-span-7 ${i === 1 ? "lg:order-1" : ""}`}>
-              <p data-mask-line className="type-h3 max-w-[44ch] text-nexr-ink-2 will-change-transform">
-                {item.body}
-              </p>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

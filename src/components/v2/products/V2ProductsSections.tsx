@@ -17,9 +17,8 @@ export function V2ProductsHero() {
           <a
             key={item.slug}
             href={`#${item.slug}`}
-            className="type-small inline-flex items-center gap-2 rounded-full border border-nexr-hairline bg-nexr-bg-2/70 px-4 py-2 font-mono text-nexr-text-2 transition-colors hover:border-nexr-accent-bright/60 hover:text-nexr-text"
+            className="type-small inline-flex items-center rounded-full border border-nexr-studio-border bg-white px-4 py-2 font-medium text-nexr-ink-2 transition-colors hover:border-nexr-accent-bright/60 hover:text-nexr-ink"
           >
-            <span className="text-nexr-accent-bright">{item.number}</span>
             <span>{item.title}</span>
           </a>
         ))}
@@ -28,83 +27,23 @@ export function V2ProductsHero() {
   );
 }
 
+const HEADER_IMAGES: Record<string, string> = {
+  tactical: "/images/v2/products/header-tactical.webp",
+  payloads: "/images/v2/products/header-payloads.webp",
+  surveillance: "/images/v2/products/header-surveillance.webp",
+  "laser-systems": "/images/v2/products/header-laser-systems.webp",
+};
+
 type ActiveModal = {
   category: string;
   family: ProductFamily;
   index: number;
 };
 
-function FamilyButton({
-  category,
-  family,
-  onOpen,
-  comingSoonLabel,
-}: {
-  category: string;
-  family: ProductFamily;
-  onOpen: (category: string, family: ProductFamily) => void;
-  comingSoonLabel: string;
-}) {
-  const hasImages = family.images.length > 0;
-  const thumb = hasImages ? family.images[0] : null;
-
-  if (!hasImages) {
-    return (
-      <div
-        data-family-item
-        className="flex items-center justify-between gap-3 rounded-[12px] border border-nexr-hairline/70 bg-nexr-bg-2/40 px-4 py-3 text-nexr-text-2 will-change-transform"
-      >
-        <div className="flex items-center gap-3">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-nexr-hairline" />
-          <span className="type-small">{family.name}</span>
-        </div>
-        <span className="shrink-0 rounded-full border border-nexr-hairline px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-nexr-muted">
-          {comingSoonLabel}
-        </span>
-      </div>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      data-family-item
-      onClick={() => onOpen(category, family)}
-      className="group/fam flex w-full items-center justify-between gap-3 rounded-[12px] border border-nexr-hairline bg-nexr-bg-2/70 p-2.5 pr-4 text-left transition-colors duration-300 ease-nexr will-change-transform hover:border-nexr-accent-bright/70 hover:bg-nexr-bg-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nexr-accent-bright"
-    >
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[8px] border border-nexr-hairline bg-white">
-          <Image
-            src={thumb!.src}
-            alt={thumb!.alt}
-            fill
-            sizes="48px"
-            className="object-cover transition-transform duration-500 ease-nexr group-hover/fam:scale-110"
-          />
-        </div>
-        <div className="min-w-0">
-          <span className="type-small block font-medium text-nexr-text transition-colors group-hover/fam:text-nexr-accent-bright">
-            {family.name}
-          </span>
-          {family.images.length > 1 ? (
-            <span className="font-mono text-[11px] text-nexr-muted">
-              {family.images.length} images
-            </span>
-          ) : null}
-        </div>
-      </div>
-      <span
-        aria-hidden="true"
-        className="shrink-0 font-mono text-xs text-nexr-accent-bright transition-transform duration-300 group-hover/fam:translate-x-0.5 group-hover/fam:-translate-y-0.5"
-      >
-        ↗
-      </span>
-    </button>
-  );
-}
-
 export function V2ProductPortfolio() {
   const rootRef = useRef<HTMLElement>(null);
+  const [openIdx, setOpenIdx] = useState(0);
+  const [hoveredFamilyIdx, setHoveredFamilyIdx] = useState(0);
   const [modal, setModal] = useState<ActiveModal | null>(null);
   const [isClosing, setIsClosing] = useState(false);
   const closeTimerRef = useRef<number | null>(null);
@@ -129,7 +68,6 @@ export function V2ProductPortfolio() {
     const el = rootRef.current;
     if (!el) return;
 
-    // Heading masked reveal (enter + exit)
     el.querySelectorAll<HTMLElement>("[data-section-mask]").forEach((node) => {
       gsap.fromTo(
         node,
@@ -149,90 +87,40 @@ export function V2ProductPortfolio() {
       );
     });
 
-    // Each bento card: bidirectional entrance & exit + staggered inside-card choreography
-    el.querySelectorAll<HTMLElement>("[data-bento-card]").forEach((card) => {
-      const cover = card.querySelector<HTMLElement>("[data-card-cover]");
-      const mask = card.querySelector<HTMLElement>("[data-card-mask]");
-      const copy = card.querySelector<HTMLElement>("[data-card-copy]");
-      const divider = card.querySelector<HTMLElement>("[data-card-divider]");
-      const families = card.querySelectorAll<HTMLElement>("[data-family-item]");
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: card,
-          start: "top 92%",
-          end: "bottom top",
-          toggleActions: "play reverse play reverse",
-          invalidateOnRefresh: true,
-        },
-      });
-
-      tl.fromTo(
-        card,
-        { y: 44, scale: 0.97, opacity: 0.15 },
-        { y: 0, scale: 1, opacity: 1, duration: 0.72, ease: "power3.out" },
-        0
-      );
-
-      if (cover) {
-        tl.fromTo(
-          cover,
-          { scale: 1.1 },
-          { scale: 1, duration: 0.9, ease: "power3.out" },
-          0.04
-        );
-      }
-
-      if (mask) {
-        tl.fromTo(
-          mask,
-          { yPercent: 108 },
-          { yPercent: 0, duration: 0.65, ease: "power3.out" },
-          0.1
-        );
-      }
-
-      if (copy) {
-        tl.fromTo(
-          copy,
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
-          0.18
-        );
-      }
-
-      if (divider) {
-        tl.fromTo(
-          divider,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.65, ease: "power3.out" },
-          0.18
-        );
-      }
-
-      if (families.length > 0) {
-        tl.fromTo(
-          families,
-          { x: -16, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.48, stagger: 0.055, ease: "power3.out" },
-          0.22
-        );
-      }
-    });
-
-    // Subtle scrubbed image parallax inside every cover wrapper
-    el.querySelectorAll<HTMLElement>("[data-product-parallax]").forEach((img) => {
+    el.querySelectorAll<HTMLElement>("[data-bento-card]").forEach((card, idx) => {
       gsap.fromTo(
-        img,
-        { yPercent: -6 },
+        card,
+        { y: 28, opacity: 0.2 },
         {
-          yPercent: 6,
-          ease: "none",
-          scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: 1 },
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          delay: (idx % 4) * 0.05,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 92%",
+            once: true,
+          },
         }
       );
     });
   });
+
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (!hash) return;
+      const idx = portfolio.items.findIndex((item) => item.slug === hash);
+      if (idx !== -1) {
+        setOpenIdx(idx);
+        setHoveredFamilyIdx(0);
+      }
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [portfolio.items]);
 
   useEffect(() => {
     if (!modal) return;
@@ -287,148 +175,186 @@ export function V2ProductPortfolio() {
           </p>
         </div>
 
-        {/* Bento grid: 01 Tactical (full width top), 02 Payloads + 03 Surveillance (middle), 04 Laser Systems (full width bottom) */}
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+        {/* Vertical Accordion of Categories (one always open) + Horizontal Hover Accordion inside */}
+        <div className="mt-10 flex flex-col gap-3">
           {portfolio.items.map((item, idx) => {
-            const isFullWidth = idx === 0 || idx === 3;
-
-            if (isFullWidth) {
-              return (
-                <article
-                  key={item.slug}
-                  id={item.slug}
-                  data-bento-card
-                  className="grid scroll-mt-28 overflow-hidden rounded-[20px] border border-nexr-studio-border bg-nexr-slate-dark text-nexr-text will-change-transform lg:col-span-12 lg:grid-cols-12"
-                >
-                  <div className="relative min-h-[280px] overflow-hidden lg:col-span-5 lg:min-h-[420px]">
-                    <div
-                      data-product-parallax
-                      className="nexr-duotone-blue relative -top-[7%] h-[114%] w-full will-change-transform"
-                    >
-                      <div data-card-cover className="relative h-full w-full will-change-transform">
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          sizes="(min-width: 1024px) 42vw, 100vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    </div>
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-nexr-slate-dark/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-nexr-slate-dark/50" />
-                    <span className="absolute left-6 top-6 rounded-full border border-nexr-accent-ice/30 bg-nexr-slate-dark/75 px-3 py-1 font-mono text-xs font-semibold tracking-widest text-nexr-accent-ice backdrop-blur-sm">
-                      {item.number}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col justify-between p-7 lg:col-span-7 lg:p-10">
-                    <div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs font-semibold tracking-widest text-nexr-accent-bright">
-                          {item.number}
-                        </span>
-                        <span
-                          data-card-divider
-                          className="h-px flex-1 origin-left bg-nexr-hairline will-change-transform"
-                        />
-                        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-nexr-text-2">
-                          {item.families.length} Families
-                        </span>
-                      </div>
-                      <div className="mt-4 overflow-hidden">
-                        <h3 data-card-mask className="type-h1 tracking-[-0.03em] text-nexr-text will-change-transform">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p data-card-copy className="type-body-lg mt-3 max-w-[54ch] text-nexr-text-2 will-change-transform">
-                        {item.body}
-                      </p>
-                    </div>
-
-                    <div className="mt-8 border-t border-nexr-hairline pt-6">
-                      <p className="font-mono text-xs uppercase tracking-[0.14em] text-nexr-accent-bright">
-                        {portfolio.familiesLabel}
-                      </p>
-                      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                        {item.families.map((family) => (
-                          <FamilyButton
-                            key={family.name}
-                            category={item.title}
-                            family={family}
-                            onOpen={openFamily}
-                            comingSoonLabel={portfolio.comingSoonLabel}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            }
+            const isOpen = openIdx === idx;
+            const headerImg = HEADER_IMAGES[item.slug] ?? item.image;
+            const activeFamilyIdx = Math.min(hoveredFamilyIdx, item.families.length - 1);
 
             return (
-              <article
+              <div
                 key={item.slug}
                 id={item.slug}
                 data-bento-card
-                className="flex scroll-mt-28 flex-col overflow-hidden rounded-[20px] border border-nexr-studio-border bg-nexr-slate-dark text-nexr-text will-change-transform lg:col-span-6"
+                className="scroll-mt-28 overflow-hidden rounded-[14px] border border-nexr-studio-border bg-white will-change-transform"
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                {/* Accordion Header Bar with category image */}
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => {
+                    if (openIdx !== idx) {
+                      setOpenIdx(idx);
+                      setHoveredFamilyIdx(0);
+                    }
+                  }}
+                  className={`group relative flex w-full items-center justify-between overflow-hidden px-6 text-left transition-all lg:px-8 ${
+                    isOpen ? "min-h-[112px] py-5 lg:min-h-[124px]" : "h-[84px] lg:h-[96px]"
+                  }`}
+                >
+                  <div aria-hidden="true" className="nexr-duotone-blue pointer-events-none absolute inset-0">
+                    <Image
+                      src={headerImg}
+                      alt=""
+                      fill
+                      sizes="100vw"
+                      className="object-cover object-center transition-transform duration-700 ease-nexr group-hover:scale-105"
+                    />
+                  </div>
                   <div
-                    data-product-parallax
-                    className="nexr-duotone-blue relative -top-[7%] h-[114%] w-full will-change-transform"
-                  >
-                    <div data-card-cover className="relative h-full w-full will-change-transform">
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        sizes="(min-width: 1024px) 46vw, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-nexr-slate-dark/80 via-transparent to-transparent" />
-                  <div className="absolute inset-x-6 top-6 flex items-center justify-between gap-3">
-                    <span className="rounded-full border border-nexr-accent-ice/30 bg-nexr-slate-dark/75 px-3 py-1 font-mono text-xs font-semibold tracking-widest text-nexr-accent-ice backdrop-blur-sm">
-                      {item.number}
-                    </span>
-                    <span className="rounded-full border border-nexr-accent-ice/30 bg-nexr-slate-dark/75 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-nexr-text-2 backdrop-blur-sm">
-                      {item.families.length} Families
-                    </span>
-                  </div>
-                </div>
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-r from-nexr-canvas/90 via-nexr-canvas/55 to-nexr-canvas/25"
+                  />
 
-                <div className="flex flex-1 flex-col justify-between p-7 lg:p-8">
-                  <div>
-                    <div className="overflow-hidden">
-                      <h3 data-card-mask className="type-h2 tracking-[-0.03em] text-nexr-text will-change-transform">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p data-card-copy className="type-body mt-2.5 text-nexr-text-2 will-change-transform">
-                      {item.body}
-                    </p>
+                  <div className="relative z-10 pr-4">
+                    <h3 className="type-h2 tracking-[-0.02em] text-white">{item.title}</h3>
+                    {isOpen ? (
+                      <p className="type-small mt-1.5 max-w-[60ch] text-nexr-text-2">{item.body}</p>
+                    ) : null}
                   </div>
 
-                  <div className="mt-7 border-t border-nexr-hairline pt-5">
-                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-nexr-accent-bright">
-                      {portfolio.familiesLabel}
-                    </p>
-                    <div className="mt-3.5 grid gap-2.5">
-                      {item.families.map((family) => (
-                        <FamilyButton
-                          key={family.name}
-                          category={item.title}
-                          family={family}
-                          onOpen={openFamily}
-                          comingSoonLabel={portfolio.comingSoonLabel}
-                        />
-                      ))}
+                  <div className="relative z-10 flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-nexr-slate-dark/60 font-mono text-sm text-white backdrop-blur-sm"
+                    >
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </div>
+                </button>
+
+                {/* Expanded Panel: Horizontal Hover Accordion of Product Families */}
+                {isOpen ? (
+                  <div className="border-t border-nexr-studio-border bg-white">
+                    <div className="flex flex-col divide-y divide-nexr-studio-border lg:h-[460px] lg:flex-row lg:divide-x lg:divide-y-0">
+                      {item.families.map((family, fIdx) => {
+                        const isExpanded = fIdx === activeFamilyIdx;
+                        const hasImages = family.images.length > 0;
+                        const cover = hasImages ? family.images[0] : null;
+                        const num = String(fIdx + 1).padStart(2, "0");
+
+                        return (
+                          <div
+                            key={family.name}
+                            onMouseEnter={() => setHoveredFamilyIdx(fIdx)}
+                            onClick={() => {
+                              setHoveredFamilyIdx(fIdx);
+                              if (hasImages && isExpanded) {
+                                openFamily(item.title, family);
+                              }
+                            }}
+                            className={`relative flex cursor-pointer flex-col justify-between overflow-hidden transition-[flex-grow] duration-500 ease-nexr ${
+                              isExpanded
+                                ? "min-h-[280px] bg-nexr-slate-dark p-6 text-nexr-text lg:min-h-0 lg:flex-[2.4] lg:p-8"
+                                : "bg-white p-5 text-nexr-ink hover:bg-nexr-studio-light lg:flex-1 lg:p-6"
+                            }`}
+                          >
+                            {/* Full-bleed duotone background image when expanded */}
+                            {isExpanded && cover ? (
+                              <>
+                                <div aria-hidden="true" className="nexr-duotone-blue pointer-events-none absolute inset-0 z-0">
+                                  <Image
+                                    src={cover.src}
+                                    alt=""
+                                    fill
+                                    sizes="(min-width: 1024px) 40vw, 100vw"
+                                    className="object-cover object-center"
+                                  />
+                                </div>
+                                <div
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-nexr-canvas/90 via-nexr-canvas/35 to-nexr-canvas/30"
+                                />
+                              </>
+                            ) : null}
+
+                            {/* Top index indicator */}
+                            <div className="relative z-10 flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2.5">
+                                <span
+                                  aria-hidden="true"
+                                  className={`h-[2px] w-4 transition-colors ${
+                                    isExpanded ? "bg-nexr-accent-bright" : "bg-nexr-accent-ink/40"
+                                  }`}
+                                />
+                                <span
+                                  className={`font-mono text-xs font-semibold ${
+                                    isExpanded ? "text-nexr-text" : "text-nexr-ink-2"
+                                  }`}
+                                >
+                                  {num}
+                                </span>
+                              </div>
+
+                              {isExpanded && hasImages ? (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    openFamily(item.title, family);
+                                  }}
+                                  className="rounded-full border border-nexr-hairline bg-nexr-slate-dark/80 px-3 py-1 font-mono text-[11px] text-nexr-accent-bright backdrop-blur-sm transition-colors hover:border-nexr-accent-bright hover:bg-nexr-accent-bright hover:text-nexr-ink"
+                                >
+                                  Expand ↗
+                                </button>
+                              ) : null}
+                            </div>
+
+                            {/* Compact card center visual (only when NOT expanded) */}
+                            {!isExpanded ? (
+                              <div className="relative my-4 flex min-h-[140px] flex-1 items-center justify-center overflow-hidden lg:min-h-0">
+                                {cover ? (
+                                  <div className="relative h-full min-h-[140px] w-full">
+                                    <Image
+                                      src={cover.src}
+                                      alt={cover.alt}
+                                      fill
+                                      sizes="(min-width: 1024px) 16vw, 80vw"
+                                      className="object-contain opacity-85 transition-transform duration-500 ease-nexr group-hover:scale-105"
+                                    />
+                                  </div>
+                                ) : (
+                                  <span className="rounded-full border border-current/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">
+                                    {portfolio.comingSoonLabel}
+                                  </span>
+                                )}
+                              </div>
+                            ) : !cover ? (
+                              <div className="relative z-10 flex flex-1 items-center justify-center">
+                                <span className="rounded-full border border-white/25 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-nexr-text-2">
+                                  {portfolio.comingSoonLabel}
+                                </span>
+                              </div>
+                            ) : null}
+
+                            {/* Bottom title only (no duplicate description) */}
+                            <div className="relative z-10">
+                              <h4
+                                className={`font-semibold tracking-[-0.02em] ${
+                                  isExpanded ? "type-h3 text-white" : "type-body text-nexr-ink"
+                                }`}
+                              >
+                                {family.name}
+                              </h4>
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
-                </div>
-              </article>
+                ) : null}
+              </div>
             );
           })}
         </div>
