@@ -83,7 +83,7 @@ export function V2AboutHero() {
         </div>
         <div className="relative z-10 mx-auto w-full max-w-page px-inset">
           <div className="max-w-[46rem]">
-            <h1 className="type-h1 tracking-[-0.03em] text-nexr-ink">
+            <h1 className="type-h1 tracking-[0.02em] text-nexr-ink">
               <span className="block overflow-hidden pb-1">
                 <span data-hero-line className="block will-change-transform">
                   Electro-Optics for the{" "}

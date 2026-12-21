@@ -159,7 +159,7 @@ export default function V2HeroSection() {
                 as="h1"
                 text={h.headline}
                 tone="dark"
-                className="max-w-[18ch] text-[clamp(38px,4.8vw,64px)] font-semibold leading-[1.02] tracking-[-0.03em]"
+                className="max-w-[18ch] text-[clamp(38px,4.8vw,64px)] font-semibold leading-[1.02] tracking-[0.02em]"
               />
             </div>
           </div>

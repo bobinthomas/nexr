@@ -141,14 +141,14 @@ export function V2HomePeopleSection() {
   });
 
   return (
-    <section ref={peopleRef} className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-24">
+    <section ref={peopleRef} className="border-t border-nexr-hairline bg-nexr-slate-dark py-20 text-nexr-text lg:py-24">
       <div
         data-people-inner
         className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-8 px-inset"
       >
         <div>
-          <GradientHeading as="h2" text={people.headline} gradientWords={2} className="type-h1" />
-          <p className="type-body-lg mt-4 max-w-[46ch] text-nexr-ink-2">{people.body}</p>
+          <GradientHeading as="h2" text={people.headline} tone="dark" gradientWords={2} className="type-h1" />
+          <p className="type-body-lg mt-4 max-w-[46ch] text-nexr-text-2">{people.body}</p>
         </div>
         <Link
           href={people.cta.href}

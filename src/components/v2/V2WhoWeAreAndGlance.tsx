@@ -61,6 +61,16 @@ export default function V2WhoWeAreAndGlance() {
       );
     }
 
+    const reticle = rootRef.current?.querySelector<HTMLElement>("[data-v2-reticle]");
+    if (reticle) {
+      gsap.to(reticle, {
+        rotate: 360,
+        duration: 14,
+        repeat: -1,
+        ease: "none",
+      });
+    }
+
     // Apple-style section reveals
     rootRef.current?.querySelectorAll<HTMLElement>("[data-apple-rise]").forEach((el) => {
       gsap.fromTo(
@@ -178,12 +188,12 @@ export default function V2WhoWeAreAndGlance() {
       <div
         data-expand-wrap
         data-pin-wrap
-        style={{ "--pin-length": "240svh" } as React.CSSProperties}
-        className="relative h-[220svh] bg-white text-nexr-text"
+        style={{ "--pin-length": "180svh" } as React.CSSProperties}
+        className="relative h-[180svh] bg-white text-nexr-text"
       >
         <div
           data-pin-stage
-          className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-white"
+          className="sticky top-0 flex h-[75svh] w-full items-center justify-center overflow-hidden bg-white"
         >
           {/* Expanding Edge-to-Edge Image Frame anchored at bottom */}
           <div
@@ -260,9 +270,16 @@ export default function V2WhoWeAreAndGlance() {
                 </p>
               ))}
             </div>
-            <div aria-hidden="true" className="mt-8 flex items-center gap-2">
+            <div aria-hidden="true" className="mt-8 flex items-center gap-3">
               <span data-v2-beam-l className="h-[2px] flex-1 origin-left bg-nexr-accent-bright" />
-              <span className="h-2.5 w-2.5 rounded-full bg-nexr-accent-bright" />
+              <span data-v2-reticle className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-nexr-accent-bright will-change-transform">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" className="h-6 w-6">
+                  <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+                  <circle cx="12" cy="12" r="4.5" />
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+                  <path d="M12 5v2M12 17v2M5 12h2M17 12h2" />
+                </svg>
+              </span>
               <span data-v2-beam-r className="h-[2px] flex-1 origin-right bg-nexr-accent-bright" />
             </div>
           </div>
