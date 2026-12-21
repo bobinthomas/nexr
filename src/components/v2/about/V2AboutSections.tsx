@@ -128,6 +128,23 @@ export function V2AboutFoundation() {
 
   useScrollMotion(rootRef, ({ gsap, desktop }) => {
     maskedReveal(rootRef.current, gsap);
+    const reticle = rootRef.current?.querySelector<HTMLElement>("[data-v2-reticle]");
+    if (reticle) {
+      gsap.to(reticle, {
+        scale: 1.18,
+        duration: 1.6,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+      gsap.to(reticle, {
+        rotate: "+=90",
+        duration: 0.45,
+        repeat: -1,
+        repeatDelay: 1.5,
+        ease: "power3.out",
+      });
+    }
     const beams = rootRef.current?.querySelectorAll<HTMLElement>("[data-join-beam]");
     beams?.forEach((beam) => {
       gsap.fromTo(
@@ -204,12 +221,19 @@ function ParentPanel({
         </div>
       </article>
       {showJoin ? (
-        <div aria-hidden="true" className="flex items-center gap-2 px-6 lg:flex-col lg:px-0 lg:py-10">
+        <div aria-hidden="true" className="flex items-center gap-3 px-6 lg:flex-col lg:px-0 lg:py-10">
           <span
             data-join-beam
             className="h-[2px] flex-1 origin-left bg-nexr-accent-bright lg:h-auto lg:w-[2px] lg:origin-top"
           />
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-nexr-accent-bright" />
+          <span data-v2-reticle className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-nexr-accent-bright will-change-transform">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" className="h-6 w-6">
+              <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+              <circle cx="12" cy="12" r="4.5" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+              <path d="M12 5v2M12 17v2M5 12h2M17 12h2" />
+            </svg>
+          </span>
           <span
             data-join-beam
             className="h-[2px] flex-1 origin-right bg-nexr-accent-bright lg:h-auto lg:w-[2px] lg:origin-bottom"
@@ -239,12 +263,12 @@ export function V2AboutVisionMission() {
             key={item.title}
             className={`grid items-baseline gap-6 lg:grid-cols-12 ${i === 0 ? "pb-14" : "pt-14"}`}
           >
-            <div className="overflow-hidden lg:col-span-5">
+            <div className={`overflow-hidden lg:col-span-5 ${i === 1 ? "lg:order-2 lg:text-right" : ""}`}>
               <div data-mask-line className="will-change-transform">
                 <GradientHeading as="h2" text={item.title} gradientWords={2} className="type-h1 tracking-[-0.03em]" />
               </div>
             </div>
-            <div className="overflow-hidden lg:col-span-7">
+            <div className={`overflow-hidden lg:col-span-7 ${i === 1 ? "lg:order-1" : ""}`}>
               <p data-mask-line className="type-h3 max-w-[44ch] text-nexr-ink-2 will-change-transform">
                 {item.body}
               </p>
@@ -493,6 +517,23 @@ export function V2AboutLeadership() {
 
   useScrollMotion(rootRef, ({ gsap, desktop }) => {
     maskedReveal(rootRef.current, gsap);
+    const reticle = rootRef.current?.querySelector<HTMLElement>("[data-v2-reticle]");
+    if (reticle) {
+      gsap.to(reticle, {
+        scale: 1.18,
+        duration: 1.6,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+      gsap.to(reticle, {
+        rotate: "+=90",
+        duration: 0.45,
+        repeat: -1,
+        repeatDelay: 1.5,
+        ease: "power3.out",
+      });
+    }
     rootRef.current?.querySelectorAll<HTMLElement>("[data-leader-group]").forEach((group) => {
       const cards = group.querySelectorAll<HTMLElement>("[data-leader-card]");
       gsap.fromTo(

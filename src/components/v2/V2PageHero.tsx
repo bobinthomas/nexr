@@ -106,7 +106,15 @@ export default function V2PageHero({ headline, lead, gradientWords = 2, children
           <h1 className="type-h1 tracking-[0.02em] text-nexr-ink">
             <span className="block overflow-hidden pb-1">
               <span data-hero-line className="block will-change-transform">
-                {firstPart}{" "}
+                {firstPart.includes("Purpose-Built") ? (
+                  <>
+                    {firstPart.split("Purpose-Built")[0]}
+                    <span className="whitespace-nowrap">Purpose-Built</span>
+                    {firstPart.split("Purpose-Built")[1]}
+                  </>
+                ) : (
+                  firstPart
+                )}{" "}
                 {accentPart ? <span className="text-nexr-accent-ink">{accentPart}</span> : null}
               </span>
             </span>

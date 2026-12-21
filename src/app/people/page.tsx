@@ -21,7 +21,7 @@ export default function PeoplePage() {
       <main id="main">
         <V2PageHero
           eyebrow={leadership.eyebrow}
-          headline="Leadership With an Industry Perspective"
+          headline="Driving the Vision Forward"
           lead={leadership.intro}
           gradientWords={2}
         />

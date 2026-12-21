@@ -64,10 +64,18 @@ export default function V2WhoWeAreAndGlance() {
     const reticle = rootRef.current?.querySelector<HTMLElement>("[data-v2-reticle]");
     if (reticle) {
       gsap.to(reticle, {
-        rotate: 360,
-        duration: 14,
+        scale: 1.18,
+        duration: 1.6,
         repeat: -1,
-        ease: "none",
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+      gsap.to(reticle, {
+        rotate: "+=90",
+        duration: 0.45,
+        repeat: -1,
+        repeatDelay: 1.5,
+        ease: "power3.out",
       });
     }
 
@@ -188,8 +196,8 @@ export default function V2WhoWeAreAndGlance() {
       <div
         data-expand-wrap
         data-pin-wrap
-        style={{ "--pin-length": "180svh" } as React.CSSProperties}
-        className="relative h-[180svh] bg-white text-nexr-text"
+        style={{ "--pin-length": "150svh" } as React.CSSProperties}
+        className="relative h-[150svh] bg-white text-nexr-text"
       >
         <div
           data-pin-stage
