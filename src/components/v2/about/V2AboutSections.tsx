@@ -262,7 +262,7 @@ export function V2AboutVisionMission() {
       id="vision-mission"
       className="border-t border-nexr-studio-border bg-nexr-studio-light py-20 text-nexr-ink lg:py-28"
     >
-      <div className="mx-auto max-w-page divide-y divide-nexr-studio-border px-inset">
+      <div className="mx-auto max-w-page px-inset">
         {[vision, mission].map((item, i) => {
           const isPurpose = i === 1;
           return (

@@ -88,7 +88,7 @@ export function V2FacilityGlance() {
               <div className="overflow-hidden">
                 <p
                   data-stat-metric
-                  className="font-mono text-[26px] font-semibold leading-[1.1] tracking-[-0.02em] text-nexr-accent-bright will-change-transform lg:text-[30px]"
+                  className="whitespace-nowrap font-mono text-[clamp(22px,1.8vw,28px)] font-semibold leading-[1.1] tracking-[-0.02em] text-nexr-accent-bright will-change-transform"
                 >
                   {item.metric}
                 </p>
@@ -409,26 +409,26 @@ export function V2FacilityGallery() {
       id="gallery"
       className="relative h-[200svh] bg-white text-nexr-ink lg:h-[220svh]"
     >
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-12 pt-[96px] lg:pb-16 lg:pt-[112px]">
         <div className="mx-auto w-full max-w-page px-inset">
           <div data-apple-rise className="max-w-[44rem] overflow-hidden">
             <Label>{gallery.eyebrow}</Label>
             <div data-mask-line className="will-change-transform">
-              <GradientHeading as="h2" text={gallery.headline} gradientWords={2} className="type-h1 mt-4 tracking-[-0.03em]" />
+              <GradientHeading as="h2" text={gallery.headline} gradientWords={2} className="type-h1 tracking-[-0.03em]" />
             </div>
           </div>
         </div>
 
-        <div className="mt-8 pl-inset lg:mt-12 lg:px-0 lg:pl-[max(24px,calc((100vw-1360px)/2+24px))]">
+        <div className="mt-6 pl-inset lg:mt-8 lg:px-0 lg:pl-[max(24px,calc((100vw-1360px)/2+24px))]">
           <div
             ref={trackRef}
-            className="flex w-max items-end gap-5 pr-8 lg:gap-8 lg:pr-16 will-change-transform"
+            className="flex w-max items-end gap-5 pr-8 lg:gap-7 lg:pr-16 will-change-transform"
           >
             {gallery.items.map((item, idx) => (
               <figure
                 key={item.caption}
                 className={`shrink-0 overflow-hidden rounded-[14px] border border-nexr-studio-border bg-nexr-studio-light ${
-                  idx % 2 === 0 ? "w-[78vw] sm:w-[48vw] lg:w-[34vw]" : "w-[70vw] sm:w-[42vw] lg:w-[27vw]"
+                  idx % 2 === 0 ? "w-[74vw] sm:w-[44vw] lg:w-[28vw]" : "w-[66vw] sm:w-[38vw] lg:w-[21vw]"
                 }`}
               >
               <div
