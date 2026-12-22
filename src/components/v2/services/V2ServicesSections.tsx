@@ -123,24 +123,26 @@ export function V2ServicesStages() {
             </article>
           ) : null}
 
-          {/* Card 4 (Bottom-Right, 5 cols): Full-bleed image with floating white pill card */}
+          {/* Card 4 (Bottom-Right, 5 cols): Image left, copy right — matching Card 3 */}
           {fourth ? (
             <article
               data-apple-rise
-              className="group relative flex min-h-[230px] items-center justify-center overflow-hidden rounded-[18px] border border-nexr-studio-border bg-nexr-studio-light p-6 lg:col-span-5"
+              className="group grid overflow-hidden rounded-[18px] border border-nexr-studio-border bg-nexr-studio-light sm:grid-cols-12 lg:col-span-5"
             >
-              <div className="nexr-duotone-blue pointer-events-none absolute inset-0">
+              <div className="nexr-duotone-blue relative min-h-[210px] overflow-hidden sm:col-span-5">
                 <Image
                   src={STAGE_IMAGES[3]}
                   alt={fourth.title}
                   fill
-                  sizes="(min-width: 1024px) 38vw, 100vw"
+                  sizes="(min-width: 1024px) 20vw, 100vw"
                   className="object-cover object-center transition-transform duration-700 ease-nexr group-hover:scale-105"
                 />
               </div>
-              <div className="relative z-10 max-w-[18rem] rounded-[20px] bg-white/95 px-6 py-4 text-center shadow-lg backdrop-blur-sm">
-                <h3 className="type-body font-semibold text-nexr-ink">{fourth.title}</h3>
-                <p className="mt-1 text-xs text-nexr-ink-2">{fourth.body}</p>
+              <div className="flex flex-col justify-center p-7 sm:col-span-7 lg:p-7">
+                <h3 className="type-h3 font-semibold tracking-[-0.02em] text-nexr-ink">
+                  {fourth.title}
+                </h3>
+                <p className="type-body mt-2.5 text-nexr-ink-2">{fourth.body}</p>
               </div>
             </article>
           ) : null}
