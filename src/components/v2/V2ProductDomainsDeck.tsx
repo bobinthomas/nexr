@@ -9,9 +9,9 @@ import { useScrollMotion } from "@/lib/motion";
 import GradientHeading from "./GradientHeading";
 
 const CARD_IMAGES = [
-  { src: "/images/facility/optical-assembly.webp", alt: "Precision optical assembly cleanroom" },
-  { src: "/images/v2/multispectral.webp", alt: "Optical technology transfer and integration" },
-  { src: "/images/facility/ess-chamber.webp", alt: "Environmental stress screening and lifecycle testing" },
+  { src: "/images/v2/products/header-payloads.webp", alt: "Indigenous electro-optical payload system" },
+  { src: "/images/v2/products/header-tactical.webp", alt: "Precision optical manufacturing and tactical systems" },
+  { src: "/images/v2/products/header-laser-systems.webp", alt: "Optical technology localisation and laser systems" },
 ] as const;
 
 export default function V2ProductDomainsDeck() {

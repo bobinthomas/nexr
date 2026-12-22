@@ -177,7 +177,7 @@ export function V2AboutFoundation() {
                   as="h2"
                   text={foundation.headline}
                   gradientWords={2}
-                  className="text-[clamp(34px,3.2vw,48px)] font-semibold leading-[1.08] tracking-[-0.03em]"
+                  className="text-[clamp(40px,5vw,74px)] font-semibold leading-[1.04] tracking-[-0.03em]"
                 />
               </div>
             </div>

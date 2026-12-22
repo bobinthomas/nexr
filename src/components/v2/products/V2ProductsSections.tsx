@@ -199,9 +199,7 @@ export function V2ProductPortfolio() {
                       setHoveredFamilyIdx(0);
                     }
                   }}
-                  className={`group relative flex w-full items-center justify-between overflow-hidden px-6 text-left transition-all lg:px-8 ${
-                    isOpen ? "min-h-[112px] py-5 lg:min-h-[124px]" : "h-[84px] lg:h-[96px]"
-                  }`}
+                  className="group relative flex min-h-[112px] w-full items-center justify-between overflow-hidden px-6 py-5 text-left transition-all lg:min-h-[124px] lg:px-8"
                 >
                   <div aria-hidden="true" className="nexr-duotone-blue pointer-events-none absolute inset-0">
                     <Image
@@ -219,9 +217,7 @@ export function V2ProductPortfolio() {
 
                   <div className="relative z-10 pr-4">
                     <h3 className="type-h2 tracking-[-0.02em] text-white">{item.title}</h3>
-                    {isOpen ? (
-                      <p className="type-small mt-1.5 max-w-[60ch] text-nexr-text-2">{item.body}</p>
-                    ) : null}
+                    <p className="type-small mt-1.5 max-w-[60ch] text-nexr-text-2">{item.body}</p>
                   </div>
 
                   <div className="relative z-10 flex items-center gap-3">

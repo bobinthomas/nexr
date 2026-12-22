@@ -170,8 +170,7 @@ export default function V2WhoWeAreAndGlance() {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
             {stats.map((fig) => (
               <div key={fig.label} data-apple-rise className="min-w-0 border-l border-nexr-hairline pl-5">
-                <p className="type-small text-nexr-text-2">{fig.label}</p>
-                <p className="type-h2 mt-3 flex flex-wrap items-baseline gap-x-2 font-mono leading-[1.1] text-nexr-text">
+                <p className="type-h2 flex flex-wrap items-baseline gap-x-2 font-mono leading-[1.1] text-nexr-text">
                   {"value" in fig && typeof fig.value === "number" ? (
                     <>
                       <span>
@@ -186,6 +185,7 @@ export default function V2WhoWeAreAndGlance() {
                     <span>{fig.display}</span>
                   )}
                 </p>
+                <p className="type-small mt-3 text-nexr-text-2">{fig.label}</p>
               </div>
             ))}
           </div>
