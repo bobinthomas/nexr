@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PRODUCTS_V2, type ProductFamily } from "@/content/pages/products";
 import { useScrollMotion } from "@/lib/motion";
 import GradientHeading from "../GradientHeading";
@@ -42,12 +42,26 @@ type ActiveModal = {
 
 export function V2ProductPortfolio() {
   const rootRef = useRef<HTMLElement>(null);
-  const [openIdx, setOpenIdx] = useState(0);
+  const [openIdx, setOpenIdx] = useState<number | null>(0);
   const [hoveredFamilyIdx, setHoveredFamilyIdx] = useState(0);
   const [modal, setModal] = useState<ActiveModal | null>(null);
   const [isClosing, setIsClosing] = useState(false);
   const closeTimerRef = useRef<number | null>(null);
+  const headerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const pendingAnchorRef = useRef<{ idx: number; top: number } | null>(null);
   const { portfolio } = PRODUCTS_V2;
+
+  useLayoutEffect(() => {
+    const pending = pendingAnchorRef.current;
+    if (!pending) return;
+    pendingAnchorRef.current = null;
+    const targetBtn = headerRefs.current[pending.idx];
+    if (!targetBtn) return;
+    const delta = targetBtn.getBoundingClientRect().top - pending.top;
+    if (Math.abs(delta) > 0.5) {
+      window.scrollBy(0, delta);
+    }
+  }, [openIdx]);
 
   const closeModal = useCallback(() => {
     if (isClosing || !modal) return;
@@ -175,8 +189,8 @@ export function V2ProductPortfolio() {
           </p>
         </div>
 
-        {/* Vertical Accordion of Categories (one always open) + Horizontal Hover Accordion inside */}
-        <div className="mt-10 flex flex-col gap-3">
+        {/* Vertical Accordion of Categories + Horizontal Hover Accordion inside */}
+        <div style={{ overflowAnchor: "none" }} className="mt-10 flex flex-col gap-3">
           {portfolio.items.map((item, idx) => {
             const isOpen = openIdx === idx;
             const headerImg = HEADER_IMAGES[item.slug] ?? item.image;
@@ -191,13 +205,18 @@ export function V2ProductPortfolio() {
               >
                 {/* Accordion Header Bar with category image */}
                 <button
+                  ref={(el) => {
+                    headerRefs.current[idx] = el;
+                  }}
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => {
-                    if (openIdx !== idx) {
-                      setOpenIdx(idx);
-                      setHoveredFamilyIdx(0);
+                    const btn = headerRefs.current[idx];
+                    if (btn) {
+                      pendingAnchorRef.current = { idx, top: btn.getBoundingClientRect().top };
                     }
+                    setOpenIdx((prev) => (prev === idx ? null : idx));
+                    setHoveredFamilyIdx(0);
                   }}
                   className="group relative flex min-h-[112px] w-full items-center justify-between overflow-hidden px-6 py-5 text-left transition-all lg:min-h-[124px] lg:px-8"
                 >
