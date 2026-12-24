@@ -111,7 +111,7 @@ export default function V2HeroSection() {
         className="pointer-events-none absolute inset-0 z-0 h-full w-full will-change-transform"
       >
         <Image
-          src="/images/v2/hero-poster.webp"
+          src="/images/v2/hero-poster-1080.webp"
           alt=""
           fill
           priority
@@ -126,15 +126,15 @@ export default function V2HeroSection() {
             loop
             playsInline
             preload="auto"
-            poster="/images/v2/hero-poster.webp"
-            width={1280}
-            height={720}
+            poster="/images/v2/hero-poster-1080.webp"
+            width={1920}
+            height={1080}
             onCanPlay={() => setVideoReady(true)}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
               videoReady ? "opacity-100" : "opacity-0"
             }`}
           >
-            <source src="/videos/nexr-hero.mp4" type="video/mp4" />
+            <source src="/videos/nexr-hero-1080.mp4" type="video/mp4" />
           </video>
         ) : null}
       </div>

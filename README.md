@@ -41,7 +41,7 @@ Copy `.env.example` to `.env.local` for local use, and set the same values in Cl
 
 | Variable | Used for |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, Open Graph. Defaults to `https://nexr-site.pages.dev` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, Open Graph. Defaults to `https://nexr-optronics.pages.dev` |
 | `RESEND_API_KEY` | Sending Partner With Us enquiries by email |
 | `PARTNER_TO` | Where enquiries go. Without it (or without the API key) enquiries are only logged in the Cloudflare function logs |
 | `PARTNER_FROM` | Sender address. Defaults to `NEXR Website <onboarding@resend.dev>` until a domain is verified in Resend |
@@ -52,7 +52,7 @@ Copy `.env.example` to `.env.local` for local use, and set the same values in Cl
 
 Recommended: connect the GitHub repo in Cloudflare Pages so every push to `main` deploys.
 
-- Project name: `nexr-site`
+- Project name: `nexr-optronics`
 - Framework preset: Next.js
 - Build command: `npx @cloudflare/next-on-pages@1`
 - Build output directory: `.vercel/output/static`

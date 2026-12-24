@@ -101,18 +101,25 @@ export default function V2WhoWeAreAndGlance() {
     const expandCopy = rootRef.current?.querySelector<HTMLElement>("[data-expand-copy]");
 
     if (expandWrap && expandFrame && expandScrim && expandCopy) {
-      gsap.set(expandFrame, {
-        left: "50%",
-        xPercent: -50,
-        bottom: 0,
-        width: desktop ? "54%" : "82%",
-        height: desktop ? "68%" : "58%",
-        borderTopLeftRadius: "999px",
-        borderTopRightRadius: "999px",
-        borderBottomLeftRadius: "0px",
-        borderBottomRightRadius: "0px",
-        borderWidth: "1px",
-      });
+      // The frame keeps its full-size layout box; only its clip changes, so the
+      // arch-to-full-bleed reveal causes no layout shift.
+      // Arch = 54% x 68% (desktop) or 82% x 58%, anchored bottom-centre, round top.
+      // A progress value drives the clip so the four inset values are written explicitly
+      // (browsers shorten inset() on read-back, which breaks string interpolation).
+      const side = desktop ? 23 : 9;
+      const top = desktop ? 32 : 42;
+      const arch = { p: 0 };
+      const clipAt = (p: number) => {
+        const k = 1 - p;
+        const s = (side * k).toFixed(3);
+        const r = Math.round(999 * k);
+        return `inset(${(top * k).toFixed(3)}% ${s}% 0% ${s}% round ${r}px ${r}px 0px 0px)`;
+      };
+      const drawClip = () => {
+        expandFrame.style.clipPath = clipAt(arch.p);
+      };
+      // Set through GSAP so the context's revert() clears it on breakpoint change.
+      gsap.set(expandFrame, { clipPath: clipAt(0) });
       gsap.set(expandScrim, { opacity: 0 });
       gsap.set(expandCopy, { opacity: 0, y: 36 });
 
@@ -126,15 +133,12 @@ export default function V2WhoWeAreAndGlance() {
       });
 
       tl.to(
-        expandFrame,
+        arch,
         {
-          width: "100%",
-          height: "100%",
-          borderTopLeftRadius: "0px",
-          borderTopRightRadius: "0px",
-          borderWidth: "0px",
+          p: 1,
           ease: "power2.inOut",
           duration: 0.65,
+          onUpdate: drawClip,
         },
         0
       )
@@ -206,7 +210,7 @@ export default function V2WhoWeAreAndGlance() {
           {/* Expanding Edge-to-Edge Image Frame anchored at bottom */}
           <div
             data-expand-frame
-            className="absolute bottom-0 left-0 h-full w-full overflow-hidden border-nexr-studio-border will-change-[width,height]"
+            className="absolute inset-0 overflow-hidden"
           >
             <div className="nexr-duotone-blue h-full w-full">
               <Image

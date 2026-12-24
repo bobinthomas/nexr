@@ -16,5 +16,5 @@ if (b2.status !== 0) process.exit(b2.status ?? 1);
 
 // 4. Deploy to Cloudflare Pages
 console.log('\n[3/3] Deploying to Cloudflare Pages...');
-const b3 = spawnSync('npx', ['wrangler', 'pages', 'deploy', '.vercel/output/static', '--project-name=nexr-site', '--branch=main'], { stdio: 'inherit', shell: true });
+const b3 = spawnSync('npx', ['wrangler', 'pages', 'deploy', '.vercel/output/static', '--project-name=nexr-optronics', '--branch=main'], { stdio: 'inherit', shell: true });
 process.exit(b3.status ?? 0);

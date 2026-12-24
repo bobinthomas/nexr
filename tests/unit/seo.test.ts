@@ -4,7 +4,7 @@ describe("pageMetadata", () => {
   it("builds title, canonical and noindex for an inner page", () => {
     const m = pageMetadata({ title: "Facility", description: "d", path: "/facility" });
     expect(m.title).toBe("Facility | NEXR Optronics");
-    expect(m.alternates?.canonical).toBe("https://nexr-site.pages.dev/facility");
+    expect(m.alternates?.canonical).toBe("https://nexr-optronics.pages.dev/facility");
     expect(m.robots).toEqual({ index: false, follow: false });
   });
 

@@ -56,6 +56,7 @@ export function V2ServicesFilm() {
           src="/images/v2/manufacturing/film-poster.webp"
           alt=""
           fill
+          loading="eager"
           sizes="100vw"
           className="object-cover"
         />

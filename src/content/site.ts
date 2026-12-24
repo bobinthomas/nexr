@@ -3,7 +3,7 @@ import { ph, type Cta, type Text } from "./types";
 export const SITE = {
   name: "NEXR Optronics",
   shortName: "NEXR",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexr-site.pages.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexr-optronics.pages.dev",
   /** Review preview: false keeps every page noindex. Flip at launch. */
   indexable: false,
   location: "Mahape, Navi Mumbai",
