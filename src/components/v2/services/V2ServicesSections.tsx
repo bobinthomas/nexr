@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SERVICES_V2 } from "@/content/pages/services";
 import { useScrollMotion } from "@/lib/motion";
 import GradientHeading from "../GradientHeading";
@@ -11,6 +11,75 @@ import V2PageHero, { V2Label as Label, riseAll } from "../V2PageHero";
 export function V2ServicesHero() {
   const { hero } = SERVICES_V2;
   return <V2PageHero eyebrow={hero.eyebrow} headline={hero.headline} lead={hero.lead} gradientWords={2} />;
+}
+
+/* Full-bleed brand film after the hero. The poster is in the server HTML; the video
+   loads only near the viewport, plays only while visible, and never under reduced motion. */
+export function V2ServicesFilm() {
+  const rootRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [src, setSrc] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        const video = videoRef.current;
+        if (entry.isIntersecting) {
+          setSrc(
+            (current) =>
+              current ??
+              (window.innerWidth < 768 ? "/videos/manufacturing-film-960.mp4" : "/videos/manufacturing-film.mp4")
+          );
+          video?.play().catch(() => {});
+        } else {
+          video?.pause();
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    io.observe(root);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={rootRef}
+      aria-label={SERVICES_V2.film.label}
+      className="relative w-full overflow-hidden bg-nexr-canvas"
+    >
+      <div className="relative aspect-video w-full">
+        <Image
+          src="/images/v2/manufacturing/film-poster.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+        {src ? (
+          <video
+            ref={videoRef}
+            src={src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            width={1920}
+            height={1080}
+            aria-hidden="true"
+            onCanPlay={() => setReady(true)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+              ready ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ) : null}
+      </div>
+    </section>
+  );
 }
 
 const STAGE_IMAGES = [

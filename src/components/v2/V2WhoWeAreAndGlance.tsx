@@ -14,9 +14,9 @@ const MARQUEE_COLS = [
     duration: 22,
     direction: "up" as const,
     cards: [
-      { src: "/images/v2/marquee/image-12.webp", alt: "Electro-optical system component", tall: true },
-      { src: "/images/v2/marquee/image-13.webp", alt: "Precision optical assembly hardware", tall: false },
-      { src: "/images/v2/marquee/image-14.webp", alt: "Defence optronics sensor module", tall: false },
+      { src: "/images/v2/marquee/lab-optics-bench.webp", alt: "Technicians at optical benches in the electro-optics lab", tall: true },
+      { src: "/images/v2/marquee/lab-module-closeup.webp", alt: "Gloved hands assembling an optical module with tweezers", tall: false },
+      { src: "/images/v2/marquee/lab-cleanroom-corridor.webp", alt: "Cleanroom corridor with pass box and controlled-access doors", tall: false },
     ],
   },
   {
@@ -24,9 +24,9 @@ const MARQUEE_COLS = [
     duration: 25,
     direction: "down" as const,
     cards: [
-      { src: "/images/v2/marquee/image-15.webp", alt: "Optical testing and calibration unit", tall: false },
-      { src: "/images/v2/marquee/image-16.webp", alt: "Integrated electro-optical payload", tall: true },
-      { src: "/images/v2/marquee/image-17.webp", alt: "Advanced defence imaging optics", tall: false },
+      { src: "/images/v2/marquee/lab-measuring-machine.webp", alt: "Operator at a video measuring machine", tall: false },
+      { src: "/images/v2/marquee/lab-eyepiece-alignment.webp", alt: "Technician checking an optical assembly at the test bench", tall: true },
+      { src: "/images/v2/marquee/lab-gloved-assembly.webp", alt: "Technician assembling optical parts at a clean bench", tall: false },
     ],
   },
 ] as const;
@@ -306,7 +306,7 @@ export default function V2WhoWeAreAndGlance() {
                     {[...col.cards, ...col.cards].map((card, i) => (
                       <div
                         key={`${col.id}-${i}`}
-                        className={`nexr-duotone-blue relative w-full overflow-hidden rounded-[12px] border border-nexr-studio-border bg-nexr-studio-card ${
+                        className={`nexr-tint-light relative w-full overflow-hidden rounded-[12px] border border-nexr-studio-border bg-nexr-studio-card ${
                           card.tall ? "h-[220px] sm:h-[260px]" : "h-[165px] sm:h-[195px]"
                         }`}
                       >

@@ -4,6 +4,7 @@ import { V2Footer } from "@/components/v2/V2LowerSections";
 import {
   V2ServicesClosing,
   V2ServicesEngagement,
+  V2ServicesFilm,
   V2ServicesHero,
   V2ServicesQuality,
   V2ServicesStages,
@@ -20,6 +21,7 @@ export default function ManufacturingPage() {
       <V2Header />
       <main id="main">
         <V2ServicesHero />
+        <V2ServicesFilm />
         <V2ServicesStages />
         <V2ServicesQuality />
         <V2ServicesEngagement />

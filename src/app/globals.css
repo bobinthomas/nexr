@@ -157,6 +157,18 @@ h3 {
   pointer-events: none;
 }
 
+/* Light variant (homepage lab marquee only): natural colour with a 2% blue wash. */
+.nexr-tint-light {
+  position: relative;
+}
+.nexr-tint-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--nexr-accent-rgb) / 0.02);
+  pointer-events: none;
+}
+
 .v2-theme {
   font-family: var(--font-urbanist), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }

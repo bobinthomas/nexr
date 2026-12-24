@@ -11,6 +11,9 @@ export const SERVICES_V2 = {
     headline: "Technology to Trusted Production.",
     lead: "Specialised manufacturing capabilities for optical, mechanical and electronic systems supporting security and surveillance applications.",
   },
+  film: {
+    label: "neXr film: technicians assembling optical modules in the lab",
+  },
   stages: {
     eyebrow: "Precision Manufacturing",
     headline: "Precision Manufacturing. Purpose-Built for Electro-Optics.",
