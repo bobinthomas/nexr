@@ -19,8 +19,8 @@ export function V2FacilityFilm() {
     <V2Film
       label={FACILITY_V2.film.label}
       poster="/images/v2/infrastructure/film-poster-tinted.webp"
-      src="/videos/infrastructure-film-tinted.mp4"
-      mobileSrc="/videos/infrastructure-film-tinted-960.mp4"
+      src="/videos/infra-film-1080.mp4"
+      mobileSrc="/videos/infra-film-960.mp4"
     />
   );
 }

@@ -38,6 +38,16 @@ export default function V2Film({ label, poster, src, mobileSrc }: V2FilmProps) {
     return () => io.disconnect();
   }, [src, mobileSrc]);
 
+  // iOS Safari autoplays only with the muted attribute present, which React does not write.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.play().catch(() => {});
+  }, [activeSrc]);
+
   return (
     <section ref={rootRef} aria-label={label} className="relative w-full overflow-hidden bg-nexr-canvas">
       <div className="relative aspect-video w-full">
@@ -54,7 +64,7 @@ export default function V2Film({ label, poster, src, mobileSrc }: V2FilmProps) {
             width={1920}
             height={1080}
             aria-hidden="true"
-            onCanPlay={() => setReady(true)}
+            onPlaying={() => setReady(true)}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
               ready ? "opacity-100" : "opacity-0"
             }`}

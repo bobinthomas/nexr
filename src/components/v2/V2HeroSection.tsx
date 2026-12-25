@@ -9,6 +9,7 @@ import GradientHeading from "./GradientHeading";
 
 export default function V2HeroSection() {
   const rootRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [loadVideo, setLoadVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const h = HOME_V2.hero;
@@ -49,6 +50,16 @@ export default function V2HeroSection() {
       cleanup();
     };
   }, []);
+
+  // iOS Safari autoplays only with the muted attribute present, which React does not write.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!loadVideo || !video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.play().catch(() => {});
+  }, [loadVideo]);
 
   useScrollMotion(rootRef, ({ gsap }) => {
     const el = rootRef.current;
@@ -121,6 +132,7 @@ export default function V2HeroSection() {
         />
         {loadVideo ? (
           <video
+            ref={videoRef}
             autoPlay
             muted
             loop
@@ -129,7 +141,7 @@ export default function V2HeroSection() {
             poster="/images/v2/hero-poster-1080.webp"
             width={1920}
             height={1080}
-            onCanPlay={() => setVideoReady(true)}
+            onPlaying={() => setVideoReady(true)}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
               videoReady ? "opacity-100" : "opacity-0"
             }`}
