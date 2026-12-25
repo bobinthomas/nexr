@@ -35,7 +35,7 @@ export default function V2WhoWeAreAndGlance() {
   const rootRef = useRef<HTMLElement>(null);
   const { stats, positioning, atmanirbhar } = HOME_V2;
 
-  useScrollMotion(rootRef, ({ gsap, desktop }) => {
+  useScrollMotion(rootRef, ({ gsap, desktop, pin }) => {
     const beamL = rootRef.current?.querySelector<HTMLElement>("[data-v2-beam-l]");
     const beamR = rootRef.current?.querySelector<HTMLElement>("[data-v2-beam-r]");
     if (beamL && beamR) {
@@ -115,20 +115,25 @@ export default function V2WhoWeAreAndGlance() {
         const r = Math.round(999 * k);
         return `inset(${(top * k).toFixed(3)}% ${s}% 0% ${s}% round ${r}px ${r}px 0px 0px)`;
       };
+      // Safari: write the prefixed property too.
       const drawClip = () => {
-        expandFrame.style.clipPath = clipAt(arch.p);
+        const clip = clipAt(arch.p);
+        expandFrame.style.clipPath = clip;
+        expandFrame.style.setProperty("-webkit-clip-path", clip);
       };
       // Set through GSAP so the context's revert() clears it on breakpoint change.
-      gsap.set(expandFrame, { clipPath: clipAt(0) });
+      gsap.set(expandFrame, { clipPath: clipAt(0), webkitClipPath: clipAt(0) });
       gsap.set(expandScrim, { opacity: 0 });
       gsap.set(expandCopy, { opacity: 0, y: 36 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: expandWrap,
-          start: "top top",
+          // Held (pinned) layouts open the arch while the stage is stuck. Phones and short
+          // screens have only a short sticky run, so they start as the section scrolls in.
+          start: pin ? "top top" : "top 75%",
           end: "bottom bottom",
-          scrub: 0.85,
+          scrub: pin ? 0.85 : 0.5,
         },
       });
 
@@ -210,7 +215,7 @@ export default function V2WhoWeAreAndGlance() {
           {/* Expanding Edge-to-Edge Image Frame anchored at bottom */}
           <div
             data-expand-frame
-            className="absolute inset-0 overflow-hidden"
+            className="absolute inset-0 overflow-hidden [isolation:isolate]"
           >
             <div className="nexr-duotone-blue h-full w-full">
               <Image
