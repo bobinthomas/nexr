@@ -131,7 +131,8 @@ h3 {
     background-color: var(--nexr-canvas);
   }
 }
-.nexr-duotone-blue img {
+.nexr-duotone-blue img,
+.nexr-duotone-blue video {
   filter: grayscale(100%) contrast(1.22) brightness(1.04);
 }
 .nexr-duotone-blue::after {

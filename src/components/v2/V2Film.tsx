@@ -40,7 +40,7 @@ export default function V2Film({ label, poster, src, mobileSrc }: V2FilmProps) {
 
   return (
     <section ref={rootRef} aria-label={label} className="relative w-full overflow-hidden bg-nexr-canvas">
-      <div className="relative aspect-video w-full">
+      <div className="nexr-duotone-blue relative aspect-video w-full">
         <Image src={poster} alt="" fill loading="eager" sizes="100vw" className="object-cover" />
         {activeSrc ? (
           <video
