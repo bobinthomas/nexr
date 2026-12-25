@@ -6,11 +6,23 @@ import { useRef } from "react";
 import { FACILITY_V2 } from "@/content/pages/facility";
 import { useScrollMotion } from "@/lib/motion";
 import GradientHeading from "../GradientHeading";
+import V2Film from "../V2Film";
 import V2PageHero, { V2Label as Label, riseAll } from "../V2PageHero";
 
 export function V2FacilityHero() {
   const { hero } = FACILITY_V2;
   return <V2PageHero eyebrow={hero.eyebrow} headline={hero.headline} lead={hero.lead} gradientWords={2} />;
+}
+
+export function V2FacilityFilm() {
+  return (
+    <V2Film
+      label={FACILITY_V2.film.label}
+      poster="/images/v2/infrastructure/film-poster.webp"
+      src="/videos/infrastructure-film.mp4"
+      mobileSrc="/videos/infrastructure-film-960.mp4"
+    />
+  );
 }
 
 export function V2FacilityGlance() {

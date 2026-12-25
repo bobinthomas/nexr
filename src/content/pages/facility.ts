@@ -60,6 +60,9 @@ export const FACILITY_V2 = {
     headline: "Purpose-Built Industrial Environment",
     lead: "A dedicated industrial environment equipped for electro-optical assembly, integration and testing.",
   },
+  film: {
+    label: "neXr film: the facility and technicians at work in the lab",
+  },
   glance: {
     eyebrow: "Our Infrastructure at a Glance",
     headline: "Our Infrastructure at a Glance.",

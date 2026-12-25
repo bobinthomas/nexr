@@ -310,7 +310,7 @@ export default function V2WhoWeAreAndGlance() {
                     {[...col.cards, ...col.cards].map((card, i) => (
                       <div
                         key={`${col.id}-${i}`}
-                        className={`nexr-tint-light relative w-full overflow-hidden rounded-[12px] border border-nexr-studio-border bg-nexr-studio-card ${
+                        className={`nexr-duotone-blue relative w-full overflow-hidden rounded-[12px] border border-nexr-studio-border bg-nexr-studio-card ${
                           card.tall ? "h-[220px] sm:h-[260px]" : "h-[165px] sm:h-[195px]"
                         }`}
                       >

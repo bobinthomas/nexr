@@ -4,6 +4,7 @@ import { V2Footer } from "@/components/v2/V2LowerSections";
 import {
   V2FacilityAit,
   V2FacilityCleanroom,
+  V2FacilityFilm,
   V2FacilityClosing,
   V2FacilityGallery,
   V2FacilityGlance,
@@ -22,6 +23,7 @@ export default function InfrastructurePage() {
       <V2Header />
       <main id="main">
         <V2FacilityHero />
+        <V2FacilityFilm />
         <V2FacilityGlance />
         <V2FacilityCleanroom />
         <V2FacilityAit />
