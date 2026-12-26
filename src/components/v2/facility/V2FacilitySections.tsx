@@ -11,7 +11,7 @@ import V2PageHero, { V2Label as Label, riseAll } from "../V2PageHero";
 
 export function V2FacilityHero() {
   const { hero } = FACILITY_V2;
-  return <V2PageHero eyebrow={hero.eyebrow} headline={hero.headline} lead={hero.lead} gradientWords={2} />;
+  return <V2PageHero eyebrow={hero.eyebrow} headline={hero.headline} lead={hero.lead} gradientWords={2} divider={false} />;
 }
 
 export function V2FacilityFilm() {
@@ -82,7 +82,7 @@ export function V2FacilityGlance() {
     <section
       ref={rootRef}
       id="infrastructure"
-      className="border-t border-nexr-hairline bg-nexr-slate-dark py-20 text-nexr-text lg:py-28"
+      className="bg-nexr-slate-dark py-20 text-nexr-text lg:py-28"
     >
       <div className="mx-auto max-w-page px-inset">
         <div data-apple-rise className="max-w-[44rem]">

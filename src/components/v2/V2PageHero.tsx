@@ -44,10 +44,12 @@ type Props = {
   lead?: string;
   gradientWords?: number;
   children?: React.ReactNode;
+  /** Hairline under the hero. Off when a full-bleed film follows directly. */
+  divider?: boolean;
 };
 
 /** Full-viewport editorial inner-page hero with masked line reveal & scroll-scrubbed scale-down parallax. */
-export default function V2PageHero({ headline, lead, gradientWords = 2, children }: Props) {
+export default function V2PageHero({ headline, lead, gradientWords = 2, children, divider = true }: Props) {
   const rootRef = useRef<HTMLElement>(null);
 
   useScrollMotion(rootRef, ({ gsap }) => {
@@ -95,7 +97,9 @@ export default function V2PageHero({ headline, lead, gradientWords = 2, children
   return (
     <section
       ref={rootRef}
-      className="relative flex min-h-[80svh] flex-col justify-center overflow-hidden border-b border-nexr-studio-border bg-white pb-24 pt-[136px] text-nexr-ink lg:pb-28 lg:pt-[160px]"
+      className={`relative flex min-h-[80svh] flex-col justify-center overflow-hidden ${
+        divider ? "border-b border-nexr-studio-border" : ""
+      } bg-white pb-24 pt-[136px] text-nexr-ink lg:pb-28 lg:pt-[160px]`}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         <TopoLines opacity={0.22} />
